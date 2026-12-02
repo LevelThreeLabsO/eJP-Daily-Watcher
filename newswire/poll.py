@@ -56,7 +56,7 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-from src import dedup, digest, health, judge, pending, postlog, state, status
+from src import candidates, dedup, digest, health, judge, pending, postlog, state, status
 from src.fetch import Item, ParseFailure, fetch_all, now_utc
 from src.score import Scorer
 from src.slack_client import DeliveryError, SlackClient
@@ -312,6 +312,41 @@ def run(args) -> int:
         print("Nothing to post.")
         return _exit_code(_housekeeping(run_status, slack, live_state, args))
 
+    # ---- gate 5a: hand gifts to the Gifts Tracker ---------------------------
+    # See src/candidates.py. Every gift-shaped item, with or without a Jewish word, goes
+    # into gift_candidates.json for the hourly tracker to verify. In `candidates` mode
+    # that replaces the digest entirely: the items are claimed here so they are never
+    # reconsidered, and they skip the Gemini screen below — the tracker makes the scope
+    # call with web search. In `both` mode the digest path below runs as before.
+    gift_output = config.get("gift_output", "digest")
+    enabled_streams = set(config.get("streams_enabled") or ["major_gift", "watching"])
+    handoff_added = 0
+    if gift_output in ("candidates", "both"):
+        gifts_found = [i for i in unique if getattr(i, "category", None) == "major_gift"]
+        if args.dry_run:
+            for i in gifts_found:
+                print(f"  candidate  {i.outlet}: {i.title[:80]}")
+        elif gifts_found:
+            cand_doc = candidates.load()
+            handoff_added = candidates.add(cand_doc, gifts_found)
+            candidates.save(cand_doc)
+            print(f"  handed {handoff_added} new gift candidate(s) to the tracker")
+        if gift_output == "candidates":
+            if not args.dry_run:
+                state.claim(live_state, [k for i in gifts_found for k in dedup.keys_for(i)])
+                for i in gifts_found:
+                    money, names = dedup.signature(i.title)
+                    state.remember_title(live_state, dedup.title_words(i.title),
+                                         i.outlet, money, names)
+            unique = [i for i in unique if getattr(i, "category", None) != "major_gift"]
+            # The digest-era hold queue is moot; anything left in it is dropped.
+            if not args.dry_run:
+                pending.save([])
+    # Streams switched off in sources.yaml never post (What We're Watching, since
+    # 2026-12-02). Their items are not claimed, so re-enabling a stream loses nothing
+    # still inside a source window.
+    unique = [i for i in unique if getattr(i, "category", None) in enabled_streams]
+
     # Two channels. Circuit posts one digest; eJP has two sections with different
     # tests and different readers, so each stream gets its own bundle and its own
     # webhook. An item is in exactly one — scorer.route() decides, gifts winning ties.
@@ -338,7 +373,7 @@ def run(args) -> int:
     # philanthropy half of one section, not the newswire.
     queue = pending.load()
     released: list[Item] = []
-    if not args.dry_run:
+    if not args.dry_run and gift_output != "candidates":
         generic_all = [i for i in unique
                        if getattr(i, "category", None) == "major_gift"
                        and "jewish" not in (getattr(i, "axes", None) or [])]
@@ -348,7 +383,8 @@ def run(args) -> int:
             unique = [i for i in unique if i.url not in held]
             print(f"  dropped {len(generic_all)} gift(s) with no Jewish signal "
                   f"(no judge available to screen them)")
-    if not args.dry_run and not args.no_judge and judge.available():
+    if (not args.dry_run and not args.no_judge and judge.available()
+            and gift_output != "candidates"):
         generic = [i for i in unique
                    if getattr(i, "category", None) == "major_gift"
                    and "jewish" not in (getattr(i, "axes", None) or [])]
@@ -387,7 +423,8 @@ def run(args) -> int:
                                 [k for e in dropped
                                  for k in dedup.keys_for(pending.to_items([e], Item)[0])])
                 queue = []
-    pending.save(queue)
+    if gift_output != "candidates":
+        pending.save(queue)
     unique = list(unique) + released
 
     streams = [
@@ -413,6 +450,11 @@ def run(args) -> int:
         return 0
 
     if not bundles:
+        if handoff_added:
+            # A hand-off is this pipeline's output in candidates mode. Counting it keeps
+            # the silence check meaningful rather than firing every 18 hours forever.
+            run_status.posted, run_status.delivered = handoff_added, True
+        postlog.save(log)
         print("Nothing to post.")
         return _exit_code(_housekeeping(run_status, slack, live_state, args))
 
@@ -486,7 +528,8 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
             _send_health(findings, run_status, args)
         run_status.write()
         state.record(live_state, files=("watcher_state.json", "status.json",
-                                       "posted_log.json", "pending_gifts.json"))
+                                       "posted_log.json", "pending_gifts.json",
+                                       "gift_candidates.json"))
     else:
         run_status.write()
     doc = status.load()

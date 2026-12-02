@@ -29,6 +29,17 @@
 
 max_items: 25
 
+# Streams that post. What We're Watching was switched off 2026-12-02: the newswire is
+# gifts-only now. Items that would have routed there are simply not posted.
+streams_enabled: [major_gift]
+
+# Where Major Gifts go.
+#   digest      the old bundled Slack digest (Gemini screens no-Jewish-signal gifts)
+#   candidates  gift_candidates.json only; the hourly Gifts Tracker verifies and posts
+#   both        transition: digest still posts AND candidates are written
+# Flip to `candidates` once the Gifts Tracker scheduled task is live, or both will post.
+gift_output: both
+
 # Publish-age cap: an item posts only if we have not seen it AND it was published within
 # this many minutes. Dedup does the novelty work, so this only stops old news being
 # dredged up on a first run or after an outage.
