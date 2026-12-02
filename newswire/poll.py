@@ -56,7 +56,7 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-from src import candidates, dedup, digest, health, judge, pending, postlog, state, status
+from src import candidates as handoff, dedup, digest, health, judge, pending, postlog, state, status
 from src.fetch import Item, ParseFailure, fetch_all, now_utc
 from src.score import Scorer
 from src.slack_client import DeliveryError, SlackClient
@@ -327,9 +327,9 @@ def run(args) -> int:
             for i in gifts_found:
                 print(f"  candidate  {i.outlet}: {i.title[:80]}")
         elif gifts_found:
-            cand_doc = candidates.load()
-            handoff_added = candidates.add(cand_doc, gifts_found)
-            candidates.save(cand_doc)
+            cand_doc = handoff.load()
+            handoff_added = handoff.add(cand_doc, gifts_found)
+            handoff.save(cand_doc)
             print(f"  handed {handoff_added} new gift candidate(s) to the tracker")
         if gift_output == "candidates":
             if not args.dry_run:
