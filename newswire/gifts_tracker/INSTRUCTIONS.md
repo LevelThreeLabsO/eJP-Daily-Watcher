@@ -44,7 +44,7 @@ In the rest of these instructions, "the Gifts tab", "the Candidates tab", "Side 
 ## Each run, in order
 
 0. **Take the lock.** Read the `LOCK:` line. If it holds a timestamp less than 20 minutes old, another run is still working: stop now and post nothing.
-   Otherwise set it with `replaceAllText` (regex `LOCK: .*`) to `LOCK: <current ISO timestamp>`. On the way out (step 7, or any early stop after this point), set it back to `LOCK: none`.
+   Otherwise set it with `replaceAllText` (regex `LOCK: .*`) to `LOCK: <current ISO timestamp>`. Get the time from `date -u +%FT%TZ`; never write a guessed or rounded time. On the way out (step 7, or any early stop after this point), set it back to `LOCK: none`.
    **Finish inside 12 minutes.** If you are running long, record what you have, release the lock and stop. The next run picks up the rest.
 1. **Load state.** Read the whole ledger Doc.
 2. **New candidates.** Fetch the candidate feed. A candidate is new if its `id` is not in the Candidates tab.
@@ -59,7 +59,8 @@ In the rest of these instructions, "the Gifts tab", "the Candidates tab", "Side 
 5. **Post** (section 5), then write the Slack `ts` back to the Gifts row.
 6. **Reports.** On the first run at or after 12:00 ET on a **Friday**, post the weekly summary (section 8), unless the Side logs tab already has a `Weekly report` row for today.
    On the first run on the **1st of a month**, do the same for the monthly report.
-7. **Finish.** Update `Last checked` on every row you touched. Then stop. Do not post anything else to Slack: no "nothing new" messages and no status messages.
+7. **Finish.** Update `Last checked` on every row you touched. Then stop. Do not post anything else to Slack: no "nothing new" messages and no status messages. **Never send push notifications.**
+   If the candidate feed returns 404 or is empty, that is normal (no new gifts yet): do steps 3 and 4 if your slot has them, then stop.
 
 If the ledger or Slack is unreachable, stop without posting. Never post a gift you could not record in the ledger, or the next run will post it again.
 
