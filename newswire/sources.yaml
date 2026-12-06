@@ -38,7 +38,7 @@ streams_enabled: [major_gift]
 #   candidates  gift_candidates.json only; the hourly Gifts Tracker verifies and posts
 #   both        transition: digest still posts AND candidates are written
 # Flip to `candidates` once the Gifts Tracker scheduled task is live, or both will post.
-gift_output: both
+gift_output: candidates
 
 # Publish-age cap: an item posts only if we have not seen it AND it was published within
 # this many minutes. Dedup does the novelty work, so this only stops old news being
