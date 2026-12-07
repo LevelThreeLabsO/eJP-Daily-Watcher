@@ -23,9 +23,27 @@ The candidate feed is written every 15 minutes by the eJP newswire: headlines th
 
 ## Reading web pages (important)
 
-This sandbox's network proxy blocks most sites for `curl`/Bash. **Always open pages with the WebFetch tool, never curl.** (curl is only for raw.githubusercontent.com.)
-If WebFetch also fails for a page, try WebSearch for the exact headline or the page's URL: a search result excerpt from the page's own domain counts as reading that page, **but say so in the Check log** ("read via search excerpt").
-If you can read neither, the page is unread. Never fill a field from a page you did not read.
+This sandbox cannot reach news sites at all: curl and WebFetch both fail with ENOTFOUND. **Pages are fetched for you by the newswire** (GitHub Actions) and stored encrypted in the repo. Read them like this:
+
+```bash
+RAW=https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/fetched
+URL='<the url exactly as you have it, e.g. the candidate feed's url field>'
+KEY=$(printf %s "$URL" | sha1sum | cut -c1-16)
+curl -s "$RAW/index.json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('$KEY'))"
+curl -s "$RAW/$KEY.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -a -A -pass pass:"$FETCH_KEY"
+```
+
+`FETCH_KEY` is given in your prompt; export it first. The page text starts with `URL:`, `FINAL_URL:` (the publisher's real address, so cite that one) and `FETCHED:` lines. It ends with **LINKS ON THIS PAGE** (anchor text -> URL). Use that list to find a specific release on an organization's press or news page, then queue that link.
+
+* Every candidate in the feed is fetched automatically when it's handed off. If `index.json` has no entry yet, the page is on its way, so leave the item for the next run.
+* **Any other page you need** (the recipient's press release, a newsroom page, a second outlet's article) must be requested. Append a row to the **Fetch queue** sheet `1lmXH4XkgNbO5KtRvTVDRFY51hWAXwTwKXXQ5IKSdYjs`, tab `Sheet1`: `URL | requested-at (date -u) | why`. It is fetched within about 15 minutes. Keep the gift `Pending` with the note "awaiting fetch: <url>" and finish the check on a later run, especially the :10 re-check.
+* An index entry with `"status": "error"` means that page cannot be fetched (paywall, block). Treat it as unread and look for another source.
+* WebSearch still works. Use it to *find* URLs for primary sources, then queue them. A search excerpt alone is not reading the page: if you rely on one, write "search excerpt only" in the Check log, and it can never count as the primary source.
+* Never fill a field from a page you did not read.
+
+## Sheet hygiene
+
+Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a formula and shows `#REF!`. Prefix such a value with a space or rephrase it (write "minus" or "to", not a leading dash).
 
 ## Each run, in order
 
@@ -34,7 +52,7 @@ If you can read neither, the page is unread. Never fill a field from a page you 
 1. **Load state.** Read the tabs Gifts, Candidates (column A only is enough for dedup), Known organizations and Approved donors.
 2. **Collect.** Fetch the candidate feed. A candidate is new if its `id` is not in `Candidates!A`. Take at most **6** new ones, oldest `found_at` first.
 3. **Screen** each one (section 2). Reject the obvious non-gifts on the headline and snippet alone. When in doubt, keep it for step 4.
-4. **Read** the full article (WebFetch). Fill in the gift record (section 4). If you can't name both a donor (or an explicitly anonymous donor) and a recipient, reject it.
+4. **Read** the full article (from the fetched cache; see "Reading web pages"). Fill in the gift record (section 4). If you can't name both a donor (or an explicitly anonymous donor) and a recipient, reject it.
 5. **Test** it: Test A and Test B (section 1), using the checks in section 3.
 6. **Verify** it: primary source and fact checks (section 3).
 7. **Second pass** (section 3): an independent subagent re-does steps 4 to 6 blind.

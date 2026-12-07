@@ -77,7 +77,34 @@ def _resolve(url: str) -> str:
     return url
 
 
+def _links(html: str, base: str) -> str:
+    """Anchor text → href for substantive links. Extraction drops link lists, and a
+    press-release index page is nothing but one: without this the tracker can see that
+    a release exists but not where to queue it."""
+    import html as htmllib
+    import re
+    from urllib.parse import urljoin
+    out, seen = [], set()
+    for href, inner in re.findall(r'(?is)<a\s[^>]*?href="([^"#]+)"[^>]*>(.*?)</a>', html):
+        text = htmllib.unescape(re.sub(r"(?s)<[^>]+>", " ", inner))
+        text = re.sub(r"\s+", " ", text).strip()
+        if len(text) < 25 or href.startswith(("mailto:", "javascript:", "tel:")):
+            continue
+        full = urljoin(base, htmllib.unescape(href))
+        if full in seen:
+            continue
+        seen.add(full)
+        out.append(f"- {text[:150]} -> {full}")
+        if len(out) >= 60:
+            break
+    return ("\n\nLINKS ON THIS PAGE:\n" + "\n".join(out)) if out else ""
+
+
 def _extract(html: str, url: str) -> str:
+    return _extract_text(html, url)[:MAX_CHARS] + _links(html, url)
+
+
+def _extract_text(html: str, url: str) -> str:
     try:
         import trafilatura
         text = trafilatura.extract(html, url=url, include_comments=False,
@@ -101,6 +128,41 @@ def _get(url: str):
     except ImportError:
         return requests.get(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
                             timeout=20, allow_redirects=True)
+
+
+def _retry_due(e: dict) -> bool:
+    """Failed fetches get up to 3 tries, an hour apart: blocks are sometimes transient."""
+    if "attempts" not in e:
+        return True  # fetched before link lists were kept: refetch once
+    if e.get("status") != "error" or e.get("attempts", 1) >= 3:
+        return False
+    try:
+        return _now() - datetime.fromisoformat(e["fetched_at"]) > timedelta(hours=1)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+_CHALLENGE = ("Just a moment...", "Just a quick check", "cf-browser-verification",
+              "Attention Required! | Cloudflare", "captcha-delivery.com", "px-captcha")
+
+
+def _challenge(html: str) -> bool:
+    head = html[:5000]
+    return any(c in head for c in _CHALLENGE)
+
+
+def _via_reader(url: str) -> str | None:
+    """Jina's reader fetches from its own network. Gets past some datacenter blocks
+    (not Cloudflare's interactive challenge — Times of Israel stays unreadable)."""
+    try:
+        r = requests.get(f"https://r.jina.ai/{url}", timeout=40,
+                         headers={"User-Agent": UA, "X-Return-Format": "text"})
+        t = r.text or ""
+        if r.status_code >= 400 or _challenge(t) or "CAPTCHA" in t[:600] or len(t) < 400:
+            return None
+        return t
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _encrypt(plain: str, key: str) -> str:
@@ -138,26 +200,38 @@ def run(candidate_urls: list[str]) -> int:
         # Queue requests first: the tracker is waiting on those specifically.
         wanted = []
         for u in _queue_urls() + list(candidate_urls):
-            k = key_for(u)
-            if k not in index and u not in wanted:
+            if u in wanted:
+                continue
+            e = index.get(key_for(u))
+            if e is None or _retry_due(e):
                 wanted.append(u)
         start, written = time.monotonic(), 0
         for url in wanted[:MAX_PER_RUN]:
             if time.monotonic() - start > BUDGET_SECONDS:
                 break
             k = key_for(url)
-            entry = {"url": url, "fetched_at": _now().isoformat(timespec="seconds")}
+            entry = {"url": url, "fetched_at": _now().isoformat(timespec="seconds"),
+                     "attempts": (index.get(k) or {}).get("attempts", 0) + 1}
             try:
                 final = _resolve(url)
                 entry["final_url"] = final
                 r = _get(final)
                 entry["http"] = r.status_code
                 entry["final_url"] = r.url
-                if r.status_code >= 400:
-                    entry["status"] = "error"
+                text = None
+                if r.status_code < 400 and not _challenge(r.text):
+                    text = _extract(r.text, r.url)
                 else:
-                    text = _extract(r.text, r.url)[:MAX_CHARS]
-                    blob = f"URL: {url}\nFINAL_URL: {r.url}\nFETCHED: {entry['fetched_at']}\n\n{text}"
+                    text = _via_reader(entry["final_url"])
+                    if text:
+                        entry["via"] = "reader"
+                if not text:
+                    entry["status"] = "error"
+                    if r.status_code < 400:
+                        entry["error"] = "bot challenge page"
+                else:
+                    text = text[:MAX_CHARS + 12000]
+                    blob = f"URL: {url}\nFINAL_URL: {entry['final_url']}\nFETCHED: {entry['fetched_at']}\n\n{text}"
                     (DIR / f"{k}.enc").write_text(_encrypt(blob, key) + "\n")
                     entry["status"] = "ok"
                     entry["chars"] = len(text)
