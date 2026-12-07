@@ -5,3 +5,7 @@ python-dotenv>=1.0
 # The judge's rescue pass (src/judge.py). Absent, the newswire runs keyword-only —
 # which is the intended degraded mode, not a failure.
 google-genai>=1.0
+# Page fetching for the Gifts Tracker (src/fetcher.py).
+trafilatura>=1.12
+googlenewsdecoder>=0.1.7
+curl_cffi>=0.7

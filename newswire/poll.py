@@ -56,7 +56,7 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-from src import candidates as handoff, dedup, digest, health, judge, pending, postlog, state, status
+from src import candidates as handoff, dedup, digest, fetcher, health, judge, pending, postlog, state, status
 from src.fetch import Item, ParseFailure, fetch_all, now_utc
 from src.score import Scorer
 from src.slack_client import DeliveryError, SlackClient
@@ -520,6 +520,17 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
     """
     findings = []
     if not args.dry_run:
+        # Pages for the Gifts Tracker, which cannot reach news sites itself — see
+        # src/fetcher.py. Recent candidates are pre-fetched; the tracker's own requests
+        # come in through the Fetch queue sheet. Never raises.
+        try:
+            from datetime import timedelta
+            recent_cut = (now_utc() - timedelta(hours=6)).isoformat()
+            recent = [c["url"] for c in handoff.load()["candidates"]
+                      if (c.get("found_at") or "") >= recent_cut[:19]]
+            fetcher.run(recent)
+        except Exception as e:  # noqa: BLE001
+            print(f"  fetch: skipped ({type(e).__name__}: {e})")
         # Before write(), so run_status.alerts_sent can record what went out and be
         # persisted in the same document the cooldown is read from next run.
         findings = health.check(run_status.snapshot())
@@ -529,7 +540,7 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
         run_status.write()
         state.record(live_state, files=("watcher_state.json", "status.json",
                                        "posted_log.json", "pending_gifts.json",
-                                       "gift_candidates.json"))
+                                       "gift_candidates.json", "fetched"))
     else:
         run_status.write()
     doc = status.load()

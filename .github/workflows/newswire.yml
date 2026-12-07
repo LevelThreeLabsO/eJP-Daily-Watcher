@@ -51,6 +51,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # Used only to put the status.json URL in a health message.
           GITHUB_REPOSITORY: ${{ github.repository }}
+          # Page fetches for the Gifts Tracker (src/fetcher.py): the cloud tracker can't
+          # reach news sites, so pages are fetched here and stored encrypted with this key.
+          FETCH_KEY: ${{ secrets.FETCH_KEY }}
+          FETCH_QUEUE_ID: 1lmXH4XkgNbO5KtRvTVDRFY51hWAXwTwKXXQ5IKSdYjs
 
       # There is deliberately no git step here. poll.py commits and pushes its own state
       # through state.record(), which unions against origin first and, on a lost push
