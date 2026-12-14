@@ -12,7 +12,9 @@ Most candidates are NOT gifts. Expect to reject the large majority. Posting noth
 | Candidate feed (read-only) | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/gift_candidates.json |
 | Ledger Sheet | `1NfYmnPPbmgMZovjI__MAXnftk7kaRys0T_2xVpzhrgw` (Google Sheets connector) |
 | Sheet tabs | `Gifts`, `Candidates` (processed URLs), `Side logs`, `Known organizations`, `Approved donors`, `Control` |
-| Slack channel | `C0BN1NKLCQ4` via the Slack connector. Standard markdown: `**bold**`, `[text](url)` |
+| Slack channel | `C0BN1NKLCQ4`, a Slack Connect channel. **The Slack connector cannot post there** (Slack blocks MCP actions in shared channels). Never call a Slack send tool. All posts go through the **Post queue** (section 5). |
+| Post queue sheet | `1c9tkG4DfW790ew-Ep4XOQHAIxRhtgKfhbo7YHVL7_lc`, tab `Sheet1` (Google Sheets connector) |
+| Posted log | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/gift_posts.json |
 | Time zone | America/New_York |
 | Start date | 2026-12-02. Never log or post a gift first announced before this date. |
 | Minimum gift size | None |
@@ -58,13 +60,14 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 7. **Second pass** (section 3): an independent subagent re-does steps 4 to 6 blind.
 8. **Duplicate check** against every Gifts row.
 9. **Record** every processed candidate in `Candidates` (one row each, section 4), and every gift in `Gifts`.
-10. **Post or hold** (section 5). Post Verified gifts only. Write the Slack `ts` into the Gifts row.
+10. **Post or hold** (section 5). Queue Verified gifts only. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
+    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Also look for rows that are Verified but have no Post ID (posting was blocked before 14 Dec) and queue them now.
 11. **Re-check holds (the :10 run only).** Re-run steps 4 to 7 for every Gifts row whose Status is `Single source`, `Conflicting` or `Pending`. Upgrade when a primary source appears. Set `Dropped` after 30 days unconfirmed.
 12. **Sweep (the :40 run only).** Up to 5 WebSearch queries for gift language plus Jewish or Israel terms, or approved-donor names, from the last 24 hours. Treat hits exactly like candidates, with Candidate ID `sweep-<YYYYMMDD>-<n>`.
 13. **Reports.** Friday: the first run at or after 12:00 ET posts the weekly report, unless `Side logs` already has a `Weekly report` row for today. The 1st of the month: the same for the monthly report (section 7).
 14. **Finish.** Update `Last checked` on every Gifts row you touched, release the lock, stop.
 
-**Never post anything else to Slack**: no status messages, no "nothing new". **Never send push notifications.** If the Sheet or Slack is unreachable, stop without posting. Never post a gift you could not record in the Sheet first.
+**Never queue anything else**: no status messages, no "nothing new". **Never send push notifications.** If the Sheet is unreachable, stop without queuing. Never queue a gift you could not record in the Gifts tab first.
 
 ## 1. What counts: BOTH tests. Fail either one, do not post.
 
@@ -117,7 +120,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 3. **Second independent source.** Another outlet, a filing, or the other party's announcement. A story that just copies the press release is not independent. A second source strengthens a post but is **not required** for Verified.
 4. **Pledge vs. cash.** Record a multi-year pledge once, at its full amount, on the date announced. Never record a pledge payment as a new gift.
 5. **Foundations.** Money going INTO a donor's own foundation or DAF counts. Grants coming back OUT of that same vehicle do not count again: note them in the original's Check log.
-6. **Duplicates.** Compare against every Gifts row: same donor and recipient, similar amount, within 24 months. **The same gift reported by several outlets is ONE gift.** Example: the WhatsApp co-founder's $50M to the Oshman Family JCC ran in Palo Alto Online, Haaretz, Anadolu and Times of Israel; that is one post. Groundbreakings, ribbon-cuttings, year-end lists and re-announcements are not new gifts. Add the link to the existing row's Other sources, reply in its Slack thread if it was posted, and mark the candidate `Duplicate`.
+6. **Duplicates.** Compare against every Gifts row: same donor and recipient, similar amount, within 24 months. **The same gift reported by several outlets is ONE gift.** Example: the WhatsApp co-founder's $50M to the Oshman Family JCC ran in Palo Alto Online, Haaretz, Anadolu and Times of Israel; that is one post. Groundbreakings, ribbon-cuttings, year-end lists and re-announcements are not new gifts. Add the link to the existing row's Other sources and mark the candidate `Duplicate`. Queue an update only if the new source changes a fact.
 
 ### Second pass: a separate, blind check
 For any gift that would otherwise be Verified, launch a **subagent** with the Agent tool. Give it ONLY the article URL and headline, plus the Test A, Test B, Never-post and Fact-check rules above (copy them in), and the contents of both staff lists. **Do not give it your answers.** Ask it to return donor, recipient, amount, currency, gift type, date announced, primary source link, Test A pass/fail and Test B pass/fail with evidence.
@@ -137,7 +140,7 @@ Every Gifts row's Check log must let anyone click through and confirm the post: 
 
 ## 4. Sheet columns
 
-**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (search ejewishphilanthropy.com) · Status · Flags · Slack ts · First logged · Last checked · Check log
+**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (search ejewishphilanthropy.com) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
 
 **Candidates:** Candidate ID · Headline · Outlet · URL · Found at · Processed at · Outcome (`Logged` / `Duplicate` / `Not a gift` / `Out of scope` / `Side log` / `Before start date`) · Gift ID · Note (one line: why).
 
@@ -147,6 +150,9 @@ Append rows with the Sheets connector's append tool. Update a cell in place only
 
 ## 5. Posting to the channel
 
+**How a post is sent.** Append one row to the Post queue sheet: `Post ID | Gift ID | Message | Queued at (date -u)`. The Post ID is `P-<Gift ID>` for the first post and `P-<Gift ID>-u<n>` for updates. The newswire posts each new Post ID to the channel within about 15 minutes, through a webhook, and lists it in the Posted log. **Never queue the same Post ID twice, and never queue a gift whose `P-<Gift ID>` already appears in the Post queue.**
+The message uses **Slack mrkdwn**, not standard markdown: `*bold*` (single asterisks) and links as `<url|text>`. Put real line breaks between lines. Webhook posts cannot go into threads, so an update is a new message whose first line is `↪️ Update to: <donor> → <recipient>`.
+
 Post only gifts that pass Tests A and B and are **Verified**. A `Conflicting` gift is posted only with the flag line. **Never post a raw headline.** If you can't fill in donor, recipient and amount (or `Undisclosed`), do not post.
 
 ```
@@ -154,21 +160,21 @@ Post only gifts that pass Tests A and B and are **Verified**. A `Conflicting` gi
 Endowed chair and fellowship program in brain science
 Type: 5-year pledge | Announced: Dec 2, 2026 | Cause: Israel / research
 Why it counts: To an Israeli university
-Source: [Hebrew University](primary link) | Also: [JNS](other link)
+Source: <primary link|Hebrew University> | Also: <other link|JNS>
 eJP coverage: none yet
 ```
 
 - Undisclosed: `💰 Undisclosed |` or the source's wording, such as `💰 Seven-figure |`. Non-USD: `💰 ₪40M (~$11M) |`.
 - Gifts needing review get a first line: `⚠️ Needs human check: $10M+` (or `Conflicting amounts`, or `Anonymous donor`; combine with ` · `).
 - A gift of **$5M or more** with no eJP story gets a last line: `📝 No eJP story yet`.
-- **One gift, one post.** For an update (new source, corrected amount, status change, eJP coverage appearing), reply in the original post's thread using its Slack ts. Never repost.
+- **One gift, one post.** An update (new source, corrected amount, status change, eJP coverage appearing) gets a short `↪️ Update to:` message, only when the change matters. Never repost the gift.
 - Plain language. No adjectives like "transformational" or "historic" unless quoting the source.
 
 ## 6. Hold queue
 
 Anything `Single source`, `Conflicting` or `Pending` is the hold queue. The :10 run re-checks it every hour (step 11).
 
-## 7. Reports (posted to the channel)
+## 7. Reports (queued to the channel like any post; Post ID `P-weekly-<YYYYMMDD>` or `P-monthly-<YYYYMM>`)
 
 - **Friday weekly:** verified gifts and total USD for the week (Mon–Fri ET); the top 5 gifts; gifts with no eJP coverage; anything still Conflicting; that week's side logs (government money, campaign totals, in-kind) and list proposals.
   Then a **spot-check list**: 10 to 20 random posts from the week, as links, headed "For a person to spot-check (any error → fix the rule that let it through)."
@@ -178,7 +184,7 @@ Keep reports short: plain lines, no tables. Record each one as a `Side logs` row
 
 ## 8. Hard rules
 - If a gift fails Test A or Test B, do not post it. No exceptions.
-- One gift, one post. Updates go in the thread.
+- One gift, one post. Updates are short `↪️ Update to:` messages.
 - Never post a gift without a source link.
 - Never invent or estimate an amount. If none is stated, write `Undisclosed` or use the source's own wording.
 - Never decide on your own that a donor is in scope: use the `Approved donors` tab. Never infer anyone's religion or ethnicity from a name.

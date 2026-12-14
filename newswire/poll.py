@@ -531,6 +531,9 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
             fetcher.run(recent)
         except Exception as e:  # noqa: BLE001
             print(f"  fetch: skipped ({type(e).__name__}: {e})")
+        # Posts the tracker queued: it can't post to a Slack Connect channel itself.
+        from src import giftposter
+        giftposter.run()
         # Before write(), so run_status.alerts_sent can record what went out and be
         # persisted in the same document the cooldown is read from next run.
         findings = health.check(run_status.snapshot())
@@ -540,7 +543,8 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
         run_status.write()
         state.record(live_state, files=("watcher_state.json", "status.json",
                                        "posted_log.json", "pending_gifts.json",
-                                       "gift_candidates.json", "fetched"))
+                                       "gift_candidates.json", "fetched",
+                                       "gift_posts.json"))
     else:
         run_status.write()
     doc = status.load()

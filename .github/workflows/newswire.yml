@@ -55,6 +55,9 @@ jobs:
           # reach news sites, so pages are fetched here and stored encrypted with this key.
           FETCH_KEY: ${{ secrets.FETCH_KEY }}
           FETCH_QUEUE_ID: 1lmXH4XkgNbO5KtRvTVDRFY51hWAXwTwKXXQ5IKSdYjs
+          # Gifts Tracker posts (src/giftposter.py): Slack blocks the connector in this
+          # Slack Connect channel, so the tracker queues posts and SLACK_GIFTS delivers them.
+          POST_QUEUE_ID: 1c9tkG4DfW790ew-Ep4XOQHAIxRhtgKfhbo7YHVL7_lc
 
       # There is deliberately no git step here. poll.py commits and pushes its own state
       # through state.record(), which unions against origin first and, on a lost push
