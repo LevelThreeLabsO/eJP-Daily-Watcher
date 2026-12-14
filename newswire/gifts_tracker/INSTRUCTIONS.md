@@ -16,7 +16,7 @@ Most candidates are NOT gifts. Expect to reject the large majority. Posting noth
 | Post queue sheet | `1c9tkG4DfW790ew-Ep4XOQHAIxRhtgKfhbo7YHVL7_lc`, tab `Sheet1` (Google Sheets connector) |
 | Posted log | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/gift_posts.json |
 | Time zone | America/New_York |
-| Freshness window | A gift counts if it was first announced in the **last 14 days**. Older gifts are `Before window` (never posted). There is no fixed start date: an earlier one permanently rejected real gifts announced a day before it (the $30M Rosenberg bequest, Nishmat, BC Hillel). |
+| Freshness window | **Current gifts only (staff decision, 14 Dec).** A gift posts only if it was first announced **on or after 14 Dec 2026** AND within the **last 48 hours** (72 hours on Mondays, to cover the weekend). Anything older is `Before window` and is never posted, re-checked or queued, even if it was logged earlier as Reported, Pending or Single source. If the first-announcement date can't be pinned down, use the earliest dated source you can find; if that is older than 48 hours, it is `Before window`. |
 | eJP index | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/ejp_recent.json: eJP's own stories from the last 21 days (date, title, url). Daily Phil editions from the last 8 days are also in the page cache (section "Reading web pages"); their **Major Gifts** section lists every gift eJP ran. |
 | Minimum gift size | None |
 
@@ -62,8 +62,8 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 8. **Duplicate check** against every Gifts row.
 9. **Record** every processed candidate in `Candidates` (one row each, section 4), and every gift in `Gifts`.
 10. **Post or hold** (section 5). Queue Verified and Reported gifts. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
-    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Also look for rows that are Verified but have no Post ID (posting was blocked before 14 Dec) and queue them now. **Every run, re-read every `Single source` and `Pending` row under the current rules (from 14 Dec 15:45Z): any that now qualify as Reported get Status `Reported` and are queued.**
-11. **Re-check holds (every run).** For every Gifts row whose Status is `Reported`, `Single source`, `Conflicting` or `Pending`, **go and get the missing source; don't just wait for one to appear**:
+    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Never queue a row that is outside the freshness window (section 1): set it `Before window` instead. Any unposted row announced before 14 Dec 2026 is `Before window`.
+11. **Re-check holds (every run).** For every Gifts row still inside the freshness window whose Status is `Reported`, `Conflicting` or `Pending` (rows outside it become `Before window`; `Single source` rows become `Before window` too), **go and get the missing source; don't just wait for one to appear**:
     a. Check the eJP index and this week's Daily Phil Major Gifts for the donor or recipient. If eJP has it, that confirms it (section 3).
     b. Check the cache for every URL already queued for this row. Read any that have arrived.
     c. If still unconfirmed, WebSearch for the recipient's own announcement (`"<recipient>" "<donor>" gift`, and the recipient's news or press page). Queue up to 3 new URLs in the Fetch queue, then note `awaiting fetch: <urls>` in the Check log. Never queue a URL already queued for this row.
@@ -154,8 +154,7 @@ If it disagrees with your pass on donor, recipient, amount, type or scope, the s
 - **Conflicting:** sources or passes disagree on a fact → hold, and flag.
 - **Pending:** checks not finished in this run → hold until the next run. Never leave a row Pending only because a page is unreadable or a fact is missing: that is `Reported`.
   **Not reasons to hold:** an unknown or undisclosed amount, an unnamed donor, an unclear donor entity type (foundation vs company), an undated page, a page missing from the cache, a figure found only in press coverage or a search excerpt, a government or pass-through funder. Each of those is `Reported`, with line 2 saying what is unconfirmed.
-  **Backlog (staff decision, 14 Dec):** G-20261203-02 (Sarasota Jewish Theatre), G-20261203-03 (Samueli → Merage JCC), G-20261206-01 (Nasenyi Synagogue), G-20261212-01 (Buchholtz → JNF-USA), G-20261213-01 (Nuttall → Sheba) and G-20261213-03 (Tulchinsky → Bar-Ilan/Hadassah) are to be posted as `Reported` now. Queue any of them not yet in the Post queue. Kellar → NYU posts only if a source ties the Kellars to Jewish giving (Test B).
-- **Dropped:** 30 days on hold with no confirmation, or first announced more than 14 days before it was found.
+- **Dropped:** 30 days on hold with no confirmation. A gift first announced outside the freshness window is `Before window`.
 
 Flags: `$10M+` (USD equivalent), `Anonymous donor`, `Conflicting amounts`. Combine them with ` · `.
 
