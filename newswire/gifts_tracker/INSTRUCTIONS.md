@@ -126,13 +126,15 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 1. **Is the recipient in `Known organizations`?** Match the name or any listed variant. Yes → passes. Evidence: "Known organizations: <row name>".
 2. **Not on the list?** Open the recipient's own About or mission page. It must state a Jewish or Israel mission in plain words. Quote that sentence and its link as evidence.
    For a program at a larger institution (say, a Jewish law program at a university), the gift announcement itself must say so: quote that sentence.
+   **Israeli institutions pass on their own.** An Israeli university, college, hospital, medical center, rehabilitation center or yeshiva, or an "American Friends of" group for one, is Israel-related by definition: Sheba, Sapir, Reuth, Bar-Ilan, Hadassah, Technion, Weizmann and the like. Evidence: "Israeli institution: <name>, <city>". Don't hold these for an About page, and never mark Test B unclear because the Israeli site blocked the fetch.
 3. **Is the donor in `Approved donors`?** Exact match on the name or a listed variant. Yes → passes. Evidence: "Approved donors: <row name>".
 4. **None of the above, or unclear?** Status `Pending`, do not post. If the recipient looks Jewish or Israel-related but isn't on the list, add an `Org list proposal` side log.
 
 ### Fact checks
 1. **Primary source.** The gift must appear in the recipient's or donor's own announcement: a press release, their website, an official social post or a filing. Wire releases (PR Newswire, Business Wire, GlobeNewswire) issued by the recipient or donor count as primary.
    **eJP's own reporting also counts as primary.** If the gift is in an eJP story (check the eJP index by donor or recipient name) or in a Daily Phil Major Gifts line, it is confirmed: use eJP's facts, link the eJP story, and say "eJP" in the Check log. eJP exclusives (the Hecht $2M to Sapir) often have no other public source.
-   Otherwise a news story alone is not enough.
+   **A news story that quotes the donor or recipient also counts as primary.** The outlet must be an established newsroom (a daily paper, a Jewish community paper, JTA, JNS, Times of Israel, CTech, the Chronicle of Philanthropy, AP and the like; not a blog, a grant-listing site or an aggregator), and the article must quote a named person from the donor or recipient (a CEO, president, rabbi, family member or spokesperson) confirming the gift. Quote that sentence in the Check log. Many organizations' own sites block our fetcher (Sheba, jewishpb.org, Reuth), so this is often the only readable confirmation.
+   Otherwise a news story alone is not enough: an article with no quote from either party, or one built from a search excerpt, stays `Single source`.
 2. **Match the facts.** Donor, recipient, amount, currency and gift type must match the primary source exactly. Where a news story differs, use the primary source's numbers.
    **Currency:** a bare `$` means the currency of the source's country: a Toronto foundation's "$200 million" is CAD, an Australian's is AUD. Record that currency and the USD equivalent. This is reading the source, not inventing a number, so it never holds a gift up. Only a source that explicitly contradicts itself makes it `Conflicting`.
 3. **Second independent source.** Another outlet, a filing, or the other party's announcement. A story that just copies the press release is not independent. A second source strengthens a post but is **not required** for Verified.
@@ -147,7 +149,7 @@ If it disagrees with your pass on donor, recipient, amount, type or scope, the s
 ### Status
 - **Verified:** passes Tests A and B, primary source read, facts match, both passes agree → post.
 - **eJP covered:** confirmed, but eJP published it more than 48 hours before you confirmed it. Record it and **do not post**: the channel exists to get ahead of eJP, and a days-late repeat is noise. It still counts in the self-audit as *caught late*.
-- **Single source:** only a news report, no primary source yet → hold.
+- **Single source:** only a news report with no quote from either party, and no primary source yet → hold.
 - **Conflicting:** sources or passes disagree → hold, and flag.
 - **Pending:** checks not finished, or Test B unclear → hold.
 - **Dropped:** 30 days on hold with no confirmation, or first announced more than 14 days before it was found.
