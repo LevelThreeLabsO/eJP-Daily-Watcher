@@ -80,8 +80,8 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
     - Approved donors' names, when the tab has any.
 13. **Miss check (every run).** Read the latest Daily Phil Major Gifts and the eJP index for the last 48 hours. For each gift there that has no Gifts row, process it now as a candidate (Candidate ID `miss-<YYYYMMDD>-<n>`), and add a `Missed` side log naming the gift, the source eJP used, and which sweep family should have found it. Do not post anything about misses; the side log is the record. Add that source to the sweep families above in your notes so later runs search it.
     Write the exact query text in each sweep row's note so the next sweep can avoid it.
-13. **Reports.** Friday: the first run at or after 12:00 ET posts the weekly report, unless `Side logs` already has a `Weekly report` row for today. The 1st of the month: the same for the monthly report (section 7).
-14. **Finish.** Update `Last checked` on every Gifts row you touched, release the lock, stop.
+14. **Reports.** Friday: the first run at or after 12:00 ET posts the weekly report, unless `Side logs` already has a `Weekly report` row for today. The 1st of the month: the same for the monthly report (section 7).
+15. **Finish.** Update `Last checked` on every Gifts row you touched, release the lock, stop.
 
 **Never queue anything else**: no status messages, no "nothing new". **Never send push notifications.** If the Sheet is unreachable, stop without queuing. Never queue a gift you could not record in the Gifts tab first.
 
