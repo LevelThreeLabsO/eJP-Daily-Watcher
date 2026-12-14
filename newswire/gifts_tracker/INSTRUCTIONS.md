@@ -187,6 +187,8 @@ _For a new Jan Koum JCC in Sunnyvale, opening in late 2028._
 - Line 2: one plain italic sentence saying what the money is for. No adjectives like "transformational" unless quoting the source.
 - `Reported` gifts: end line 2 with one short clause naming what is unconfirmed and where the fact came from, e.g. `_For scholarships at the JCC. Amount per a search excerpt; not confirmed by the JCC._` or `_For a solar array at the synagogue. Donor not named._` Unnamed donor link text: `$20K gift to Nasenyi Synagogue`. Government money: `$4K county grant from <agency> to <recipient>`.
 - Nothing else: no emoji, no flag lines, no "Why it counts" and no coverage lines. Those belong in the Sheet only.
+- **Link the real source, never Google News.** Use the candidate's `publisher_url` (the newswire decodes Google News redirects), or the recipient's/publisher's own page. Never put a `news.google.com` link in a post or in the Primary source column; if you only have one, WebSearch the headline to find the publisher's URL.
+- Hebrew candidates (source_key `he1`–`he3`) are Israeli press: read them in Hebrew, write the post in English, and link the Hebrew article if it is the best source.
 - Post gifts that pass Tests A and B and are **Verified** or **Reported**. Never post a gift with no recipient or no source link.
 - **One gift, one post.** An update that matters (corrected amount, a new eJP story) uses the same two lines with link text starting `Update: `. Never repost the gift otherwise.
 

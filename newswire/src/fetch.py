@@ -165,8 +165,10 @@ def parse_feed(body: bytes):
 
 # --------------------------------------------------------------------- gnews bits
 
-def _gnews_url(query: str, days: int) -> str:
+def _gnews_url(query: str, days: int, lang: str = "en") -> str:
     q = quote(f"{query} when:{days}d", safe=":()+|\"")
+    if lang == "he":  # Israeli edition, for the Hebrew gift searches
+        return f"https://news.google.com/rss/search?q={q}&hl=iw&gl=IL&ceid=IL:he"
     return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 
 
@@ -445,7 +447,8 @@ def _fetch_gnews(source: dict, since: datetime) -> tuple[list[Item], int]:
     days = max(1, math.ceil((now_utc() - since).total_seconds() / 86400))
     query, accept = build_query(source)
 
-    parsed = parse_feed(_get(_gnews_url(query, days)).content)
+    hebrew = source.get("lang") == "he"
+    parsed = parse_feed(_get(_gnews_url(query, days, source.get("lang", "en"))).content)
     items: list[Item] = []
     for e in parsed.entries[:PER_SOURCE_CAP]:
         published = _aware(_entry_date(e))
@@ -461,10 +464,10 @@ def _fetch_gnews(source: dict, since: datetime) -> tuple[list[Item], int]:
         # Entity queries are not publisher-restricted, which is how a Russian-language
         # republisher ended up credited for a Saudi theme-park story. An English headline
         # from a non-Latin masthead is a reprint, not the outlet that reported it.
-        if not accept and not is_english(publisher):
+        if not accept and not hebrew and not is_english(publisher):
             continue
         title = _strip_publisher(raw_title, publisher)
-        if not title or not is_english(title) or looks_like_spam(title):
+        if not title or (not hebrew and not is_english(title)) or looks_like_spam(title):
             continue
         if any(d in link.lower() for d in SELF_DOMAINS):
             continue  # belt and braces: the query already excludes these

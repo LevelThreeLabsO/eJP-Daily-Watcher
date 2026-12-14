@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -46,6 +47,9 @@ def _rows(qid: str) -> list[list[str]]:
     return list(csv.reader(io.StringIO(r.text)))[1:]
 
 
+from .fetcher import _resolve  # noqa: E402
+
+
 def run() -> int:
     qid = os.environ.get("POST_QUEUE_ID", "").strip()
     if not qid:
@@ -64,6 +68,11 @@ def run() -> int:
             pid, gift_id, msg = row[0].strip(), row[1].strip(), row[2].strip()
             if not pid.startswith("P-") or pid in log or not msg or pid in {b[0] for b in batch}:
                 continue
+            # Never send a Google News redirect: swap in the publisher's own URL.
+            for g in set(re.findall(r"https?://news\.google\.com/[^\s|>)]+", msg)):
+                real = _resolve(g)
+                if real != g:
+                    msg = msg.replace(g, real)
             batch.append((pid, gift_id, msg[:3000] if pid.startswith(("P-weekly", "P-monthly")) else msg[:800]))
         # Gifts go out together under one header, in the channel's original digest
         # shape; weekly/monthly reports go out on their own, as written.

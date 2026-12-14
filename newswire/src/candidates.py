@@ -23,6 +23,7 @@ model call, so the old Gemini screen is bypassed in candidates mode.
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -68,15 +69,23 @@ def add(doc: dict, items) -> int:
     have = {c.get("id") for c in doc["candidates"]}
     stamp = _now().isoformat(timespec="seconds")
     added = 0
+    t0 = time.monotonic()
     for i in items:
         cid = candidate_id(i.url)
         if cid in have:
             continue
+        # Hand the tracker the publisher's URL, not a Google News redirect, so the
+        # post links the real source. Budgeted so a slow decoder can't stall the run.
+        publisher_url = i.url
+        if "news.google.com" in i.url and time.monotonic() - t0 < 60:
+            from .fetcher import _resolve
+            publisher_url = _resolve(i.url)
         axes = list(getattr(i, "axes", None) or [])
         doc["candidates"].append({
             "id": cid,
             "title": i.title,
             "url": i.url,
+            "publisher_url": publisher_url,
             "outlet": i.outlet,
             "published": i.published.isoformat(timespec="seconds") if i.published else None,
             "found_at": stamp,

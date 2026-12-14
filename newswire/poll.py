@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -208,6 +209,9 @@ def run(args) -> int:
     # at forward.com/OPINION/ — commentary is 0% of both archive sections, and the path
     # is a more reliable signal than guessing the genre from a title.
     url_veto = [p.lower() for p in (scorer.config.get("noise_url_paths") or [])]
+    # A Hebrew headline must itself say something was given, or it is noise.
+    HEBREW_GIFT = re.compile(r"תר(ומ|ם|מ)|מענק|העניק|העניקה|הקדיש|הקדישה|צוואה|עיזבון|קרן .*(מיליון|שקל)")
+    hebrew_keys = {s["key"] for s in sources if s.get("lang") == "he"}
     scored: list[Item] = []
     for item in fresh:
         path_hit = next((p for p in url_veto if p in (item.url or "").lower()), None)
@@ -219,6 +223,13 @@ def run(args) -> int:
         item.score, item.axes = verdict.score, verdict.axes
         if scorer.admits(verdict, item.threshold):
             item.category = scorer.categorize(item.title, item.body)
+            scored.append(item)
+        elif (config.get("gift_output") == "candidates"
+              and item.source_key in hebrew_keys and HEBREW_GIFT.search(item.title)):
+            # Hebrew gift searches: the English keyword scorer can't read them, and the
+            # query itself already demands a donation word. The tracker verifies.
+            item.category = "major_gift"
+            item.axes = list(item.axes) + ["hebrew"]
             scored.append(item)
         elif (config.get("gift_output") == "candidates"
               and scorer.candidate_floor(scorer.score_stream("major_gift", item.title, item.body, item.author))):

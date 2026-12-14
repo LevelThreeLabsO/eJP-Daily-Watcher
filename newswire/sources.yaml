@@ -429,6 +429,27 @@ sources:
     window_minutes: 360
     query: 'rabbi OR rabbinic (conference OR convention OR gathering OR mission)'
     threshold: 5
+  - key: he1
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    query: '(תרומה OR תרם OR תרמה OR תרמו) (מיליון OR מיליוני) (שקל OR שקלים OR דולר)'
+    threshold: 5
+  - key: he2
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    query: '(תרומה OR מענק OR מענקים) (אוניברסיטה OR "בית חולים" OR "מרכז רפואי" OR מכללה OR ישיבה)'
+    threshold: 5
+  - key: he3
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    query: '(קרן משפחתית OR פילנתרופ OR פילנתרופית) (תרומה OR מענקים OR עמותות)'
+    threshold: 5
   - key: q24
     outlet: Google News
     method: gnews_entity
