@@ -153,6 +153,8 @@ If it disagrees with your pass on donor, recipient, amount, type or scope, the s
 - **Reported:** passes Tests A and B, but something is not confirmed by a primary source: the gift is only in a news report or search result, the amount is unconfirmed or `Undisclosed`, or the donor is unnamed → **post it anyway**, with line 2 saying what is unconfirmed (section 5). The second pass still runs. Keep re-checking it (step 11); when confirmation arrives that changes a fact, queue an `Update: `.
 - **Conflicting:** sources or passes disagree on a fact → hold, and flag.
 - **Pending:** checks not finished in this run → hold until the next run. Never leave a row Pending only because a page is unreadable or a fact is missing: that is `Reported`.
+  **Not reasons to hold:** an unknown or undisclosed amount, an unnamed donor, an unclear donor entity type (foundation vs company), an undated page, a page missing from the cache, a figure found only in press coverage or a search excerpt, a government or pass-through funder. Each of those is `Reported`, with line 2 saying what is unconfirmed.
+  **Backlog (staff decision, 14 Dec):** G-20261203-02 (Sarasota Jewish Theatre), G-20261203-03 (Samueli → Merage JCC), G-20261206-01 (Nasenyi Synagogue), G-20261212-01 (Buchholtz → JNF-USA), G-20261213-01 (Nuttall → Sheba) and G-20261213-03 (Tulchinsky → Bar-Ilan/Hadassah) are to be posted as `Reported` now. Queue any of them not yet in the Post queue. Kellar → NYU posts only if a source ties the Kellars to Jewish giving (Test B).
 - **Dropped:** 30 days on hold with no confirmation, or first announced more than 14 days before it was found.
 
 Flags: `$10M+` (USD equivalent), `Anonymous donor`, `Conflicting amounts`. Combine them with ` · `.
