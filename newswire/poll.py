@@ -528,7 +528,10 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
             recent_cut = (now_utc() - timedelta(hours=6)).isoformat()
             recent = [c["url"] for c in handoff.load()["candidates"]
                       if (c.get("found_at") or "") >= recent_cut[:19]]
-            fetcher.run(recent)
+            # eJP's recent headlines (clear) and Daily Phil editions (fetched, encrypted)
+            # for the tracker's confirmation step and Friday self-audit.
+            from src import ejpindex
+            fetcher.run(recent + ejpindex.run())
         except Exception as e:  # noqa: BLE001
             print(f"  fetch: skipped ({type(e).__name__}: {e})")
         # Posts the tracker queued: it can't post to a Slack Connect channel itself.
@@ -544,7 +547,7 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
         state.record(live_state, files=("watcher_state.json", "status.json",
                                        "posted_log.json", "pending_gifts.json",
                                        "gift_candidates.json", "fetched",
-                                       "gift_posts.json"))
+                                       "gift_posts.json", "ejp_recent.json"))
     else:
         run_status.write()
     doc = status.load()

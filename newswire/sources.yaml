@@ -717,6 +717,36 @@ sources:
     threshold: 4
     query: "(site:prnewswire.com OR site:businesswire.com OR site:globenewswire.com) (\"largest gift\" OR \"major gift\" OR \"record gift\" OR \"transformational gift\" OR \"landmark gift\" OR endowment OR bequest OR \"names the\")"
 
+  # Added 2026-12-14 after an audit against the Daily Phil's Major Gifts (Nov 30-Dec 11).
+  # eJP's gifts came from communal papers and the recipients' own newsrooms, which no
+  # query above reached: the Rosenberg $30M bequest (Wisconsin Jewish Chronicle), the
+  # Tanenbaum $200M (Jewish Toronto), BC Hillel (hillel.org), Samueli $10M (Merage JCC
+  # blog), URJ $20M (urj.org press room), Fishman/Brodie (jewishphilly.org).
+  # Native feeds of communal outlets Google News barely indexes (a site: query returned
+  # their recipes and movie nights, never the Rosenberg bequest). hillel.org and
+  # jewishphilly.org 403 their feeds; jewishtoronto.com and jccoc.org have none — those
+  # are covered by the two queries below.
+  - key: wisconsin_jewish_chronicle
+    outlet: Wisconsin Jewish Chronicle
+    method: rss
+    url: https://www.jewishchronicle.org/feed/
+  - key: arizona_jewish_post
+    outlet: Arizona Jewish Post
+    method: rss
+    url: https://www.jewishaz.com/search/?f=rss
+  - key: communal_foundations
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "(\"Jewish Community Foundation\" OR \"Jewish Foundation\" OR \"Jewish Federation\" OR JCC OR Hillel OR \"day school\" OR yeshiva OR synagogue) (\"largest gift\" OR \"largest bequest\" OR \"transformational gift\" OR \"record gift\" OR \"million gift\" OR \"million bequest\" OR \"million donation\")"
+  - key: israel_institutions
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "(\"American Friends of\" OR Technion OR \"Hebrew University\" OR \"Tel Aviv University\" OR \"Bar-Ilan\" OR \"Ben-Gurion University\" OR Weizmann OR Sheba OR Hadassah OR \"Shaare Zedek\" OR \"Sapir College\" OR JNF) (gift OR donation OR endowment OR bequest OR pledge OR donates OR donated)"
+
   # ══ The funders themselves ═════════════════════════════════════════════════
   #
   # A foundation announcing its own grant is the earliest that grant is knowable —

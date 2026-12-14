@@ -62,22 +62,26 @@ def run() -> int:
             if len(row) < 3:
                 continue
             pid, gift_id, msg = row[0].strip(), row[1].strip(), row[2].strip()
-            if not pid.startswith("P-") or pid in log or not msg:
+            if not pid.startswith("P-") or pid in log or not msg or pid in {b[0] for b in batch}:
                 continue
-            batch.append((pid, gift_id, msg[:800]))
+            batch.append((pid, gift_id, msg[:3000] if pid.startswith(("P-weekly", "P-monthly")) else msg[:800]))
+        # Gifts go out together under one header, in the channel's original digest
+        # shape; weekly/monthly reports go out on their own, as written.
+        gifts = [b for b in batch if not b[0].startswith(("P-weekly", "P-monthly"))]
+        reports = [b for b in batch if b not in gifts]
+        messages = ([("*Major Gifts*\n" + "\n".join(m for _, _, m in gifts), gifts)] if gifts else [])
+        messages += [(m, [b]) for b in reports for m in [b[2]]]
         sent = 0
-        if batch:
-            # One message per run, in the channel's original digest shape.
-            text = "*Major Gifts*\n" + "\n".join(m for _, _, m in batch)
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        for text, rows in messages:
             try:
                 slack.post(text[:MAX_LEN])
             except Exception as e:  # noqa: BLE001
-                print(f"  gift posts: batch failed ({type(e).__name__}: {str(e)[:100]})")
-                batch = []
-            now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            for pid, gift_id, _ in batch:
+                print(f"  gift posts: post failed ({type(e).__name__}: {str(e)[:100]})")
+                continue
+            for pid, gift_id, _ in rows:
                 log[pid] = {"gift_id": gift_id, "posted_at": now}
-            sent = len(batch)
+            sent += len(rows)
         LOG.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n")
         if sent:
             print(f"  gift posts: {sent} posted")

@@ -16,7 +16,8 @@ Most candidates are NOT gifts. Expect to reject the large majority. Posting noth
 | Post queue sheet | `1c9tkG4DfW790ew-Ep4XOQHAIxRhtgKfhbo7YHVL7_lc`, tab `Sheet1` (Google Sheets connector) |
 | Posted log | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/gift_posts.json |
 | Time zone | America/New_York |
-| Start date | 2026-12-02. Never log or post a gift first announced before this date. |
+| Freshness window | A gift counts if it was first announced in the **last 14 days**. Older gifts are `Before window` (never posted). There is no fixed start date: an earlier one permanently rejected real gifts announced a day before it (the $30M Rosenberg bequest, Nishmat, BC Hillel). |
+| eJP index | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/ejp_recent.json: eJP's own stories from the last 21 days (date, title, url). Daily Phil editions from the last 8 days are also in the page cache (section "Reading web pages"); their **Major Gifts** section lists every gift eJP ran. |
 | Minimum gift size | None |
 
 The candidate feed is written every 15 minutes by the eJP newswire: headlines that look like a gift. **None are verified, and most are not gifts.** Many URLs are Google News redirects: search for the headline to find the real article.
@@ -62,8 +63,20 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 9. **Record** every processed candidate in `Candidates` (one row each, section 4), and every gift in `Gifts`.
 10. **Post or hold** (section 5). Queue Verified gifts only. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
     Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Also look for rows that are Verified but have no Post ID (posting was blocked before 14 Dec) and queue them now.
-11. **Re-check holds (the :10 run only).** Re-run steps 4 to 7 for every Gifts row whose Status is `Single source`, `Conflicting` or `Pending`. Upgrade when a primary source appears. Set `Dropped` after 30 days unconfirmed.
-12. **Sweep (the :40 run only).** Up to 5 WebSearch queries for gift language plus Jewish or Israel terms, or approved-donor names, from the last 24 hours. Treat hits exactly like candidates, with Candidate ID `sweep-<YYYYMMDD>-<n>`.
+11. **Re-check holds (the :10 run only).** For every Gifts row whose Status is `Single source`, `Conflicting` or `Pending`, **go and get the missing source; don't just wait for one to appear**:
+    a. Check the eJP index and this week's Daily Phil Major Gifts for the donor or recipient. If eJP has it, that confirms it (section 3).
+    b. Check the cache for every URL already queued for this row. Read any that have arrived.
+    c. If still unconfirmed, WebSearch for the recipient's own announcement (`"<recipient>" "<donor>" gift`, and the recipient's news or press page). Queue up to 3 new URLs in the Fetch queue, then note `awaiting fetch: <urls>` in the Check log. Never queue a URL already queued for this row.
+    d. Re-run steps 5 to 7 with whatever is now readable. Upgrade when confirmed.
+    Set `Dropped` after 30 days unconfirmed. A row whose Check log shows the same "no change" three runs in a row must get a new search in step c, not another copy of the note.
+12. **Sweep (the :40 run only).** Up to 5 WebSearch queries for gifts announced in the last 48 hours. Treat hits exactly like candidates, with Candidate ID `sweep-<YYYYMMDD>-<n>`.
+    **Never repeat a query used in the last 24 hours.** First read the notes of `sweep-` rows in `Candidates` from the last 24 hours, then pick unused queries from the families below, rotating through them. (Until 14 Dec the sweep ran the same "Israel university/hospital" query every hour and logged the same April gifts about 100 times.)
+    - Communal papers and newsrooms: Wisconsin Jewish Chronicle, Jewish Toronto (jewishtoronto.com), hillel.org, urj.org press room, jewishphilly.org, Jewish federations' and Jewish community foundations' news pages, JCC blogs, Jewish Journal, Jewish Exponent, Detroit Jewish News, Arizona Jewish Post, Canadian Jewish News, Jewish News UK, J. (Bay Area).
+    - Gift types: bequest or estate gift to a Jewish foundation; "largest gift in" + federation, JCC, Hillel, day school, camp or synagogue; naming gift + Jewish; endowed chair or program in Jewish studies or Israel studies; challenge or matching gift + Jewish.
+    - Israel: American Friends of <university or hospital>; Technion, Hebrew U, TAU, Bar-Ilan, BGU, Weizmann, Sheba, Hadassah, Shaare Zedek, Sapir, Reichman; JNF.
+    - Movements and networks: URJ, USCJ, OU, Chabad, Aish, NCSY, Moishe House, OneTable, Birthright, RootOne, Ramah, BBYO.
+    - Approved donors' names, when the tab has any.
+    Write the exact query text in each sweep row's note so the next sweep can avoid it.
 13. **Reports.** Friday: the first run at or after 12:00 ET posts the weekly report, unless `Side logs` already has a `Weekly report` row for today. The 1st of the month: the same for the monthly report (section 7).
 14. **Finish.** Update `Last checked` on every Gifts row you touched, release the lock, stop.
 
@@ -115,8 +128,11 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 4. **None of the above, or unclear?** Status `Pending`, do not post. If the recipient looks Jewish or Israel-related but isn't on the list, add an `Org list proposal` side log.
 
 ### Fact checks
-1. **Primary source.** The gift must appear in the recipient's or donor's own announcement: a press release, their website, an official social post or a filing. A news story alone is not enough. Wire releases (PR Newswire, Business Wire, GlobeNewswire) issued by the recipient or donor count as primary.
+1. **Primary source.** The gift must appear in the recipient's or donor's own announcement: a press release, their website, an official social post or a filing. Wire releases (PR Newswire, Business Wire, GlobeNewswire) issued by the recipient or donor count as primary.
+   **eJP's own reporting also counts as primary.** If the gift is in an eJP story (check the eJP index by donor or recipient name) or in a Daily Phil Major Gifts line, it is confirmed: use eJP's facts, link the eJP story, and say "eJP" in the Check log. eJP exclusives (the Hecht $2M to Sapir) often have no other public source.
+   Otherwise a news story alone is not enough.
 2. **Match the facts.** Donor, recipient, amount, currency and gift type must match the primary source exactly. Where a news story differs, use the primary source's numbers.
+   **Currency:** a bare `$` means the currency of the source's country: a Toronto foundation's "$200 million" is CAD, an Australian's is AUD. Record that currency and the USD equivalent. This is reading the source, not inventing a number, so it never holds a gift up. Only a source that explicitly contradicts itself makes it `Conflicting`.
 3. **Second independent source.** Another outlet, a filing, or the other party's announcement. A story that just copies the press release is not independent. A second source strengthens a post but is **not required** for Verified.
 4. **Pledge vs. cash.** Record a multi-year pledge once, at its full amount, on the date announced. Never record a pledge payment as a new gift.
 5. **Foundations.** Money going INTO a donor's own foundation or DAF counts. Grants coming back OUT of that same vehicle do not count again: note them in the original's Check log.
@@ -128,10 +144,11 @@ If it disagrees with your pass on donor, recipient, amount, type or scope, the s
 
 ### Status
 - **Verified:** passes Tests A and B, primary source read, facts match, both passes agree → post.
+- **eJP covered:** confirmed, but eJP published it more than 48 hours before you confirmed it. Record it and **do not post**: the channel exists to get ahead of eJP, and a days-late repeat is noise. It still counts in the self-audit as *caught late*.
 - **Single source:** only a news report, no primary source yet → hold.
 - **Conflicting:** sources or passes disagree → hold, and flag.
 - **Pending:** checks not finished, or Test B unclear → hold.
-- **Dropped:** 30 days on hold with no confirmation, or found to predate the start date.
+- **Dropped:** 30 days on hold with no confirmation, or first announced more than 14 days before it was found.
 
 Flags: `$10M+` (USD equivalent), `Anonymous donor`, `Conflicting amounts`. Combine them with ` · `.
 
@@ -140,9 +157,9 @@ Every Gifts row's Check log must let anyone click through and confirm the post: 
 
 ## 4. Sheet columns
 
-**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (search ejewishphilanthropy.com) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
+**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
 
-**Candidates:** Candidate ID · Headline · Outlet · URL · Found at · Processed at · Outcome (`Logged` / `Duplicate` / `Not a gift` / `Out of scope` / `Side log` / `Before start date`) · Gift ID · Note (one line: why).
+**Candidates:** Candidate ID · Headline · Outlet · URL · Found at · Processed at · Outcome (`Logged` / `Duplicate` / `Not a gift` / `Out of scope` / `Side log` / `Before window`) · Gift ID · Note (one line: why).
 
 **Side logs:** Log (`Government money` / `Campaign total` / `In-kind, no value` / `Donor list proposal` / `Org list proposal` / `Weekly report` / `Monthly report`) · Date · Organization / donor · Amount · Description · Source · Logged at.
 
@@ -172,6 +189,13 @@ Anything `Single source`, `Conflicting` or `Pending` is the hold queue. The :10 
 ## 7. Reports (queued to the channel like any post; Post ID `P-weekly-<YYYYMMDD>` or `P-monthly-<YYYYMM>`)
 
 - **Friday weekly:** verified gifts and total USD for the week (Mon–Fri ET); the top 5 gifts; gifts with no eJP coverage; anything still Conflicting; that week's side logs (government money, campaign totals, in-kind) and list proposals.
+  Then the **self-audit against eJP**. Read every Daily Phil from the week (cache) and list each line in its **Major Gifts** section. For each one, find the matching Gifts or Candidates row and mark it:
+  - *caught first*: posted before eJP ran it;
+  - *caught late*: posted after eJP ran it;
+  - *stuck*: in the ledger but never posted (say why);
+  - *missed*: never seen (say which source or query would have found it);
+  - *out of scope*: rejected by Test B. For these, add a `Donor list proposal` side log for the donor when eJP clearly treats them as a Jewish philanthropist, so staff can decide.
+  Report the counts in one line, then the stuck and missed items, one line each. Record each missed or stuck item as a `Side logs` row of type `Audit`, so the next week's rules can be fixed from them.
   Then a **spot-check list**: 10 to 20 random posts from the week, as links, headed "For a person to spot-check (any error → fix the rule that let it through)."
 - **Monthly:** totals by cause area, U.S. vs. Israel vs. elsewhere, and that month's donor and organization list proposals.
 

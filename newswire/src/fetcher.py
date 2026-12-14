@@ -100,8 +100,14 @@ def _links(html: str, base: str) -> str:
     return ("\n\nLINKS ON THIS PAGE:\n" + "\n".join(out)) if out else ""
 
 
+def _cap(url: str) -> int:
+    # A Daily Phil edition runs ~60K characters and its Major Gifts section sits near
+    # the end; the tracker's weekly self-audit needs all of it.
+    return 90000 if "ejewishphilanthropy.com/your-daily-phil" in url else MAX_CHARS
+
+
 def _extract(html: str, url: str) -> str:
-    return _extract_text(html, url)[:MAX_CHARS] + _links(html, url)
+    return _extract_text(html, url)[:_cap(url)] + _links(html, url)
 
 
 def _extract_text(html: str, url: str) -> str:
@@ -230,7 +236,7 @@ def run(candidate_urls: list[str]) -> int:
                     if r.status_code < 400:
                         entry["error"] = "bot challenge page"
                 else:
-                    text = text[:MAX_CHARS + 12000]
+                    text = text[:_cap(url) + 12000]
                     blob = f"URL: {url}\nFINAL_URL: {entry['final_url']}\nFETCHED: {entry['fetched_at']}\n\n{text}"
                     (DIR / f"{k}.enc").write_text(_encrypt(blob, key) + "\n")
                     entry["status"] = "ok"
