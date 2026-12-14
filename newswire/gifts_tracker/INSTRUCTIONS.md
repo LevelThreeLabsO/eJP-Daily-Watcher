@@ -39,7 +39,7 @@ curl -s "$RAW/$KEY.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -a -A -pass pass:"
 `FETCH_KEY` is given in your prompt; export it first. The page text starts with `URL:`, `FINAL_URL:` (the publisher's real address, so cite that one) and `FETCHED:` lines. It ends with **LINKS ON THIS PAGE** (anchor text -> URL). Use that list to find a specific release on an organization's press or news page, then queue that link.
 
 * Every candidate in the feed is fetched automatically when it's handed off. If `index.json` has no entry yet, the page is on its way, so leave the item for the next run.
-* **Any other page you need** (the recipient's press release, a newsroom page, a second outlet's article) must be requested. Append a row to the **Fetch queue** sheet `1lmXH4XkgNbO5KtRvTVDRFY51hWAXwTwKXXQ5IKSdYjs`, tab `Sheet1`: `URL | requested-at (date -u) | why`. It is fetched within about 15 minutes. Keep the gift `Pending` with the note "awaiting fetch: <url>" and finish the check on a later run, especially the :10 re-check.
+* **Any other page you need** (the recipient's press release, a newsroom page, a second outlet's article) must be requested. Append a row to the **Fetch queue** sheet `1lmXH4XkgNbO5KtRvTVDRFY51hWAXwTwKXXQ5IKSdYjs`, tab `Sheet1`: `URL | requested-at (date -u) | why`. It is fetched within about 15 minutes. Keep the gift `Pending` with the note "awaiting fetch: <url>" and finish the check on the next run's re-check.
 * An index entry with `"status": "error"` means that page cannot be fetched (paywall, block). Treat it as unread and look for another source.
 * WebSearch still works. Use it to *find* URLs for primary sources, then queue them. A search excerpt alone is not reading the page: if you rely on one, write "search excerpt only" in the Check log, and it can never count as the primary source.
 * Never fill a field from a page you did not read.
@@ -63,7 +63,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 9. **Record** every processed candidate in `Candidates` (one row each, section 4), and every gift in `Gifts`.
 10. **Post or hold** (section 5). Queue Verified gifts only. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
     Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Also look for rows that are Verified but have no Post ID (posting was blocked before 14 Dec) and queue them now.
-11. **Re-check holds (the :10 run only).** For every Gifts row whose Status is `Single source`, `Conflicting` or `Pending`, **go and get the missing source; don't just wait for one to appear**:
+11. **Re-check holds (every run).** For every Gifts row whose Status is `Single source`, `Conflicting` or `Pending`, **go and get the missing source; don't just wait for one to appear**:
     a. Check the eJP index and this week's Daily Phil Major Gifts for the donor or recipient. If eJP has it, that confirms it (section 3).
     b. Check the cache for every URL already queued for this row. Read any that have arrived.
     c. If still unconfirmed, WebSearch for the recipient's own announcement (`"<recipient>" "<donor>" gift`, and the recipient's news or press page). Queue up to 3 new URLs in the Fetch queue, then note `awaiting fetch: <urls>` in the Check log. Never queue a URL already queued for this row.
@@ -71,7 +71,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
     Set `Dropped` after 30 days unconfirmed. A row whose Check log shows the same "no change" three runs in a row must get a new search in step c, not another copy of the note.
     **Step c is mandatory, not optional.** Every hold still unconfirmed after a and b gets at least one WebSearch this run, and its Check log line must name the query and the URLs you queued (or "no new URL found: <query>"). A re-check that runs no WebSearch while holds remain is a failed run. If time runs short, work the holds largest amount first and note which ones you reached.
     A hold whose only open question is currency is resolved by the currency rule in section 3: apply it, don't wait.
-12. **Sweep (the :40 run only).** Up to 5 WebSearch queries for gifts announced in the last 48 hours. Treat hits exactly like candidates, with Candidate ID `sweep-<YYYYMMDD>-<n>`.
+12. **Sweep (every run).** Up to 3 WebSearch queries for gifts announced in the last 48 hours. Treat hits exactly like candidates, with Candidate ID `sweep-<YYYYMMDD>-<n>`.
     **Never repeat a query used in the last 24 hours.** First read the notes of `sweep-` rows in `Candidates` from the last 24 hours, then pick unused queries from the families below, rotating through them. (Until 14 Dec the sweep ran the same "Israel university/hospital" query every hour and logged the same April gifts about 100 times.)
     - Communal papers and newsrooms: Wisconsin Jewish Chronicle, Jewish Toronto (jewishtoronto.com), hillel.org, urj.org press room, jewishphilly.org, Jewish federations' and Jewish community foundations' news pages, JCC blogs, Jewish Journal, Jewish Exponent, Detroit Jewish News, Arizona Jewish Post, Canadian Jewish News, Jewish News UK, J. (Bay Area).
     - Gift types: bequest or estate gift to a Jewish foundation; "largest gift in" + federation, JCC, Hillel, day school, camp or synagogue; naming gift + Jewish; endowed chair or program in Jewish studies or Israel studies; challenge or matching gift + Jewish.
@@ -186,7 +186,7 @@ _For a new Jan Koum JCC in Sunnyvale, opening in late 2028._
 
 ## 6. Hold queue
 
-Anything `Single source`, `Conflicting` or `Pending` is the hold queue. The :10 run re-checks it every hour (step 11).
+Anything `Single source`, `Conflicting` or `Pending` is the hold queue. Every run re-checks it, every 15 minutes (step 11).
 
 ## 7. Reports (queued to the channel like any post; Post ID `P-weekly-<YYYYMMDD>` or `P-monthly-<YYYYMM>`)
 
