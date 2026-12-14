@@ -220,6 +220,12 @@ def run(args) -> int:
         if scorer.admits(verdict, item.threshold):
             item.category = scorer.categorize(item.title, item.body)
             scored.append(item)
+        elif (config.get("gift_output") == "candidates"
+              and scorer.candidate_floor(scorer.score_stream("major_gift", item.title, item.body, item.author))):
+            # Loose bar for the tracker, which verifies everything. See Scorer.candidate_floor.
+            item.category = "major_gift"
+            item.axes = list(item.axes) + ["floor"]
+            scored.append(item)
         elif args.dry_run and args.verbose:
             why = f"veto:{verdict.vetoed}" if verdict.vetoed else f"score {verdict.score}"
             print(f"  · drop [{why}] {item.outlet}: {item.title[:70]}")

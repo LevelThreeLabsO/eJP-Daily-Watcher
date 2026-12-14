@@ -239,6 +239,25 @@ class Scorer:
             threshold = max(threshold, int(off))
         return verdict.score >= threshold
 
+    def candidate_floor(self, verdict: Verdict) -> bool:
+        """The looser bar for handing an item to the Gifts Tracker (candidates mode).
+
+        The tracker verifies every candidate with web search, so a false positive costs a
+        few seconds of its time while a false negative is a gift eJP runs and we never
+        see. Measured on two weeks of Daily Phil Major Gifts (Dec 2026), the normal gate
+        dropped "Amsterdam Approves $27 Million Independent Fund to Support Jewish Life"
+        (jewish + money, no giving verb), "Civic Spirit awarded four-year grant by TruBob
+        Fund" (giving only, score 3) and "Forward board members give $250,000 to endow
+        investigative journalism" (giving + money, but no Jewish word). This admits any
+        un-vetoed item with a giving verb, or a Jewish word plus money/recipient/gift form.
+        """
+        if verdict.vetoed:
+            return False
+        axes = set(verdict.axes)
+        if "giving" in axes and verdict.score >= 3:
+            return True
+        return "jewish" in axes and bool(axes & {"money", "recipient", "gift_form"})
+
     def route(self, title: str, body: str = "", author: str = "",
               source_threshold: int | None = None) -> tuple[str | None, Verdict | None]:
         """Which channel this item belongs in, if any.
