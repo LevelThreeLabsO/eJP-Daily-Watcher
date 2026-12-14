@@ -55,23 +55,29 @@ def run() -> int:
         if not slack.configured:
             print("  gift posts: SLACK_GIFTS not set")
             return 0
-        log, sent = _load(), 0
+        log, batch = _load(), []
         for row in _rows(qid):
-            if sent >= MAX_PER_RUN:
+            if len(batch) >= MAX_PER_RUN:
                 break
             if len(row) < 3:
                 continue
             pid, gift_id, msg = row[0].strip(), row[1].strip(), row[2].strip()
             if not pid.startswith("P-") or pid in log or not msg:
                 continue
+            batch.append((pid, gift_id, msg[:800]))
+        sent = 0
+        if batch:
+            # One message per run, in the channel's original digest shape.
+            text = "*Major Gifts*\n" + "\n".join(m for _, _, m in batch)
             try:
-                slack.post(msg[:MAX_LEN])
+                slack.post(text[:MAX_LEN])
             except Exception as e:  # noqa: BLE001
-                print(f"  gift posts: {pid} failed ({type(e).__name__}: {str(e)[:100]})")
-                continue
-            log[pid] = {"gift_id": gift_id,
-                        "posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-            sent += 1
+                print(f"  gift posts: batch failed ({type(e).__name__}: {str(e)[:100]})")
+                batch = []
+            now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            for pid, gift_id, _ in batch:
+                log[pid] = {"gift_id": gift_id, "posted_at": now}
+            sent = len(batch)
         LOG.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n")
         if sent:
             print(f"  gift posts: {sent} posted")

@@ -151,24 +151,19 @@ Append rows with the Sheets connector's append tool. Update a cell in place only
 ## 5. Posting to the channel
 
 **How a post is sent.** Append one row to the Post queue sheet: `Post ID | Gift ID | Message | Queued at (date -u)`. The Post ID is `P-<Gift ID>` for the first post and `P-<Gift ID>-u<n>` for updates. The newswire posts each new Post ID to the channel within about 15 minutes, through a webhook, and lists it in the Posted log. **Never queue the same Post ID twice, and never queue a gift whose `P-<Gift ID>` already appears in the Post queue.**
-The message uses **Slack mrkdwn**, not standard markdown: `*bold*` (single asterisks) and links as `<url|text>`. Put real line breaks between lines. Webhook posts cannot go into threads, so an update is a new message whose first line is `↪️ Update to: <donor> → <recipient>`.
-
-Post only gifts that pass Tests A and B and are **Verified**. A `Conflicting` gift is posted only with the flag line. **Never post a raw headline.** If you can't fill in donor, recipient and amount (or `Undisclosed`), do not post.
+The message uses **Slack mrkdwn**: `*bold*` (single asterisks), `_italic_`, links as `<url|text>`. It is **exactly two lines**, in the channel's original digest format. Do not add a header: the newswire adds `*Major Gifts*` above each batch.
 
 ```
-💰 $25M | Jane and John Doe Family Foundation → Hebrew University
-Endowed chair and fellowship program in brain science
-Type: 5-year pledge | Announced: Dec 2, 2026 | Cause: Israel / research
-Why it counts: To an Israeli university
-Source: <primary link|Hebrew University> | Also: <other link|JNS>
-eJP coverage: none yet
+• *<best article or release URL|$50M from Koum Family Foundation to Oshman Family JCC>*: Oshman Family JCC · Dec 2
+_For a new Jan Koum JCC in Sunnyvale, opening in late 2028._
 ```
 
-- Undisclosed: `💰 Undisclosed |` or the source's wording, such as `💰 Seven-figure |`. Non-USD: `💰 ₪40M (~$11M) |`.
-- Gifts needing review get a first line: `⚠️ Needs human check: $10M+` (or `Conflicting amounts`, or `Anonymous donor`; combine with ` · `).
-- A gift of **$5M or more** with no eJP story gets a last line: `📝 No eJP story yet`.
-- **One gift, one post.** An update (new source, corrected amount, status change, eJP coverage appearing) gets a short `↪️ Update to:` message, only when the change matters. Never repost the gift.
-- Plain language. No adjectives like "transformational" or "historic" unless quoting the source.
+- Line 1: a bullet, then a bold link. The link text is `<amount> from <donor> to <recipient>`, written by you and never the raw headline. After the colon comes the name of the outlet or organization you linked, then ` · ` and the announcement date (`Dec 2`). Link the eJP story if one exists; otherwise the primary source.
+- Undisclosed amount: `Gift from <donor> to <recipient>`, or use the source's wording ("Seven-figure gift from …"). Non-USD: `₪40M (~$11M) from …`. A pledge: `$25M pledge from …`.
+- Line 2: one plain italic sentence saying what the money is for. No adjectives like "transformational" unless quoting the source.
+- Nothing else: no emoji, no flag lines, no "Why it counts" and no coverage lines. Those belong in the Sheet only.
+- Post only gifts that pass Tests A and B and are **Verified**. If you can't name donor, recipient and amount (or `Undisclosed`), do not post.
+- **One gift, one post.** An update that matters (corrected amount, a new eJP story) uses the same two lines with link text starting `Update: `. Never repost the gift otherwise.
 
 ## 6. Hold queue
 
