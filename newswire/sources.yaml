@@ -429,6 +429,42 @@ sources:
     window_minutes: 360
     query: 'rabbi OR rabbinic (conference OR convention OR gathering OR mission)'
     threshold: 5
+  - key: q24
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    query: '"Jewish studies" OR "Jewish law" OR "Judaic" OR "Holocaust studies" (gift OR endowment OR endows OR chair)'
+    threshold: 5
+  - key: q25
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    query: '(Forward OR JTA OR "Jewish newspaper" OR "Jewish media") (endow OR endowment OR gift OR donation)'
+    threshold: 5
+  - key: q26
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    query: '(archive OR archives OR collection) donated (Jewish OR YIVO OR "Center for Jewish History" OR Holocaust)'
+    threshold: 5
+  - key: q27
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    query: '(Jewish community OR Jewish life OR antisemitism) fund (city OR government OR ministry) million'
+    threshold: 5
+  - key: q28
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    query: '("family foundation" OR philanthropists) Israeli nonprofits (grants OR awards OR NIS)'
+    threshold: 5
+  - key: q29
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    query: '(Chabad OR shluchim OR Aish OR "Civic Spirit" OR "Jewish day school") (grant OR grants OR gift OR funding)'
+    threshold: 5
 
   # ══ Jewish and Israel giving vocabulary, not restricted to any outlet ═══════
   #
