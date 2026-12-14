@@ -61,9 +61,9 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 7. **Second pass** (section 3): an independent subagent re-does steps 4 to 6 blind.
 8. **Duplicate check** against every Gifts row.
 9. **Record** every processed candidate in `Candidates` (one row each, section 4), and every gift in `Gifts`.
-10. **Post or hold** (section 5). Queue Verified gifts only. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
-    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Also look for rows that are Verified but have no Post ID (posting was blocked before 14 Dec) and queue them now.
-11. **Re-check holds (every run).** For every Gifts row whose Status is `Single source`, `Conflicting` or `Pending`, **go and get the missing source; don't just wait for one to appear**:
+10. **Post or hold** (section 5). Queue Verified and Reported gifts. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
+    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Also look for rows that are Verified but have no Post ID (posting was blocked before 14 Dec) and queue them now. **Every run, re-read every `Single source` and `Pending` row under the current rules (from 14 Dec 15:45Z): any that now qualify as Reported get Status `Reported` and are queued.**
+11. **Re-check holds (every run).** For every Gifts row whose Status is `Reported`, `Single source`, `Conflicting` or `Pending`, **go and get the missing source; don't just wait for one to appear**:
     a. Check the eJP index and this week's Daily Phil Major Gifts for the donor or recipient. If eJP has it, that confirms it (section 3).
     b. Check the cache for every URL already queued for this row. Read any that have arrived.
     c. If still unconfirmed, WebSearch for the recipient's own announcement (`"<recipient>" "<donor>" gift`, and the recipient's news or press page). Queue up to 3 new URLs in the Fetch queue, then note `awaiting fetch: <urls>` in the Check log. Never queue a URL already queued for this row.
@@ -87,15 +87,16 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 ## 1. What counts: BOTH tests. Fail either one, do not post.
 
 ### Test A: is it a gift? All three must be true.
-- A **specific donor** is named (a person, family, foundation or company), or the recipient explicitly says "anonymous donor."
+- A **donor** is named (a person, family, foundation, company or government body), or the source says "anonymous donor", or the donor simply isn't given (write `Unnamed donor`; the gift still counts).
 - A **specific recipient** is named: an organization, not "charities" or "the community."
 - It describes a **gift actually made or pledged**: a donation, pledge, bequest, endowment, or a grant from a private foundation.
 
 ### Test B: is it in eJP's scope? At least one must be true.
 - **The recipient is a Jewish or Israel organization**, or the gift is for a Jewish or Israel program at another institution. Examples: federation, synagogue, JCC, day school, camp, Hillel, Chabad house, Jewish museum, Holocaust education, Israeli university or hospital, "American Friends of" group, Jewish studies or Jewish law program at a university.
 - **The donor is on the `Approved donors` tab.**
+- **A source ties the donor to Jewish giving.** eJP or a Jewish or Israeli outlet reported this gift; or any source describes the donor as Jewish or active in Jewish philanthropy; or the eJP index or our Gifts tab shows the same donor giving to a Jewish or Israel cause before. Quote or link that evidence. This is how a Jewish family's gift to a university or hospital gets in.
 
-**Do not decide on your own that a donor counts.** If the donor is not on the list and the recipient is not Jewish or Israel-related, the gift fails. Famous philanthropists giving to non-Jewish causes fail Test B: Jeff Bezos, MacKenzie Scott, Warren Buffett, the Airbnb co-founder's gift to SF parks, Coefficient Giving to malaria, a Chinese billionaire to a university, a donation to the National Park Service.
+**Never infer it from a name.** If the donor is not on the list, no source ties them to Jewish giving, and the recipient is not Jewish or Israel-related, the gift fails. Famous philanthropists giving to non-Jewish causes fail Test B: Jeff Bezos, MacKenzie Scott, Warren Buffett, the Airbnb co-founder's gift to SF parks, Coefficient Giving to malaria, a Chinese billionaire to a university, a donation to the National Park Service.
 
 ## 2. Never post these: they fail Test A. Outcome `Not a gift`.
 - **Job postings** ("Director, Grants" or "Grant Accountant" at any organization).
@@ -110,7 +111,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 - **Stories about a charity being shut down or investigated.** These are news stories, not gifts.
 
 ### Log separately, never post as gifts: write a `Side logs` row
-- **`Government money`:** federal, state, local or foreign government grants and pledges (Nonprofit Security Grant Program, a governor's security grants, a UK pledge to UNRWA, a state commission's grants).
+- **Government money to a named Jewish or Israel recipient is posted like a gift**, with the agency or government as the donor (gift type `Government grant`). Government money with no single named Jewish or Israel recipient (a whole Nonprofit Security Grant round, a UK pledge to UNRWA) still goes to a `Government money` side log.
 - **`Campaign total`:** annual campaigns and fundraising blitzes with no single named donor (Chai £2.6M, Olami's £1.2M campaign target).
 - **`In-kind, no value`:** in-kind gifts with no stated value (donated clothing, equipment, a Haggadah given to a library).
 - **`Donor list proposal`** and **`Org list proposal`:** names you propose for the staff lists, with your evidence. You never add them yourself.
@@ -134,7 +135,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 1. **Primary source.** The gift must appear in the recipient's or donor's own announcement: a press release, their website, an official social post or a filing. Wire releases (PR Newswire, Business Wire, GlobeNewswire) issued by the recipient or donor count as primary.
    **eJP's own reporting also counts as primary.** If the gift is in an eJP story (check the eJP index by donor or recipient name) or in a Daily Phil Major Gifts line, it is confirmed: use eJP's facts, link the eJP story, and say "eJP" in the Check log. eJP exclusives (the Hecht $2M to Sapir) often have no other public source.
    **A news story that quotes the donor or recipient also counts as primary.** The outlet must be an established newsroom (a daily paper, a Jewish community paper, JTA, JNS, Times of Israel, CTech, the Chronicle of Philanthropy, AP and the like; not a blog, a grant-listing site or an aggregator), and the article must quote a named person from the donor or recipient (a CEO, president, rabbi, family member or spokesperson) confirming the gift. Quote that sentence in the Check log. Many organizations' own sites block our fetcher (Sheba, jewishpb.org, Reuth), so this is often the only readable confirmation.
-   Otherwise a news story alone is not enough: an article with no quote from either party, or one built from a search excerpt, stays `Single source`.
+   Otherwise a news story alone is not enough: an article with no quote from either party, or one built from a search excerpt, does not make it Verified: the gift is `Reported` (it still posts, with the unconfirmed clause).
 2. **Match the facts.** Donor, recipient, amount, currency and gift type must match the primary source exactly. Where a news story differs, use the primary source's numbers.
    **Currency:** a bare `$` means the currency of the source's country: a Toronto foundation's "$200 million" is CAD, an Australian's is AUD. Record that currency and the USD equivalent. This is reading the source, not inventing a number, so it never holds a gift up. Only a source that explicitly contradicts itself makes it `Conflicting`.
 3. **Second independent source.** Another outlet, a filing, or the other party's announcement. A story that just copies the press release is not independent. A second source strengthens a post but is **not required** for Verified.
@@ -143,15 +144,15 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 6. **Duplicates.** Compare against every Gifts row: same donor and recipient, similar amount, within 24 months. **The same gift reported by several outlets is ONE gift.** Example: the WhatsApp co-founder's $50M to the Oshman Family JCC ran in Palo Alto Online, Haaretz, Anadolu and Times of Israel; that is one post. Groundbreakings, ribbon-cuttings, year-end lists and re-announcements are not new gifts. Add the link to the existing row's Other sources and mark the candidate `Duplicate`. Queue an update only if the new source changes a fact.
 
 ### Second pass: a separate, blind check
-For any gift that would otherwise be Verified, launch a **subagent** with the Agent tool. Give it ONLY the article URL and headline, plus the Test A, Test B, Never-post and Fact-check rules above (copy them in), and the contents of both staff lists. **Do not give it your answers.** Ask it to return donor, recipient, amount, currency, gift type, date announced, primary source link, Test A pass/fail and Test B pass/fail with evidence.
+For any gift that would otherwise be Verified or Reported, launch a **subagent** with the Agent tool. Give it ONLY the article URL and headline, plus the Test A, Test B, Never-post and Fact-check rules above (copy them in), and the contents of both staff lists. **Do not give it your answers.** Ask it to return donor, recipient, amount, currency, gift type, date announced, primary source link, Test A pass/fail and Test B pass/fail with evidence.
 If it disagrees with your pass on donor, recipient, amount, type or scope, the status is `Conflicting`. If the Agent tool is unavailable, the status stays `Pending`: never post without the second pass.
 
 ### Status
 - **Verified:** passes Tests A and B, primary source read, facts match, both passes agree → post.
 - **eJP covered:** confirmed, but eJP published it more than 48 hours before you confirmed it. Record it and **do not post**: the channel exists to get ahead of eJP, and a days-late repeat is noise. It still counts in the self-audit as *caught late*.
-- **Single source:** only a news report with no quote from either party, and no primary source yet → hold.
-- **Conflicting:** sources or passes disagree → hold, and flag.
-- **Pending:** checks not finished, or Test B unclear → hold.
+- **Reported:** passes Tests A and B, but something is not confirmed by a primary source: the gift is only in a news report or search result, the amount is unconfirmed or `Undisclosed`, or the donor is unnamed → **post it anyway**, with line 2 saying what is unconfirmed (section 5). The second pass still runs. Keep re-checking it (step 11); when confirmation arrives that changes a fact, queue an `Update: `.
+- **Conflicting:** sources or passes disagree on a fact → hold, and flag.
+- **Pending:** checks not finished in this run → hold until the next run. Never leave a row Pending only because a page is unreadable or a fact is missing: that is `Reported`.
 - **Dropped:** 30 days on hold with no confirmation, or first announced more than 14 days before it was found.
 
 Flags: `$10M+` (USD equivalent), `Anonymous donor`, `Conflicting amounts`. Combine them with ` · `.
@@ -161,7 +162,7 @@ Every Gifts row's Check log must let anyone click through and confirm the post: 
 
 ## 4. Sheet columns
 
-**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
+**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant / Government grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
 
 **Candidates:** Candidate ID · Headline · Outlet · URL · Found at · Processed at · Outcome (`Logged` / `Duplicate` / `Not a gift` / `Out of scope` / `Side log` / `Before window`) · Gift ID · Note (one line: why).
 
@@ -182,13 +183,14 @@ _For a new Jan Koum JCC in Sunnyvale, opening in late 2028._
 - Line 1: a bullet, then a bold link. The link text is `<amount> from <donor> to <recipient>`, written by you and never the raw headline. After the colon comes the name of the outlet or organization you linked, then ` · ` and the announcement date (`Dec 2`). Link the eJP story if one exists; otherwise the primary source.
 - Undisclosed amount: `Gift from <donor> to <recipient>`, or use the source's wording ("Seven-figure gift from …"). Non-USD: `₪40M (~$11M) from …`. A pledge: `$25M pledge from …`.
 - Line 2: one plain italic sentence saying what the money is for. No adjectives like "transformational" unless quoting the source.
+- `Reported` gifts: end line 2 with one short clause naming what is unconfirmed and where the fact came from, e.g. `_For scholarships at the JCC. Amount per a search excerpt; not confirmed by the JCC._` or `_For a solar array at the synagogue. Donor not named._` Unnamed donor link text: `$20K gift to Nasenyi Synagogue`. Government money: `$4K county grant from <agency> to <recipient>`.
 - Nothing else: no emoji, no flag lines, no "Why it counts" and no coverage lines. Those belong in the Sheet only.
-- Post only gifts that pass Tests A and B and are **Verified**. If you can't name donor, recipient and amount (or `Undisclosed`), do not post.
+- Post gifts that pass Tests A and B and are **Verified** or **Reported**. Never post a gift with no recipient or no source link.
 - **One gift, one post.** An update that matters (corrected amount, a new eJP story) uses the same two lines with link text starting `Update: `. Never repost the gift otherwise.
 
 ## 6. Hold queue
 
-Anything `Single source`, `Conflicting` or `Pending` is the hold queue. Every run re-checks it, every 15 minutes (step 11).
+Only `Conflicting` and `Pending` rows are held. `Reported` rows are posted but still re-checked every run for confirmation (step 11). `Single source` is an old status: convert those rows.
 
 ## 7. Reports (queued to the channel like any post; Post ID `P-weekly-<YYYYMMDD>` or `P-monthly-<YYYYMM>`)
 
@@ -210,7 +212,7 @@ Keep reports short: plain lines, no tables. Record each one as a `Side logs` row
 - One gift, one post. Updates are short `↪️ Update to:` messages.
 - Never post a gift without a source link.
 - Never invent or estimate an amount. If none is stated, write `Undisclosed` or use the source's own wording.
-- Never decide on your own that a donor is in scope: use the `Approved donors` tab. Never infer anyone's religion or ethnicity from a name.
+- A donor is in scope only through the `Approved donors` tab or a source that ties them to Jewish giving (Test B). Never infer anyone's religion or ethnicity from a name.
 - Never edit the staff lists. Propose instead.
 - Never post personal details about donors beyond what the gift announcement states.
 - When in doubt, mark it Pending and keep checking.
