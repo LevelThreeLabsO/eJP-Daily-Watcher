@@ -547,8 +547,12 @@ def _housekeeping(run_status: status.Run, slack: SlackClient, live_state: dict, 
                       if (c.get("found_at") or "") >= recent_cut[:19]]
             # eJP's recent headlines (clear) and Daily Phil editions (fetched, encrypted)
             # for the tracker's confirmation step and Friday self-audit.
+            # eJP's gift stories go first so their pages are cached before the
+            # tracker's next run (ejpindex also hands them to the tracker).
             from src import ejpindex
-            fetcher.run(recent + ejpindex.run())
+            ejp = ejpindex.run()
+            fetcher.run([u for u in ejp if "your-daily-phil" not in u] + recent
+                        + [u for u in ejp if "your-daily-phil" in u])
         except Exception as e:  # noqa: BLE001
             print(f"  fetch: skipped ({type(e).__name__}: {e})")
         # Posts the tracker queued: it can't post to a Slack Connect channel itself.

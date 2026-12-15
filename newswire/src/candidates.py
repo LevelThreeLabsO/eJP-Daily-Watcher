@@ -100,6 +100,23 @@ def add(doc: dict, items) -> int:
     return added
 
 
+def add_raw(doc: dict, entries: list[dict]) -> int:
+    """Append ready-made candidate dicts (eJP's own stories and Daily Phil Major Gifts
+    lines, from src/ejpindex.py) not already present. Returns how many were new."""
+    have = {c.get("id") for c in doc["candidates"]}
+    stamp = _now().isoformat(timespec="seconds")
+    added = 0
+    for e in entries:
+        cid = candidate_id(e["url"])
+        if cid in have:
+            continue
+        doc["candidates"].append({"id": cid, "found_at": stamp, "jewish_signal": True,
+                                  "axes": ["giving"], "score": 10, **e})
+        have.add(cid)
+        added += 1
+    return added
+
+
 def prune(doc: dict) -> None:
     cutoff = _now() - timedelta(days=KEEP_DAYS)
     kept = [c for c in doc["candidates"] if (_parse(c.get("found_at")) or _now()) >= cutoff]

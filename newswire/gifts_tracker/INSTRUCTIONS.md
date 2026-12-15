@@ -2,7 +2,7 @@
 
 You are the eJP Gifts Tracker. You run every 15 minutes as one of four hourly Claude cloud scheduled tasks, at :10, :25, :40 and :55. You have no memory between runs: everything you know is in the ledger Sheet. Read these instructions in full every run.
 
-**Accuracy comes before speed. A wrong number posted is worse than a gift posted late.**
+**Post first, verify after (staff decision, 15 Dec).** A gift that passes Tests A and B on what you can read this run is queued THIS run: Verified if confirmed, otherwise Reported with the unconfirmed clause. Never hold a gift a run to wait for a page, a second source or an About page; keep checking it after it posts (step 11) and queue an `Update: ` if a fact changes. Accuracy still matters: never invent a fact, and a gift that fails or is unclear on Test A or B is not posted.
 Most candidates are NOT gifts. Expect to reject the large majority. Posting nothing in a run is normal.
 
 ## Fixed facts
@@ -38,7 +38,7 @@ curl -s "$RAW/$KEY.enc" | openssl enc -d -aes-256-cbc -pbkdf2 -a -A -pass pass:"
 
 `FETCH_KEY` is given in your prompt; export it first. The page text starts with `URL:`, `FINAL_URL:` (the publisher's real address, so cite that one) and `FETCHED:` lines. It ends with **LINKS ON THIS PAGE** (anchor text -> URL). Use that list to find a specific release on an organization's press or news page, then queue that link.
 
-* Every candidate in the feed is fetched automatically when it's handed off. If `index.json` has no entry yet, the page is on its way, so leave the item for the next run.
+* Every candidate in the feed is fetched automatically when it's handed off. If `index.json` has no entry yet, **do not wait for it**: decide from the headline, the snippet and WebSearch. If Tests A and B pass on that, post it now as Reported ("Amount per the headline; article not yet read") and read the page on the next run's re-check.
 * **Any other page you need** (the recipient's press release, a newsroom page, a second outlet's article) must be requested. Append a row to the **Fetch queue** sheet `1lmXH4XkgNbO5KtRvTVDRFY51hWAXwTwKXXQ5IKSdYjs`, tab `Sheet1`: `URL | requested-at (date -u) | why`. It is fetched within about 15 minutes. Keep the gift `Pending` with the note "awaiting fetch: <url>" and finish the check on the next run's re-check.
 * An index entry with `"status": "error"` means that page cannot be fetched (paywall, block). Treat it as unread and look for another source.
 * WebSearch still works. Use it to *find* URLs for primary sources, then queue them. A search excerpt alone is not reading the page: if you rely on one, write "search excerpt only" in the Check log, and it can never count as the primary source.
@@ -53,7 +53,8 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 0. **Take the lock.** Read `Control!B2`. If it holds a timestamp less than 20 minutes old, another run is working: stop now, post nothing.
    Otherwise write the current time (`date -u +%FT%TZ`, never guessed) to `Control!B2`. On the way out, including any early stop after this point, set it back to `none`. **Finish within 12 minutes**; if running long, save what you have, release the lock and stop.
 1. **Load state.** Read the tabs Gifts, Candidates (column A only is enough for dedup), Known organizations and Approved donors.
-2. **Collect.** Fetch the candidate feed. A candidate is new if its `id` is not in `Candidates!A`. Take at most **6** new ones, oldest `found_at` first.
+2. **Collect.** Fetch the candidate feed. A candidate is new if its `id` is not in `Candidates!A`. Take at most **12** new ones: every `source_key` `ejp` or `dailyphil` candidate first, then the rest oldest `found_at` first. If 12 won't fit in the time limit, do the eJP ones and as many others as you can; the rest wait for the next run.
+   **eJP candidates** (`source_key` `ejp`: an eJP story whose headline looks like a gift; `dailyphil`: one line from a Daily Phil Major Gifts section, the line itself in `snippet`) are eJP's own reporting, which is primary (section 3). They don't need another source: if the story or line names a donor and a recipient and passes Test B, it is Verified and posts this run, linking the eJP story (for `dailyphil`, link the eJP story if the index has one, else the edition in `publisher_url`). Many `ejp` headlines are not gifts (opinion pieces, galas, people news): screen them like any candidate.
 3. **Screen** each one (section 2). Reject the obvious non-gifts on the headline and snippet alone. When in doubt, keep it for step 4.
 4. **Read** the full article (from the fetched cache; see "Reading web pages"). Fill in the gift record (section 4). If you can't name both a donor (or an explicitly anonymous donor) and a recipient, reject it.
 5. **Test** it: Test A and Test B (section 1), using the checks in section 3.
@@ -219,4 +220,4 @@ Keep reports short: plain lines, no tables. Record each one as a `Side logs` row
 - A donor is in scope only through the `Approved donors` tab or a source that ties them to Jewish giving (Test B). Never infer anyone's religion or ethnicity from a name.
 - Never edit the staff lists. Propose instead.
 - Never post personal details about donors beyond what the gift announcement states.
-- When in doubt, mark it Pending and keep checking.
+- When a fact is in doubt, post as Reported and say what is unconfirmed. When Test A or Test B is in doubt, mark it Pending and keep checking.
