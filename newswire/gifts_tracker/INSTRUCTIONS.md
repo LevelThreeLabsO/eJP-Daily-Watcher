@@ -79,6 +79,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
     - Israel: American Friends of <university or hospital>; Technion, Hebrew U, TAU, Bar-Ilan, BGU, Weizmann, Sheba, Hadassah, Shaare Zedek, Sapir, Reichman; JNF.
     - Movements and networks: URJ, USCJ, OU, Chabad, Aish, NCSY, Moishe House, OneTable, Birthright, RootOne, Ramah, BBYO.
     - Approved donors' names, when the tab has any.
+    - Roster donors: one query per run on a roster name plus "gift" OR "donates" OR "pledge" for the last 48 hours. Prefer people whose evidence lists several sources, a donor roll, or board seats at 3+ Jewish orgs. Rotate; never repeat a name used in the last 7 days.
 13. **Miss check (every run).** Read `major_gifts` in `newswire/ejp_recent.json` (every Daily Phil Major Gifts item of the last 8 days, one per row) and go through it **item by item**; headlines in `posts` are not enough. Do this for items dated in the last 48 hours. For each gift there that has no Gifts row, process it now as a candidate (Candidate ID `miss-<YYYYMMDD>-<n>`), and add a `Missed` side log naming the gift, the source eJP used, and which sweep family should have found it. Do not post anything about misses; the side log is the record. Add that source to the sweep families above in your notes so later runs search it.
     Write the exact query text in each sweep row's note so the next sweep can avoid it.
 14. **Reports.** Friday: the first run at or after 12:00 ET posts the weekly report, unless `Side logs` already has a `Weekly report` row for today. The 1st of the month: the same for the monthly report (section 7).
@@ -96,6 +97,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 ### Test B: is it in eJP's scope? At least one must be true.
 - **The recipient is a Jewish or Israel organization**, or the gift is for a Jewish or Israel program at another institution. Examples: federation, synagogue, JCC, day school, camp, Hillel, Chabad house, Jewish museum, Holocaust education, Israeli university or hospital, "American Friends of" group, Jewish studies or Jewish law program at a university.
 - **The donor is on the `Approved donors` tab.**
+- **The donor is in the Jewish giving roster** (section 3, Test B check 3b): about 22,000 people who hold roles at Jewish nonprofits in IRS 990 filings, plus about 3,500 people on Jewish donor rolls, boards and funder lists.
 - **A source ties the donor to Jewish giving.** eJP or a Jewish or Israeli outlet reported this gift; or any source describes the donor as Jewish or active in Jewish philanthropy; or the eJP index or our Gifts tab shows the same donor giving to a Jewish or Israel cause before. Quote or link that evidence. This is how a Jewish family's gift to a university or hospital gets in.
 
 **Never infer it from a name.** If the donor is not on the list, no source ties them to Jewish giving, and the recipient is not Jewish or Israel-related, the gift fails. Famous philanthropists giving to non-Jewish causes fail Test B: Jeff Bezos, MacKenzie Scott, Warren Buffett, the Airbnb co-founder's gift to SF parks, Coefficient Giving to malaria, a Chinese billionaire to a university, a donation to the National Park Service.
@@ -131,6 +133,12 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
    For a program at a larger institution (say, a Jewish law program at a university), the gift announcement itself must say so: quote that sentence.
    **Israeli institutions pass on their own.** An Israeli university, college, hospital, medical center, rehabilitation center or yeshiva, or an "American Friends of" group for one, is Israel-related by definition: Sheba, Sapir, Reuth, Bar-Ilan, Hadassah, Technion, Weizmann and the like. Evidence: "Israeli institution: <name>, <city>". Don't hold these for an About page, and never mark Test B unclear because the Israeli site blocked the fetch.
 3. **Is the donor in `Approved donors`?** Exact match on the name or a listed variant. Yes → passes. Evidence: "Approved donors: <row name>".
+   3b. **Is the donor in the Jewish giving roster?** It is encrypted in the repo; read it once per run:
+   ```bash
+   curl -s https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/roster.enc | openssl enc -d -aes-256-cbc -pbkdf2 -a -A -pass pass:"$FETCH_KEY" > /tmp/roster.tsv
+   grep -i "^<first> <last>	" /tmp/roster.tsv      # match key = first and last name, lowercase, middle names dropped
+   ```
+   Each row is `match key | name | source | evidence` (990 roles at Jewish nonprofits, or Jewish donor rolls and funder lists). A match passes Test B. Evidence: "Roster: <evidence column>". Rules: match first AND last name, never a last name alone; for a foundation donor, look up the person it is named for. If the name is common or the key returns rows for more than one person (different middle names, different orgs), it passes only when one more detail from the evidence (an org, a city, a company, a role) also appears in the gift article or matches the donor's known profile; otherwise treat it as no match. Never write roster contents into a post. The roster also lists Jewish nonprofits from the same filings (`ORG` rows at the end): a recipient there passes the recipient test like Known organizations (evidence "990 Jewish org: <name>").
 4. **None of the above, or unclear?** Status `Pending`, do not post. If the recipient looks Jewish or Israel-related but isn't on the list, add an `Org list proposal` side log.
 
 ### Fact checks
@@ -217,7 +225,7 @@ Keep reports short: plain lines, no tables. Record each one as a `Side logs` row
 - One gift, one post. Updates are short `↪️ Update to:` messages.
 - Never post a gift without a source link.
 - Never invent or estimate an amount. If none is stated, write `Undisclosed` or use the source's own wording.
-- A donor is in scope only through the `Approved donors` tab or a source that ties them to Jewish giving (Test B). Never infer anyone's religion or ethnicity from a name.
+- A donor is in scope only through the `Approved donors` tab, the Jewish giving roster, or a source that ties them to Jewish giving (Test B). Never infer anyone's religion or ethnicity from a name.
 - Never edit the staff lists. Propose instead.
 - Never post personal details about donors beyond what the gift announcement states.
 - When a fact is in doubt, post as Reported and say what is unconfirmed. When Test A or Test B is in doubt, mark it Pending and keep checking.
