@@ -36,6 +36,44 @@ API = "https://ejewishphilanthropy.com/wp-json/wp/v2/posts"
 DAYS = 21
 
 
+def _major_gifts(days: int = 8) -> list[dict]:
+    """Each item in the last `days` of Daily Phil "Major Gifts" sections, one per gift.
+
+    The tracker's miss check needs the items themselves: titles alone hid that Daily Phil
+    ran Shashua's NIS 3M and the Jewish Agency's NIS 175M fund on 14 Dec, which we never
+    logged. Public text, a sentence each, so it is kept in the clear.
+    """
+    import re
+    try:
+        after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT00:00:00")
+        r = _http.get(API, timeout=30, **_KW, params={
+            "after": after, "per_page": 20, "search": "your daily phil",
+            "_fields": "date,link,title,content"})
+        r.raise_for_status()
+        out = []
+        for p in r.json():
+            if "your-daily-phil" not in p["link"]:
+                continue
+            c = p["content"]["rendered"]
+            m = re.search(r"(?i)major gifts", c)
+            if not m:
+                continue
+            seg = c[m.end():m.end() + 8000]
+            nxt = re.search(r"(?i)<h[1-6]", seg)
+            if nxt:
+                seg = seg[:nxt.start()]
+            text = html.unescape(re.sub(r"<[^>]+>", " ", seg))
+            text = re.sub(r"\s+", " ", text).replace(" ‘s", "’s").strip()
+            for item in re.split(r"…+|\.\.\.", text):
+                item = item.strip(" .")
+                if len(item) > 40:
+                    out.append({"date": p["date"][:10], "edition": p["link"], "item": item[:500]})
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"  ejp index: major gifts skipped ({type(e).__name__}: {str(e)[:100]})")
+        return []
+
+
 def run() -> list[str]:
     try:
         after = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y-%m-%dT00:00:00")
@@ -55,7 +93,8 @@ def run() -> list[str]:
                  "url": p["link"]} for p in posts]
         rows.sort(key=lambda x: x["date"], reverse=True)
         OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                   "posts": rows}, indent=1, ensure_ascii=False) + "\n")
+                                   "posts": rows, "major_gifts": _major_gifts()},
+                                  indent=1, ensure_ascii=False) + "\n")
         cut = (datetime.now(timezone.utc) - timedelta(days=8)).strftime("%Y-%m-%d")
         return [x["url"] for x in rows
                 if x["title"].startswith("Your Daily Phil") and x["date"] >= cut]
