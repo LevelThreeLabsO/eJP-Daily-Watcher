@@ -70,11 +70,12 @@ gift_axes:
             # with no figure in the headline: "Foundation established to honour Matilda
             # Britvan" (AUD 2M from two governments, Daily Phil 16 Dec) never reached
             # the tracker for want of a money or gift word.
+            # Whole phrases only: bare "pledge", "foundation", "to honor" or "named for"
+            # admit "Trump pledges to invade Iran" and "builds the foundation for".
             "foundation established", "fund established", "foundation launched",
-            "fund launched", "launches foundation", "launch foundation", "new foundation",
-            "new fund", "establishes foundation", "establishes fund", "to establish",
-            "memorial fund", "scholarship fund", "to honour", "to honor", "in honour of",
-            "in honor of", "named for", "named in memory",
+            "launches foundation", "launches a foundation", "establishes foundation",
+            "establishes a foundation", "establishes fund", "establishes a fund",
+            "memorial fund", "scholarship fund", "named in memory",
             raise, raised, raising, fundraise, fundraising, funder, funders,
             # A campaign IS the giving act when it is a fundraising one. Phrases, not
             # bare `campaign`, which is political far more often than philanthropic:
