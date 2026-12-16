@@ -222,6 +222,18 @@ Only `Conflicting` and `Pending` rows are held. `Reported` rows are posted but s
 
 Keep reports short: plain lines, no tables. Record each one as a `Side logs` row.
 
+## 7b. Past calls, right and wrong (read before judging)
+
+Real cases from this channel. When a candidate looks like one of these, decide the same way as the "right call".
+
+- **"Yeshiva University annual Chanukah dinner raises $31.5 million" (JNS, 15 Dec).** Wrong: side-logged twice as an event total from the headline. Right: open the article; it names three $5M gifts (Robert and Dana Kraft; Daniel and Margaret Loeb; anonymous). Post ONE item: `$31.5M raised at Yeshiva University's Chanukah dinner` and list the three named gifts in line 2.
+- **"Why Billionaire David Tepper Is Making 30 Gifts Of $1 Million Or More" (Forbes, 15 Dec).** Wrong: rejected twice as "non-Jewish recipients" from the headline. Right: the article names Hillel, Foundation for Jewish Camp, Eradicate Hate and the UJA/MetroWest federations among the 30. One post listing those four, linking Forbes, dated Dec 15.
+- **"King's charity makes donation to support work of World Jewish Relief in Ukraine" (15 Dec).** Wrong: rejected as last December's gift because a similar one was made in 2025. Right: a new article in the window about a gift with no sign it is the old one is a new gift.
+- **"Richard, Sharon Juve donate $8M to Akron Children's Hospital" (Cleveland Jewish News, 15 Dec).** The article is fresh (posts under the 48-hour article rule), but the recipient isn't Jewish and no source ties the Juves to Jewish giving: a Jewish paper covering a gift is not, alone, a Jewish tie unless it says why the donors matter to the community. Check the roster and Approved donors before deciding.
+- **"Alexander Grass Foundation gives $20M to Bar-Ilan" (eJP, 15 Dec).** An eJP story: never posted. If another outlet carries it, post that outlet's article.
+- **"Marc Rowan named 2027 Genesis Prize winner, will donate $1M prize" (15 Dec).** Right as rejected: a prize with no named recipient yet. Post when a recipient is named.
+- **"Foundation established to honour Matilda Britvan" (AUD 2M from the Australian and NSW governments, 13 Dec).** Government money to a foundation honoring a victim of the Bondi antisemitic attack. Log it at least as `Government money`; see Test B for whether it posts.
+
 ## 8. Hard rules
 - If a gift fails Test A or Test B, do not post it. No exceptions.
 - One article, one post: never queue two posts linking the same article, and never post an eJP story.
