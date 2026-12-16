@@ -990,12 +990,6 @@ sources:
     outlet: VIN News
     method: rss
     url: https://vinnews.com/feed/
-  - key: kc_jewish_chronicle
-    outlet: Kansas City Jewish Chronicle
-    method: gnews
-    url: kcjc.com
-    query: "(gift OR donation OR donates OR donated OR grant OR endowment OR bequest OR campaign)"
-    publisher: [Kansas City Jewish Chronicle, kcjc.com]
   - key: palm_beach_daily_news
     outlet: Palm Beach Daily News
     method: gnews
