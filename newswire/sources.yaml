@@ -941,3 +941,23 @@ sources:
     window_minutes: 2880
     threshold: 4
     query: "(federation OR UJA OR JCC OR Hillel OR yeshiva OR synagogue OR Jewish OR Israel) (\"annual campaign\" OR gala OR dinner OR telethon OR \"giving day\" OR \"record campaign\") (raises OR raised OR record) million"
+  # Recipients' own newsrooms with no usable feed, read as listing pages. Hillel broke
+  # the Hyman-Weingast BC Hillel gift and the Forward its own $250K endowment, both
+  # Daily Phil items the feeds never saw. First sighting of an old page is screened
+  # out by the tracker's 48-hour article rule.
+  - key: hillel_news
+    outlet: Hillel International
+    method: html
+    url: https://www.hillel.org/news/
+    link_pattern: 'href="(https://www\.hillel\.org/(?!wp-content)[a-z0-9]+(?:-[a-z0-9]+){4,}/)"'
+    title_strip: [Hillel International, Hillel]
+    max_pages: 12
+    window_minutes: 2880
+  - key: forward_communications
+    outlet: The Forward
+    method: html
+    url: https://forward.com/communications/
+    link_pattern: 'href="(https://forward\.com/communications/\d+/[^"]+/)"'
+    title_strip: [The Forward, Forward]
+    max_pages: 8
+    window_minutes: 2880
