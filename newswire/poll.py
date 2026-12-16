@@ -210,7 +210,7 @@ def run(args) -> int:
     # is a more reliable signal than guessing the genre from a title.
     url_veto = [p.lower() for p in (scorer.config.get("noise_url_paths") or [])]
     # A Hebrew headline must itself say something was given, or it is noise.
-    HEBREW_GIFT = re.compile(r"תר(ומ|ם|מ)|מענק|העניק|העניקה|הקדיש|הקדישה|צוואה|עיזבון|קרן .*(מיליון|שקל)")
+    HEBREW_GIFT = re.compile(r"תר(ומ|ם|מ)|תור(ם|מ)|מענק|העניק|העניקה|הקדיש|הקדישה|צוואה|עיזבון|נדבן|פילנתרופ|מלגות|קרן הנצחה|(הקים|הקימה|הקימו) קרן|קרן .*(מיליון|שקל)")
     hebrew_keys = {s["key"] for s in sources if s.get("lang") == "he"}
     scored: list[Item] = []
     for item in fresh:

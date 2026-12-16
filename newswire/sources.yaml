@@ -434,7 +434,7 @@ sources:
     method: gnews_entity
     lang: he
     window_minutes: 2880
-    query: '(תרומה OR תרם OR תרמה OR תרמו) (מיליון OR מיליוני) (שקל OR שקלים OR דולר)'
+    query: '(תרומה OR תרם OR תרמה OR תרמו OR תורם OR תורמת) (מיליון OR מיליוני) (שקל OR שקלים OR דולר OR ש"ח)'
     threshold: 5
   - key: he2
     outlet: Google News (Hebrew)
@@ -449,6 +449,29 @@ sources:
     lang: he
     window_minutes: 2880
     query: '(קרן משפחתית OR פילנתרופ OR פילנתרופית) (תרומה OR מענקים OR עמותות)'
+    threshold: 5
+  # Added 2026-12-16: Globes broke the Shashua NIS 3M in Hebrew and none of the three
+  # above caught it. The business press, and Israeli institutions by name.
+  - key: he4
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    query: '(site:globes.co.il OR site:calcalist.co.il OR site:themarker.com OR site:bizportal.co.il) (תרומה OR תרם OR תרמה OR תרמו OR פילנתרופ OR מענקים OR נדבן)'
+    threshold: 5
+  - key: he5
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    query: '(תרומה OR תרם OR תרמה OR תרמו OR "הקים קרן" OR "הקימה קרן" OR מלגות) (הטכניון OR "האוניברסיטה העברית" OR "מכון ויצמן" OR "בר-אילן" OR "אוניברסיטת תל אביב" OR "בן-גוריון" OR "אוניברסיטת חיפה" OR שיבא OR הדסה OR סורוקה OR איכילוב OR "שערי צדק" OR רמב"ם)'
+    threshold: 5
+  - key: he6
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    query: '("הקים קרן" OR "הקימה קרן" OR "הקימו קרן" OR "קרן חדשה" OR "קרן מלגות" OR "קרן הנצחה") (מיליון OR תרומה OR מענקים)'
     threshold: 5
   - key: q24
     outlet: Google News
