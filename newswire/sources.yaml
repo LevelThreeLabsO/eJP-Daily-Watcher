@@ -917,3 +917,27 @@ sources:
     window_minutes: 2880
     threshold: 3
     query: "(\"Koret\" OR \"Weinberg Foundation\" OR \"Blavatnik\" OR \"Safra\" OR \"Wexner\" OR \"Lauder\" OR \"Steinhardt\" OR \"Rowan\" OR \"Milken\" OR \"Kushner\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+
+  # ══ Added 2026-12-16 after backtesting the Daily Phil's Major Gifts, Dec 2-14 ═══
+  # About half of eJP's items never reached the feed. The gaps: university newsrooms
+  # announcing Jewish or Israel studies endowments (Pepperdine's $3M Jewish law program),
+  # Israeli business press (Globes broke the Shashua NIS 3M), and fundraising totals,
+  # which post now (Cleveland's record $40M campaign).
+  - key: university_jewish_programs
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "(\"Jewish studies\" OR \"Israel studies\" OR \"Judaic studies\" OR \"Jewish law\" OR \"Holocaust studies\" OR \"Jewish life\" OR \"Hebrew\" OR Hillel) (gift OR endowment OR endowed OR donation OR donated OR pledge) (university OR college OR school)"
+  - key: israel_business_press
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "(site:globes.co.il OR site:en.globes.co.il OR site:calcalistech.com OR site:themarker.com) (donation OR donates OR donated OR gift OR philanthropy OR philanthropist OR grants OR endowment)"
+  - key: jewish_campaign_totals
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "(federation OR UJA OR JCC OR Hillel OR yeshiva OR synagogue OR Jewish OR Israel) (\"annual campaign\" OR gala OR dinner OR telethon OR \"giving day\" OR \"record campaign\") (raises OR raised OR record) million"
