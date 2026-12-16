@@ -50,6 +50,15 @@ def _rows(qid: str) -> list[list[str]]:
 from .fetcher import _resolve  # noqa: E402
 
 
+def _link(msg: str) -> str:
+    """The article a post links to, normalised so the same story compares equal."""
+    m = re.search(r"<(https?://[^|>\s]+)\|", msg)
+    if not m:
+        return ""
+    u = m.group(1).split("#")[0].split("?")[0].rstrip("/").lower()
+    return re.sub(r"^https?://(www\.)?", "", u)
+
+
 def run() -> int:
     qid = os.environ.get("POST_QUEUE_ID", "").strip()
     if not qid:
@@ -60,7 +69,16 @@ def run() -> int:
             print("  gift posts: SLACK_GIFTS not set")
             return 0
         log, batch = _load(), []
-        for row in _rows(qid):
+        # Hard guards (staff decisions, 16 Dec): the same article never goes out twice,
+        # and an eJP story is never posted to eJP. Skipped rows are recorded so they
+        # are not retried.
+        seen = {e.get("url") for e in log.values() if isinstance(e, dict) and e.get("url")}
+        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        queue = _rows(qid)
+        for row in queue:  # posts made before URLs were logged
+            if len(row) >= 3 and row[0].strip() in log and not log[row[0].strip()].get("url"):
+                seen.add(_link(row[2]))
+        for row in queue:
             if len(batch) >= MAX_PER_RUN:
                 break
             if len(row) < 3:
@@ -68,18 +86,28 @@ def run() -> int:
             pid, gift_id, msg = row[0].strip(), row[1].strip(), row[2].strip()
             if not pid.startswith("P-") or pid in log or not msg or pid in {b[0] for b in batch}:
                 continue
+            url = _link(msg)
+            if not pid.startswith(("P-weekly", "P-monthly")):
+                reason = ("ejp story" if "ejewishphilanthropy.com" in url
+                          else "article already posted" if url and url in seen else "")
+                if reason:
+                    log[pid] = {"gift_id": gift_id, "skipped": reason, "url": url, "at": stamp}
+                    print(f"  gift posts: skipped {pid} ({reason})")
+                    continue
+                if url:
+                    seen.add(url)
             # Never send a Google News redirect: swap in the publisher's own URL.
             for g in set(re.findall(r"https?://news\.google\.com/[^\s|>)]+", msg)):
                 real = _resolve(g)
                 if real != g:
                     msg = msg.replace(g, real)
-            batch.append((pid, gift_id, msg[:3000] if pid.startswith(("P-weekly", "P-monthly")) else msg[:800]))
+            batch.append((pid, gift_id, url, msg[:3000] if pid.startswith(("P-weekly", "P-monthly")) else msg[:800]))
         # Gifts go out together under one header, in the channel's original digest
         # shape; weekly/monthly reports go out on their own, as written.
         gifts = [b for b in batch if not b[0].startswith(("P-weekly", "P-monthly"))]
         reports = [b for b in batch if b not in gifts]
-        messages = ([("*Major Gifts*\n" + "\n".join(m for _, _, m in gifts), gifts)] if gifts else [])
-        messages += [(m, [b]) for b in reports for m in [b[2]]]
+        messages = ([("*Major Gifts*\n" + "\n".join(m for _, _, _, m in gifts), gifts)] if gifts else [])
+        messages += [(b[3], [b]) for b in reports]
         sent = 0
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         for text, rows in messages:
@@ -88,8 +116,8 @@ def run() -> int:
             except Exception as e:  # noqa: BLE001
                 print(f"  gift posts: post failed ({type(e).__name__}: {str(e)[:100]})")
                 continue
-            for pid, gift_id, _ in rows:
-                log[pid] = {"gift_id": gift_id, "posted_at": now}
+            for pid, gift_id, url, _ in rows:
+                log[pid] = {"gift_id": gift_id, "posted_at": now, "url": url}
             sent += len(rows)
         LOG.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n")
         if sent:

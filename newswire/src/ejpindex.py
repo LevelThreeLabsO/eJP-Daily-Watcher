@@ -85,7 +85,8 @@ def _major_gifts(days: int = 8) -> list[dict]:
 GIFT_WORDS = re.compile(
     r"(?i)(\$\s?\d|₪\s?\d|\bNIS\s?\d|\d+(\.\d+)?\s?(m|million|billion)\b|\bgifts?\b|"
     r"\bgives?\b|\bgave\b|\bdonat|\bpledg|\bendow|\bbequest|\bcommits?\b|\bgrants?\b)")
-HANDOFF_DAYS = 2  # the tracker posts only gifts announced in the last 48 hours
+HANDOFF_DAYS = 2
+HANDOFF_ENABLED = False  # the tracker posts only gifts announced in the last 48 hours
 
 
 def _is_gift_story(title: str) -> bool:
@@ -124,6 +125,10 @@ def _hand_off(rows: list[dict], gifts: list[dict]) -> list[str]:
                             "outlet": "eJewishPhilanthropy (Daily Phil, Major Gifts)",
                             "published": g["date"], "snippet": g["item"][:500],
                             "source_key": "dailyphil"})
+    # 16 Dec: eJP stories are never posted to eJP, so they no longer go to the tracker
+    # as candidates. Their pages are still fetched, for the tracker's fact checks.
+    story_urls = [e["url"] for e in entries if e["source_key"] == "ejp"]
+    entries = [] if not HANDOFF_ENABLED else entries
     try:
         doc = handoff.load()
         n = handoff.add_raw(doc, entries)
@@ -132,7 +137,7 @@ def _hand_off(rows: list[dict], gifts: list[dict]) -> list[str]:
             print(f"  ejp index: handed {n} eJP gift item(s) to the tracker")
     except Exception as e:  # noqa: BLE001
         print(f"  ejp index: hand-off skipped ({type(e).__name__}: {str(e)[:100]})")
-    return [e["url"] for e in entries if e["source_key"] == "ejp"]
+    return story_urls
 
 
 def run() -> list[str]:
