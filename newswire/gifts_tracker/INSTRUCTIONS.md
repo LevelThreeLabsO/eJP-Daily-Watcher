@@ -16,7 +16,7 @@ Most candidates are NOT gifts. Expect to reject the large majority. Posting noth
 | Post queue sheet | `1c9tkG4DfW790ew-Ep4XOQHAIxRhtgKfhbo7YHVL7_lc`, tab `Sheet1` (Google Sheets connector) |
 | Posted log | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/gift_posts.json |
 | Time zone | America/New_York |
-| Freshness window | **Current gifts only (staff decision, 14 Dec).** A gift posts only if it was first announced **on or after 14 Dec 2026** AND within the **last 48 hours** (72 hours on Mondays, to cover the weekend). Anything older is `Before window` and is never posted, re-checked or queued, even if it was logged earlier as Reported, Pending or Single source. If the first-announcement date can't be pinned down, use the earliest dated source you can find; if that is older than 48 hours, it is `Before window`. |
+| Freshness window | **Fresh articles, not fresh gifts (staff decision, 15 Dec).** What must be recent is the **article or announcement you found: published in the last 48 hours** (72 on Mondays). The gift itself may have been made or first announced earlier: a new article about an older gift still posts, unless that gift is already in our Gifts tab or Posted log (then it's `Duplicate`) or it's `eJP covered`. Only a candidate whose own article is older than 48 hours is `Before window`. **Never call a gift a repeat of an older one because it looks similar** (the same donor and recipient give every year; the King's 2026 gift to World Jewish Relief was rejected as last December's): it is a duplicate only if our ledger or eJP has this specific gift, or the article itself says it happened earlier. |
 | eJP index | https://raw.githubusercontent.com/LevelThreeLabsO/eJP-Daily-Watcher/main/newswire/ejp_recent.json: eJP's own stories from the last 21 days (date, title, url). Daily Phil editions from the last 8 days are also in the page cache (section "Reading web pages"); their **Major Gifts** section lists every gift eJP ran. |
 | Minimum gift size | None |
 
@@ -52,7 +52,8 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 
 0. **Take the lock.** Read `Control!B2`. If it holds a timestamp less than 20 minutes old, another run is working: stop now, post nothing.
    Otherwise write the current time (`date -u +%FT%TZ`, never guessed) to `Control!B2`. On the way out, including any early stop after this point, set it back to `none`. **Finish within 12 minutes**; if running long, save what you have, release the lock and stop.
-1. **Load state.** Read the tabs Gifts, Candidates (column A only is enough for dedup), Known organizations and Approved donors.
+1. **Load state.** Read the tabs Gifts, Candidates (column A only is enough for dedup), Known organizations and Approved donors. **If Candidates column A comes back empty, short or unreadable, stop the run** (release the lock, queue nothing): without it every old candidate looks new, and on 15 Dec one run reprocessed the whole day and reversed earlier verdicts.
+   **A verdict stands.** Never reprocess a candidate whose `id` is already in `Candidates`, and never post a Gifts row that an earlier run set to `Before window`, `Not a gift` or `Out of scope` unless you have found a new source (a newer article, a fuller page) and you write in its Check log what changed.
 2. **Collect.** Fetch the candidate feed. A candidate is new if its `id` is not in `Candidates!A`. Take at most **12** new ones: every `source_key` `ejp` or `dailyphil` candidate first, then the rest oldest `found_at` first. If 12 won't fit in the time limit, do the eJP ones and as many others as you can; the rest wait for the next run.
    **eJP candidates** (`source_key` `ejp`: an eJP story whose headline looks like a gift; `dailyphil`: one line from a Daily Phil Major Gifts section, the line itself in `snippet`) are eJP's own reporting, which is primary (section 3). They don't need another source: if the story or line names a donor and a recipient and passes Test B, it is Verified and posts this run, linking the eJP story (for `dailyphil`, link the eJP story if the index has one, else the edition in `publisher_url`). Many `ejp` headlines are not gifts (opinion pieces, galas, people news): screen them like any candidate.
 3. **Screen** each one (section 2). Reject the obvious non-gifts on the headline and snippet alone. When in doubt, keep it for step 4.
@@ -63,8 +64,8 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 8. **Duplicate check** against every Gifts row.
 9. **Record** every processed candidate in `Candidates` (one row each, section 4), and every gift in `Gifts`.
 10. **Post or hold** (section 5). Queue Verified and Reported gifts. Write the Post ID into the Gifts row's `Slack ts` column and set Status `Queued`.
-    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Never queue a row that is outside the freshness window (section 1): set it `Before window` instead. Any unposted row announced before 14 Dec 2026 is `Before window`.
-11. **Re-check holds (every run).** For every Gifts row still inside the freshness window whose Status is `Reported`, `Conflicting` or `Pending` (rows outside it become `Before window`; `Single source` rows become `Before window` too), **go and get the missing source; don't just wait for one to appear**:
+    Also, every run: read the Posted log. For each Gifts row with Status `Queued` whose Post ID appears there, set Status `Posted`. Never queue a row whose source article is older than the freshness window (section 1): set it `Before window` instead.
+11. **Re-check holds (every run).** For every Gifts row first logged in the last 7 days whose Status is `Reported`, `Conflicting` or `Pending` (rows outside it become `Before window`; `Single source` rows become `Before window` too), **go and get the missing source; don't just wait for one to appear**:
     a. Check the eJP index and this week's Daily Phil Major Gifts for the donor or recipient. If eJP has it, that confirms it (section 3).
     b. Check the cache for every URL already queued for this row. Read any that have arrived.
     c. If still unconfirmed, WebSearch for the recipient's own announcement (`"<recipient>" "<donor>" gift`, and the recipient's news or press page). Queue up to 3 new URLs in the Fetch queue, then note `awaiting fetch: <urls>` in the Check log. Never queue a URL already queued for this row.
@@ -114,16 +115,17 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 - **Profiles and opinion pieces about giving** ("How much Buffett gave in his lifetime", "What the newly wealthy can learn").
 - **Stories about a charity being shut down or investigated.** These are news stories, not gifts.
 
-### Log separately, never post as gifts: write a `Side logs` row
+### Log separately (and post where noted): write a `Side logs` row
 - **Government money to a named Jewish or Israel recipient is posted like a gift**, with the agency or government as the donor (gift type `Government grant`). Government money with no single named Jewish or Israel recipient (a whole Nonprofit Security Grant round, a UK pledge to UNRWA) still goes to a `Government money` side log.
-- **`Campaign total`:** annual campaigns and fundraising blitzes with no single named donor (Chai £2.6M, Olami's £1.2M campaign target).
+- **Fundraising totals at Jewish or Israel institutions are posted, not just side-logged** (staff decision, 15 Dec): a gala, dinner, campaign or giving-day total of $1M or more raised by a Jewish or Israel organization posts as its own item, link text `$31.5M raised at Yeshiva University's Chanukah dinner` (or `… in UJA-Federation's annual campaign`), line 2 saying what it's for and naming any honoree. Every individual gift the article names (donor, amount) is also logged and posted as its own gift. Gift type `Campaign total`; Test A's named-donor requirement doesn't apply to these. Use the Post ID `P-<Gift ID>` like any gift.
+- **`Campaign total` side log:** only totals under $1M, or totals raised for non-Jewish causes. Also side-log every posted total, as a record.
 - **`In-kind, no value`:** in-kind gifts with no stated value (donated clothing, equipment, a Haggadah given to a library).
 - **`Donor list proposal`** and **`Org list proposal`:** names you propose for the staff lists, with your evidence. You never add them yourself.
 
 ## 3. Verification: run every step, every time
 
 ### Test A checks
-1. Read the full article, not just the headline.
+1. Read the full article, not just the headline. **Never reject on a headline or snippet alone** (`Not a gift`, `Side log`, `Before window`): if the page isn't in the cache, WebSearch the headline and read what you find; if you still can't read it, hold the candidate `Pending` for the next run instead of rejecting it. On 15 Dec "Yeshiva University annual Chanukah dinner raises $31.5 million" was side-logged from its headline, though the article named three $5M gifts.
 2. Fill in donor, recipient, amount and gift type. No named donor (or stated "anonymous donor"), or no named recipient → reject.
 3. Confirm the text describes a gift actually made or pledged: not a goal, an appeal, a listing or a program.
 
@@ -164,7 +166,7 @@ If it disagrees with your pass on donor, recipient, amount, type or scope, the s
 - **Conflicting:** sources or passes disagree on a fact → hold, and flag.
 - **Pending:** checks not finished in this run → hold until the next run. Never leave a row Pending only because a page is unreadable or a fact is missing: that is `Reported`.
   **Not reasons to hold:** an unknown or undisclosed amount, an unnamed donor, an unclear donor entity type (foundation vs company), an undated page, a page missing from the cache, a figure found only in press coverage or a search excerpt, a government or pass-through funder. Each of those is `Reported`, with line 2 saying what is unconfirmed.
-- **Dropped:** 30 days on hold with no confirmation. A gift first announced outside the freshness window is `Before window`.
+- **Dropped:** 30 days on hold with no confirmation. A candidate whose own article is older than the freshness window is `Before window`.
 
 Flags: `$10M+` (USD equivalent), `Anonymous donor`, `Conflicting amounts`. Combine them with ` · `.
 
@@ -173,7 +175,7 @@ Every Gifts row's Check log must let anyone click through and confirm the post: 
 
 ## 4. Sheet columns
 
-**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant / Government grant) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
+**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant / Government grant / Campaign total) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
 
 **Candidates:** Candidate ID · Headline · Outlet · URL · Found at · Processed at · Outcome (`Logged` / `Duplicate` / `Not a gift` / `Out of scope` / `Side log` / `Before window`) · Gift ID · Note (one line: why).
 
