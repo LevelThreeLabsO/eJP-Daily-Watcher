@@ -66,6 +66,15 @@ gift_axes:
             award, awarded, awards, commit, committed, committing, commitment, allocate, allocated,
             earmark, earmarked, designate, designated, underwrite, underwritten,
             "matching gift", "in memory of",
+            # A new foundation or fund set up in someone's name is a gift story even
+            # with no figure in the headline: "Foundation established to honour Matilda
+            # Britvan" (AUD 2M from two governments, Daily Phil 16 Dec) never reached
+            # the tracker for want of a money or gift word.
+            "foundation established", "fund established", "foundation launched",
+            "fund launched", "launches foundation", "launch foundation", "new foundation",
+            "new fund", "establishes foundation", "establishes fund", "to establish",
+            "memorial fund", "scholarship fund", "to honour", "to honor", "in honour of",
+            "in honor of", "named for", "named in memory",
             raise, raised, raising, fundraise, fundraising, funder, funders,
             # A campaign IS the giving act when it is a fundraising one. Phrases, not
             # bare `campaign`, which is political far more often than philanthropic:
