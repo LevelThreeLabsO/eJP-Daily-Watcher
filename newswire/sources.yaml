@@ -882,3 +882,38 @@ sources:
 # rule that has to survive into any such pass: NEVER infer someone's background
 # from a surname. Flag an uncertain one for the editor; never guess it.
 # ─────────────────────────────────────────────────────────────────────────────
+
+  # ══ Donor watch (added 2026-12-16) ═══════════════════════════════════════
+  # The donors eJP covers most, from the approved-donor list built off the eJP archive.
+  # A gift by one of them is in scope wherever it goes, and these names surface it even
+  # when the headline has no Jewish word (Tepper's grants broke in Forbes, 15 Dec).
+  - key: jns_wire
+    outlet: JNS wire
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "site:jns.org/wire (gift OR donation OR grant OR endowment OR bequest OR pledge OR donates OR donated)"
+  - key: donor_watch_1
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    query: "(\"Robert Kraft\" OR \"Sylvan Adams\" OR \"David Magerman\" OR \"Harlap\" OR \"Paula Gottesman\" OR \"John Paulson\" OR \"Samueli\" OR \"Jusidman\" OR \"Charles Bronfman\" OR \"Jan Koum\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_2
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    query: "(\"Cooperman\" OR \"Bill Ackman\" OR \"Pava\" OR \"Merage\" OR \"Bloomberg Philanthropies\" OR \"Tulchinsky\" OR \"Tanenbaum\" OR \"Adelson\" OR \"Saban\" OR \"Grinspoon\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_3
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    query: "(\"Wilf\" OR \"Schusterman\" OR \"Marcus Foundation\" OR \"Mandel Foundation\" OR \"Jim Joseph Foundation\" OR \"Azrieli\" OR \"Tepper Foundation\" OR \"Haron Dahan\" OR \"Ruderman\" OR \"Helen Diller\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_4
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    query: "(\"Koret\" OR \"Weinberg Foundation\" OR \"Blavatnik\" OR \"Safra\" OR \"Wexner\" OR \"Lauder\" OR \"Steinhardt\" OR \"Rowan\" OR \"Milken\" OR \"Kushner\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
