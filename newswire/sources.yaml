@@ -984,3 +984,21 @@ sources:
     title_strip: [The Forward, Forward]
     max_pages: 8
     window_minutes: 2880
+  # From the full Daily Phil Major Gifts link census (288 editions, 476 links, 16 Dec):
+  # outlets eJP cites for gifts that no source here read.
+  - key: vinnews
+    outlet: VIN News
+    method: rss
+    url: https://vinnews.com/feed/
+  - key: kc_jewish_chronicle
+    outlet: Kansas City Jewish Chronicle
+    method: gnews
+    url: kcjc.com
+    query: "(gift OR donation OR donates OR donated OR grant OR endowment OR bequest OR campaign)"
+    publisher: [Kansas City Jewish Chronicle, kcjc.com]
+  - key: palm_beach_daily_news
+    outlet: Palm Beach Daily News
+    method: gnews
+    url: palmbeachdailynews.com
+    query: "(gift OR donation OR donates OR donated OR pledge OR endowment OR bequest OR philanthropist OR gala)"
+    publisher: [Palm Beach Daily News, palmbeachdailynews.com, Palm Beach Post]
