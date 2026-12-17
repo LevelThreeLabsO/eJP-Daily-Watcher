@@ -259,6 +259,10 @@ QUERY_EXCLUSIONS = (
 # query actually drags in, measured rather than imagined: a live query on the ports and
 # airlines roster came back 24 of 26 items junk.
 PUBLISHER_BLOCKLIST = (
+    # Charity directories, donor walls and grant listings: names and funds, never news
+    # (17 Dec, after the date fix surfaced dozens of them a run).
+    "ישראל תורמת", "patronview", "grantwatch", "zeffy", "givebutter", "opportunities for youth",
+    "tyrelawgroup", "amibdf",
     # Betting and sport — a query for NEOM or Diriyah hits Saudi football clubs.
     "22bet", "1xbet", "betway", "bet365", "sportskeeda", "onefootball", "goal.com",
     "footballcritic", "soccerway", "flashscore", "sofascore", "betting", "tipster",
