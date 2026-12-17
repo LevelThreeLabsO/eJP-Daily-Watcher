@@ -212,6 +212,9 @@ def run(args) -> int:
     # A Hebrew headline must itself say something was given, or it is noise.
     HEBREW_GIFT = re.compile(r"תר(ומ|ם|מ)|תור(ם|מ)|מענק|העניק|העניקה|הקדיש|הקדישה|צוואה|עיזבון|נדבן|פילנתרופ|מלגות|קרן הנצחה|(הקים|הקימה|הקימו) קרן|קרן .*(מיליון|שקל)")
     hebrew_keys = {s["key"] for s in sources if s.get("lang") == "he"}
+    # European-language gift searches: same idea, the query already demands a Jewish term.
+    EURO_GIFT = re.compile(r"(?i)schenk|donatie|miljoen|fonds|subsidie|spende|spendet|stiftung|millionen|förder|\bdons?\b|millions?\b|fondation|donaci|\bdona\b|millones|fundaci|donazion|milioni|fondazione")
+    euro_keys = {s["key"] for s in sources if s.get("lang") in ("nl", "de", "fr", "es", "it")}
     scored: list[Item] = []
     for item in fresh:
         path_hit = next((p for p in url_veto if p in (item.url or "").lower()), None)
@@ -230,6 +233,11 @@ def run(args) -> int:
             # query itself already demands a donation word. The tracker verifies.
             item.category = "major_gift"
             item.axes = list(item.axes) + ["hebrew"]
+            scored.append(item)
+        elif (config.get("gift_output") == "candidates"
+              and item.source_key in euro_keys and EURO_GIFT.search(item.title)):
+            item.category = "major_gift"
+            item.axes = list(item.axes) + ["euro"]
             scored.append(item)
         elif (config.get("gift_output") == "candidates"
               and scorer.candidate_floor(scorer.score_stream("major_gift", item.title, item.body, item.author))):

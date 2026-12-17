@@ -127,7 +127,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 ### Test A checks
 1. Read the full article, not just the headline. **Never reject on a headline or snippet alone** (`Not a gift`, `Side log`, `Before window`): if the page isn't in the cache, WebSearch the headline and read what you find; if you still can't read it, hold the candidate `Pending` for the next run instead of rejecting it. On 15 Dec "Yeshiva University annual Chanukah dinner raises $31.5 million" was side-logged from its headline, though the article named three $5M gifts.
 2. Fill in donor, recipient, amount and gift type. No named donor (or stated "anonymous donor"), or no named recipient → reject.
-3. Confirm the text describes a gift actually made or pledged: not a goal, an appeal, a listing or a program.
+3. Confirm the text describes a gift actually made or pledged: not a goal, an appeal, a listing or a program. **A new fund with a stated amount is a gift** (staff, 17 Dec): when named funders put a sum into a new fund, grant round or foundation for a Jewish or Israel purpose, it counts even when the recipients are many and unnamed. Donor = the funders; recipient = the fund and its purpose. On 14 Dec "Banks and Jewish Agency launch NIS 175M grant fund for northern businesses" was rejected as "no gift to a specific recipient"; eJP ran it as a major gift. Same for a family foundation awarding a stated total to a list of Israeli nonprofits (Shashua, NIS 3M to 27 nonprofits).
 
 ### Test B checks
 1. **Is the recipient in `Known organizations`?** Match the name or any listed variant. Yes → passes. Evidence: "Known organizations: <row name>".

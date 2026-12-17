@@ -1034,3 +1034,127 @@ sources:
     method: rss
     url: https://www.agenciaajn.com/feed/
     stale_days: 7
+
+  # Watch every staff-approved donor by name (added 17 Dec). donor_watch_1-4 hold the first 40.
+  - key: donor_watch_5
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Max Blankfeld\" OR \"Elly Goldberg\" OR \"Evelyn Rady\" OR \"Tsigutkin\" OR \"Ken Endelson\" OR \"Mindy Gray\" OR \"Lucy Rosenberg\" OR \"Philip Milstein\" OR \"Stephen Grand\" OR \"Gad Avigad\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_6
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Terry Roth\" OR \"Jesse Feldman\" OR \"Harvey Manes\" OR \"Yoel Landau\" OR \"Polly Levine\" OR \"Larry Shulman\" OR \"Howard Schilit\" OR \"Monique Abady\" OR \"Richard Friedman\" OR \"Michael Flacks\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_7
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"James Grosfeld\" OR \"Felix Glaubach\" OR \"Todd Patkin\" OR \"Berel Weiss\" OR \"Semyon Friedman\" OR \"Ronnie Shugar\" OR \"Myron Mehlman\" OR \"David Rubenstein\" OR \"Larry Greenspon\" OR \"Elliot Gibber\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_8
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Scooter Braun\" OR \"Hersch Klaff\" OR \"Joel Morganroth\" OR \"Stanley Bushman\" OR \"Frank Lowy\" OR \"Ori Allon\" OR \"Albert Bourla\" OR \"Moshe Silagi\" OR \"Michael Sonnenfeldt\" OR \"Stewart Resnick\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_9
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Sheryl Sandberg\" OR \"John Streicker\" OR \"Steven Spielberg\" OR \"Eitan Wertheimer\" OR \"Seymour Schulich\" OR \"Joan Klein Jacobs\" OR \"Harriette Perlman\" OR \"Steven Lavin\" OR \"Spencer Gilbert\" OR \"Yuri Milner\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_10
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Stuart Zimmer\" OR \"Fleischman Foundation\" OR \"Alexander Grass Foundation\" OR \"Covenant Foundation\" OR \"Walder Foundation\" OR \"Landenberger\" OR \"Good People Fund\" OR \"Healthcare Foundation of New Jersey\" OR \"Frieze Family Foundation\" OR \"William Davidson Foundation\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_11
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Genesis Philanthropy Group\" OR \"Davis Family Charitable Foundation\" OR \"Goldman Family Foundation\" OR \"Maimonides Fund\" OR \"Glazer Foundation\" OR \"Taube Philanthropies\" OR \"AVI CHAI\" OR \"Leichtag Foundation\" OR \"Natan Fund\" OR \"Genesis Prize Foundation\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_12
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Spitz Foundation\" OR \"Attman Foundation\" OR \"Palagye\" OR \"Leviev Foundation\" OR \"Hecktman\" OR \"Roadburg\" OR \"Cayton Goldrich\" OR \"Sy Syms\" OR \"Ronson Family Foundation\" OR \"Laterman\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_13
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Douglas Goldman Fund\" OR \"Eisner Foundation\" OR \"Haas Fund\" OR \"Landecker Foundation\" OR \"Mann Charities\" OR \"Schuman Charitable\" OR \"Segal Foundation\" OR \"Rales Foundation\" OR \"Diamonstein-Spielvogel\" OR \"Eisenberg Family Foundation\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_14
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Esther Simon Foundation\" OR \"Amir Foundation\" OR \"Jack Martin Fund\" OR \"Revson Foundation\" OR \"Tilles Foundation\" OR \"Mark Taper Foundation\" OR \"Levine Philanthropic\" OR \"Bunzl\" OR \"Arison\" OR \"Clore Duffield\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_15
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Ackerman Foundation\" OR \"Goodman Foundation\" OR \"Morningstar Foundation\" OR \"Tikkun Olam Women's Foundation\" OR \"Berman Foundation\" OR \"Maltz Family Foundation\" OR \"Rohr Foundation\" OR \"Kohelet Foundation\" OR \"Crown Family Philanthropies\" OR \"Lippman Kanfer\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+  - key: donor_watch_16
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 3
+    stale_days: 30
+    query: "(\"Pears Foundation\" OR \"Yad Hanadiv\" OR \"International Fellowship of Christians and Jews\" OR \"Hadassah Foundation\" OR \"Jewish Healthcare Foundation\" OR \"Russian Jewish Community Foundation\" OR \"Gabriel ben Ephraim\") (gift OR donation OR donates OR donated OR grant OR grants OR pledge OR endowment OR bequest)"
+
+  # European-language searches for gifts and public funds for Jewish life (added 17 Dec).
+  - key: eu_nl
+    outlet: Google News (Dutch)
+    method: gnews_entity
+    lang: nl
+    window_minutes: 2880
+    stale_days: 30
+    query: '("Joodse gemeenschap" OR "Joods leven" OR "Joods Museum" OR "Joodse" OR synagoge) (fonds OR miljoen OR schenking OR donatie OR subsidie)'
+  - key: eu_de
+    outlet: Google News (German)
+    method: gnews_entity
+    lang: de
+    window_minutes: 2880
+    stale_days: 30
+    query: '("jüdische Gemeinde" OR "jüdisches Leben" OR "jüdischen Lebens" OR "Jüdisches Museum" OR Synagoge) (Millionen OR Spende OR spendet OR Stiftung OR Förderung)'
+  - key: eu_fr
+    outlet: Google News (French)
+    method: gnews_entity
+    lang: fr
+    window_minutes: 2880
+    stale_days: 30
+    query: '("communauté juive" OR "vie juive" OR "musée juif" OR synagogue OR "Mémorial de la Shoah") (millions OR don OR dons OR fondation OR mécène)'
+  - key: europe_jewish_funding
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    stale_days: 30
+    query: '("Jewish life" OR "Jewish community" OR "Jewish heritage" OR "Jewish museum") (fund OR "million") (Amsterdam OR Netherlands OR Germany OR Berlin OR France OR Paris OR Vienna OR Austria OR Poland OR Hungary OR Italy OR Belgium OR Switzerland OR Ukraine)'
+  # Israeli family foundations awarding grants (Shashua NIS 3M to 27 nonprofits, 14 Dec).
+  - key: he7
+    outlet: Google News (Hebrew)
+    method: gnews_entity
+    lang: he
+    window_minutes: 2880
+    stale_days: 30
+    threshold: 5
+    query: '("קרן משפחת" OR "הקרן המשפחתית" OR "קרן המשפחה" OR "הסוכנות היהודית") (מענקים OR מיליון OR "מיליון שקל" OR תרומה)'

@@ -169,6 +169,11 @@ def _gnews_url(query: str, days: int, lang: str = "en") -> str:
     q = quote(f"{query} when:{days}d", safe=":()+|\"")
     if lang == "he":  # Israeli edition, for the Hebrew gift searches
         return f"https://news.google.com/rss/search?q={q}&hl=iw&gl=IL&ceid=IL:he"
+    # European editions, for gifts and public funds for Jewish life that only the local
+    # press reports (Amsterdam's EUR 25M Jewish fund, 11 Dec, never reached an English feed).
+    eu = {"nl": "NL", "de": "DE", "fr": "FR", "es": "ES", "it": "IT"}
+    if lang in eu:
+        return f"https://news.google.com/rss/search?q={q}&hl={lang}&gl={eu[lang]}&ceid={eu[lang]}:{lang}"
     return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
 
 
