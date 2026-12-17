@@ -169,8 +169,8 @@ def _gnews_url(query: str, days: int, lang: str = "en", when_first: bool = False
     # Google cuts long queries short, and a trailing when: gets dropped with the tail:
     # until 17 Dec every donor_watch search returned year-old results sorted by relevance,
     # so nothing fell inside the window and the source looked empty. With when: in front
-    # the date filter holds, but for some queries Google then returns fewer items, so
-    # _fetch_gnews asks both ways and merges (measured 17 Dec: +1,177 fresh items a run).
+    # the date filter holds (measured 17 Dec: about twice the fresh items on most entity
+    # searches). _fetch_gnews picks the order per source.
     q = quote(f"when:{days}d {query}" if when_first else f"{query} when:{days}d", safe=":()+|\"")
     if lang == "he":  # Israeli edition, for the Hebrew gift searches
         return f"https://news.google.com/rss/search?q={q}&hl=iw&gl=IL&ceid=IL:he"
@@ -462,16 +462,13 @@ def _fetch_gnews(source: dict, since: datetime) -> tuple[list[Item], int]:
     query, accept = build_query(source)
 
     hebrew = source.get("lang") == "he"
-    parsed = parse_feed(_get(_gnews_url(query, days, source.get("lang", "en"))).content)
-    entries = list(parsed.entries[:PER_SOURCE_CAP])
-    try:
-        extra = parse_feed(_get(_gnews_url(query, days, source.get("lang", "en"), when_first=True)).content)
-        seen = {getattr(e, "link", "") for e in entries}
-        entries += [e for e in extra.entries[:PER_SOURCE_CAP] if getattr(e, "link", "") not in seen]
-    except Exception:
-        pass  # the second ask is a bonus; never fail the source over it
+    # One request per source: asking twice got the runner throttled (HTTP 503 on ~40
+    # sources, 17 Dec). Entity searches put the date filter first, which is what made them
+    # return fresh news; sources measured to do better the old way set when_last: true.
+    when_first = source.get("method") == "gnews_entity" and not source.get("when_last")
+    parsed = parse_feed(_get(_gnews_url(query, days, source.get("lang", "en"), when_first)).content)
     items: list[Item] = []
-    for e in entries:
+    for e in parsed.entries[:PER_SOURCE_CAP]:
         published = _aware(_entry_date(e))
         if published and published < since:
             continue

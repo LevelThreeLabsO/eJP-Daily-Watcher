@@ -297,6 +297,7 @@ sources:
     query: '"major gift" OR "largest gift" OR "record gift"'
     threshold: 5
   - key: q02
+    when_last: true
     outlet: Google News
     method: gnews_entity
     window_minutes: 2880
@@ -381,6 +382,7 @@ sources:
     query: 'Jewish (conference OR summit OR "general assembly" OR gala OR retreat) opens OR begins OR concludes'
     threshold: 5
   - key: q16
+    when_last: true
     outlet: Google News
     method: gnews_entity
     window_minutes: 360
@@ -452,6 +454,7 @@ sources:
   # Added 2026-12-16: Globes broke the Shashua NIS 3M in Hebrew and none of the three
   # above caught it. The business press, and Israeli institutions by name.
   - key: he4
+    when_last: true
     outlet: Google News (Hebrew)
     method: gnews_entity
     lang: he
@@ -479,6 +482,7 @@ sources:
     query: '"Jewish studies" OR "Jewish law" OR "Judaic" OR "Holocaust studies" (gift OR endowment OR endows OR chair)'
     threshold: 5
   - key: q25
+    when_last: true
     outlet: Google News
     method: gnews_entity
     window_minutes: 2880
@@ -1137,6 +1141,7 @@ sources:
     stale_days: 30
     query: '("jüdische Gemeinde" OR "jüdisches Leben" OR "jüdischen Lebens" OR "Jüdisches Museum" OR Synagoge) (Millionen OR Spende OR spendet OR Stiftung OR Förderung)'
   - key: eu_fr
+    when_last: true
     outlet: Google News (French)
     method: gnews_entity
     lang: fr
