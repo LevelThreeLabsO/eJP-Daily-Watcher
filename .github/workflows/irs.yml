@@ -31,7 +31,6 @@ jobs:
           python irs_grants.py foundations.tsv /tmp/irs_grants.json --years $((YEAR-1)) $YEAR
           python jewish_grants.py /tmp/irs_grants.json /tmp/jewish_grants.json
           python new_filings.py jewish_grants.json /tmp/jewish_grants.json /tmp/new_grants.json
-          # Keep the old list's filings that the new pull didn't return (an index can drop a year).
           cp /tmp/jewish_grants.json jewish_grants.json
           python - <<'PY'
           import json
