@@ -1,0 +1,51 @@
+name: IRS foundation grants
+
+# Weekly: pull the latest IRS e-filed returns of major Jewish-giving foundations and list
+# their grants to Jewish and Israeli recipients. New filings land in newswire/irs/new_grants.json,
+# which a Claude scheduled task reads to alert Sruli and refresh the gifts dashboard.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays ~6:17am ET
+
+permissions:
+  contents: write
+
+concurrency:
+  group: irs
+  cancel-in-progress: false
+
+jobs:
+  grants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install remotezip zipfile-deflate64
+      - name: Read the returns
+        working-directory: newswire/irs
+        run: |
+          YEAR=$(date -u +%Y)
+          python irs_grants.py foundations.tsv /tmp/irs_grants.json --years $((YEAR-1)) $YEAR
+          python jewish_grants.py /tmp/irs_grants.json /tmp/jewish_grants.json
+          python new_filings.py jewish_grants.json /tmp/jewish_grants.json /tmp/new_grants.json
+          # Keep the old list's filings that the new pull didn't return (an index can drop a year).
+          cp /tmp/jewish_grants.json jewish_grants.json
+          python - <<'PY'
+          import json
+          new = json.load(open("/tmp/new_grants.json"))
+          if new["grants"]:
+              json.dump(new, open("new_grants.json", "w"), indent=0)
+          else:
+              old = json.load(open("new_grants.json")); old["checked"] = new["checked"]
+              json.dump(old, open("new_grants.json", "w"), indent=0)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "ejp-irs-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add newswire/irs
+          git diff --cached --quiet || git commit -m "IRS grants: weekly pull [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
