@@ -279,12 +279,6 @@ sources:
     method: rss
     url: https://www.enlacejudio.com/feed/
   # 403 from a runner only. Google carries it with a leading dash in the label.
-  - key: agencia_ajn_ar
-    stale_days: 14
-    outlet: Agencia AJN (AR)
-    method: gnews
-    url: agenciaajn.com
-    publisher: ["- AJN Agencia de Noticias", AJN Agencia de Noticias, agenciaajn.com]
 
   # ══ Standing searches. Google News, scoped by query rather than site, because
   #    a gift to a secular university is covered by that university's own newsroom
@@ -868,7 +862,7 @@ sources:
     method: rss
     url: https://maimonidesfund.org/feed/
     window_minutes: 1440
-    stale_days: 45
+    stale_days: 120
   # Slow — roughly monthly — but it is a real funder and an idle feed costs one
   # conditional GET.
   - key: wexner
