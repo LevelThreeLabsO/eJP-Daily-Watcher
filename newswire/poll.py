@@ -214,6 +214,9 @@ def run(args) -> int:
     hebrew_keys = {s["key"] for s in sources if s.get("lang") == "he"}
     # European-language gift searches: same idea, the query already demands a Jewish term.
     EURO_GIFT = re.compile(r"(?i)schenk|donatie|miljoen|fonds|subsidie|spende|spendet|stiftung|millionen|förder|\bdons?\b|millions?\b|fondation|donaci|\bdona\b|millones|fundaci|donazion|milioni|fondazione")
+    # Google loosens these queries (football transfers came back for "millions"), so the
+    # headline itself must name something Jewish too.
+    EURO_JEWISH = re.compile(r"(?i)jood|joods|jüd|synagog|juif|juive|juda|shoah|holocaust|isra[eë]l|hebre|judí|ebrai|ebrei|antisemit")
     euro_keys = {s["key"] for s in sources if s.get("lang") in ("nl", "de", "fr", "es", "it")}
     scored: list[Item] = []
     for item in fresh:
@@ -235,7 +238,8 @@ def run(args) -> int:
             item.axes = list(item.axes) + ["hebrew"]
             scored.append(item)
         elif (config.get("gift_output") == "candidates"
-              and item.source_key in euro_keys and EURO_GIFT.search(item.title)):
+              and item.source_key in euro_keys and EURO_GIFT.search(item.title)
+              and EURO_JEWISH.search(item.title)):
             item.category = "major_gift"
             item.axes = list(item.axes) + ["euro"]
             scored.append(item)
