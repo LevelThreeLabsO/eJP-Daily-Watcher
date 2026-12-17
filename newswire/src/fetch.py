@@ -165,8 +165,13 @@ def parse_feed(body: bytes):
 
 # --------------------------------------------------------------------- gnews bits
 
-def _gnews_url(query: str, days: int, lang: str = "en") -> str:
-    q = quote(f"{query} when:{days}d", safe=":()+|\"")
+def _gnews_url(query: str, days: int, lang: str = "en", when_first: bool = False) -> str:
+    # Google cuts long queries short, and a trailing when: gets dropped with the tail:
+    # until 17 Dec every donor_watch search returned year-old results sorted by relevance,
+    # so nothing fell inside the window and the source looked empty. With when: in front
+    # the date filter holds, but for some queries Google then returns fewer items, so
+    # _fetch_gnews asks both ways and merges (measured 17 Dec: +1,177 fresh items a run).
+    q = quote(f"when:{days}d {query}" if when_first else f"{query} when:{days}d", safe=":()+|\"")
     if lang == "he":  # Israeli edition, for the Hebrew gift searches
         return f"https://news.google.com/rss/search?q={q}&hl=iw&gl=IL&ceid=IL:he"
     # European editions, for gifts and public funds for Jewish life that only the local
@@ -454,8 +459,15 @@ def _fetch_gnews(source: dict, since: datetime) -> tuple[list[Item], int]:
 
     hebrew = source.get("lang") == "he"
     parsed = parse_feed(_get(_gnews_url(query, days, source.get("lang", "en"))).content)
+    entries = list(parsed.entries[:PER_SOURCE_CAP])
+    try:
+        extra = parse_feed(_get(_gnews_url(query, days, source.get("lang", "en"), when_first=True)).content)
+        seen = {getattr(e, "link", "") for e in entries}
+        entries += [e for e in extra.entries[:PER_SOURCE_CAP] if getattr(e, "link", "") not in seen]
+    except Exception:
+        pass  # the second ask is a bonus; never fail the source over it
     items: list[Item] = []
-    for e in parsed.entries[:PER_SOURCE_CAP]:
+    for e in entries:
         published = _aware(_entry_date(e))
         if published and published < since:
             continue
