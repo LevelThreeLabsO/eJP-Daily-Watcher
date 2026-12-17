@@ -133,6 +133,7 @@ Never start a cell value with `=`, `+`, `-` or `@`: the Sheet parses it as a for
 1. **Is the recipient in `Known organizations`?** Match the name or any listed variant. Yes → passes. Evidence: "Known organizations: <row name>".
 2. **Not on the list?** Open the recipient's own About or mission page. It must state a Jewish or Israel mission in plain words. Quote that sentence and its link as evidence.
    For a program at a larger institution (say, a Jewish law program at a university), the gift announcement itself must say so: quote that sentence.
+   **Responses to antisemitic attacks pass (staff decision, 17 Dec).** Money, from anyone including governments, that creates or funds a foundation, fund, memorial or program because of an antisemitic attack, or in memory of its victims, is a Jewish cause: e.g. the AUD 2M Matilda Foundation for the youngest Bondi victim. Evidence: the sentence tying it to the attack. It must be explicitly tied to the attack; general security grants or anti-hate funding with no named attack follow the normal rules.
    **Israeli institutions pass on their own.** An Israeli university, college, hospital, medical center, rehabilitation center or yeshiva, or an "American Friends of" group for one, is Israel-related by definition: Sheba, Sapir, Reuth, Bar-Ilan, Hadassah, Technion, Weizmann and the like. Evidence: "Israeli institution: <name>, <city>". Don't hold these for an About page, and never mark Test B unclear because the Israeli site blocked the fetch.
 3. **Is the donor in `Approved donors`?** Exact match on the name or a listed variant. Yes → passes. Evidence: "Approved donors: <row name>".
    3b. **Is the donor in the Jewish giving roster?** It is encrypted in the repo; read it once per run:
@@ -232,7 +233,7 @@ Real cases from this channel. When a candidate looks like one of these, decide t
 - **"Richard, Sharon Juve donate $8M to Akron Children's Hospital" (Cleveland Jewish News, 15 Dec).** The article is fresh (posts under the 48-hour article rule), but the recipient isn't Jewish and no source ties the Juves to Jewish giving: a Jewish paper covering a gift is not, alone, a Jewish tie unless it says why the donors matter to the community. Check the roster and Approved donors before deciding.
 - **"Alexander Grass Foundation gives $20M to Bar-Ilan" (eJP, 15 Dec).** An eJP story: never posted. If another outlet carries it, post that outlet's article.
 - **"Marc Rowan named 2027 Genesis Prize winner, will donate $1M prize" (15 Dec).** Right as rejected: a prize with no named recipient yet. Post when a recipient is named.
-- **"Foundation established to honour Matilda Britvan" (AUD 2M from the Australian and NSW governments, 13 Dec).** Government money to a foundation honoring a victim of the Bondi antisemitic attack. Log it at least as `Government money`; see Test B for whether it posts.
+- **"Foundation established to honour Matilda Britvan" (AUD 2M from the Australian and NSW governments, 13 Dec).** Government money to a foundation honoring a victim of the Bondi antisemitic attack. It posts (gift type `Government grant`): money responding to an antisemitic attack is a Jewish cause (staff, 17 Dec).
 
 ## 8. Hard rules
 - If a gift fails Test A or Test B, do not post it. No exceptions.
