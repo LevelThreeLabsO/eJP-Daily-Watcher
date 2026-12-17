@@ -996,3 +996,26 @@ sources:
     url: palmbeachdailynews.com
     query: "(gift OR donation OR donates OR donated OR pledge OR endowment OR bequest OR philanthropist OR gala)"
     publisher: [Palm Beach Daily News, palmbeachdailynews.com, Palm Beach Post]
+  # Direct feeds for outlets read only through Google News, which lags them by up to
+  # hours: Cleveland Jewish News had Roy Minoff's $1M at 18:00 UTC on 16 Dec and Google
+  # News handed it over at 20:34. Dedup keeps the Google News copies from posting twice.
+  - key: cleveland_jewish_news_rss
+    outlet: Cleveland Jewish News
+    method: rss
+    url: https://www.clevelandjewishnews.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc
+  - key: j_bay_area_rss
+    outlet: J. The Jewish News of Northern California
+    method: rss
+    url: https://jweekly.com/feed/
+  - key: australian_jewish_news_rss
+    outlet: The Australian Jewish News
+    method: rss
+    url: https://www.australianjewishnews.com/feed/
+  - key: jewish_news_uk_rss
+    outlet: Jewish News UK
+    method: rss
+    url: https://www.jewishnews.co.uk/feed/
+  - key: times_of_israel_rss
+    outlet: Times of Israel
+    method: rss
+    url: https://www.timesofisrael.com/feed/
