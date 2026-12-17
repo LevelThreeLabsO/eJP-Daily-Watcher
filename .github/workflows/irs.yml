@@ -38,7 +38,7 @@ jobs:
           if new["grants"]:
               json.dump(new, open("new_grants.json", "w"), indent=0)
           else:
-              old = json.load(open("new_grants.json")); old["checked"] = new["checked"]
+              old = json.load(open("new_grants.json")); old["last_checked"] = new["checked"]
               json.dump(old, open("new_grants.json", "w"), indent=0)
           PY
       - name: Commit
