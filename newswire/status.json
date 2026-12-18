@@ -1,14 +1,14 @@
 {
-  "started_at": "2026-12-18T19:17:38+00:00",
-  "finished_at": "2026-12-18T19:18:06+00:00",
-  "duration_seconds": 27.5,
+  "started_at": "2026-12-18T19:32:50+00:00",
+  "finished_at": "2026-12-18T19:37:52+00:00",
+  "duration_seconds": 302.3,
   "dispatch_interval_seconds": 900,
   "items": {
-    "fetched": 1877,
-    "fresh": 1877,
-    "relevant": 803,
-    "unseen": 510,
-    "unique": 432,
+    "fetched": 47,
+    "fresh": 47,
+    "relevant": 27,
+    "unseen": 24,
+    "unique": 22,
     "posted": 0
   },
   "posted": 0,
@@ -32,7 +32,7 @@
     },
     "forward": {
       "status": "ok",
-      "fetched": 0,
+      "fetched": 1,
       "in_window": 20
     },
     "algemeiner": {
@@ -46,13 +46,12 @@
       "in_window": 30
     },
     "times_of_israel": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:timesofisrael.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "haaretz": {
       "status": "ok",
-      "fetched": 3,
+      "fetched": 2,
       "in_window": 100
     },
     "jewish_chronicle_uk": {
@@ -76,13 +75,12 @@
       "in_window": 10
     },
     "yated": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 10
+      "status": "parse_fail",
+      "detail": "served an HTML page, not a feed (<unknown>:94:2: mismatched tag)"
     },
     "collive": {
       "status": "ok",
-      "fetched": 4,
+      "fetched": 3,
       "in_window": 20
     },
     "chronicle_of_philanthrop": {
@@ -91,9 +89,8 @@
       "in_window": 10
     },
     "candid": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:candid.org%20(grant%20OR%20grants%20OR%20gift%20OR%20foundation%20OR%20philanthropy%20OR%20nonprofit)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "nonprofit_quarterly": {
       "status": "ok",
@@ -101,14 +98,12 @@
       "in_window": 12
     },
     "devex": {
-      "status": "ok",
-      "fetched": 7,
-      "in_window": 13
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:devex.com%20(philanthropy%20OR%20foundation%20OR%20donor%20OR%20grant%20OR%20gift)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "washington_jewish_week": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 10
+      "status": "parse_fail",
+      "detail": "served an HTML page, not a feed (<unknown>:94:2: mismatched tag)"
     },
     "jewish_journal_la": {
       "status": "ok",
@@ -116,14 +111,12 @@
       "in_window": 10
     },
     "cleveland_jewish_news": {
-      "status": "ok",
-      "fetched": 5,
-      "in_window": 92
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:clevelandjewishnews.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "baltimore_jewish_times": {
-      "status": "ok",
-      "fetched": 9,
-      "in_window": 10
+      "status": "parse_fail",
+      "detail": "served an HTML page, not a feed (<unknown>:94:2: mismatched tag)"
     },
     "canadian_jewish_news": {
       "status": "ok",
@@ -131,19 +124,16 @@
       "in_window": 10
     },
     "jewish_exponent": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 10
+      "status": "parse_fail",
+      "detail": "served an HTML page, not a feed (<unknown>:94:2: mismatched tag)"
     },
     "atlanta_jewish_times": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 1
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:atlantajewishtimes.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "j_bay_area": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 4
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:jweekly.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "new_york_jewish_week": {
       "status": "ok",
@@ -151,14 +141,12 @@
       "in_window": 20
     },
     "boulder_jewish_news": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 8
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:boulderjewishnews.org%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "australian_jewish_news": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 22
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:australianjewishnews.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "j_wire_australia": {
       "status": "ok",
@@ -166,14 +154,12 @@
       "in_window": 10
     },
     "european_jewish_congress": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 10
+      "status": "parse_fail",
+      "detail": "served an HTML page, not a feed (<unknown>:94:2: mismatched tag)"
     },
     "jewish_news_uk": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 33
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:jewishnews.co.uk%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "sa_jewish_report": {
       "status": "ok",
@@ -182,353 +168,284 @@
     },
     "enlace_judio_mx": {
       "status": "ok",
-      "fetched": 3,
+      "fetched": 4,
       "in_window": 10
     },
     "q00": {
-      "status": "ok",
-      "fetched": 23,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20philanthropy%20gift%20donation%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-site:x.com%20-site:twitter.com%20-site:instagram."
     },
     "q01": {
-      "status": "ok",
-      "fetched": 35,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20\"major%20gift\"%20OR%20\"largest%20gift\"%20OR%20\"record%20gift\"%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-site:x.com%20-site"
     },
     "q02": {
-      "status": "ok",
-      "fetched": 57,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=(donates%20OR%20donated%20OR%20gifts%20OR%20gifted)%20to%20(university%20OR%20hospital%20OR%20museum%20OR%20college)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20m"
     },
     "q03": {
-      "status": "ok",
-      "fetched": 34,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20foundation%20(grant%20OR%20grants%20OR%20awards%20OR%20commits)%20nonprofit%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-site"
     },
     "q04": {
-      "status": "ok",
-      "fetched": 38,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(pledged%20OR%20pledges%20OR%20commits)%20(to%20build%20OR%20to%20launch%20OR%20to%20fund)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20c"
     },
     "q05": {
-      "status": "ok",
-      "fetched": 16,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20philanthropist%20(gives%20OR%20donates%20OR%20pledges)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-site:x.com%20-site:twitte"
     },
     "q06": {
-      "status": "ok",
-      "fetched": 13,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20\"relief%20fund\"%20OR%20\"emergency%20fund\"%20launched%20donations%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-site:x.com%20-s"
     },
     "q07": {
-      "status": "ok",
-      "fetched": 21,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20donor%20(gives%20OR%20gave%20OR%20donates)%20center%20OR%20institute%20OR%20program%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\""
     },
     "q08": {
-      "status": "ok",
-      "fetched": 63,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20bequest%20OR%20estate%20gift%20OR%20\"planned%20giving\"%20million%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-site:x.com%20-s"
     },
     "q09": {
-      "status": "ok",
-      "fetched": 46,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20Jewish%20(donation%20OR%20gift%20OR%20grant%20OR%20philanthropy%20OR%20endowment)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%2"
     },
     "q10": {
-      "status": "ok",
-      "fetched": 63,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20Israel%20(donation%20OR%20gift%20OR%20grant%20OR%20pledge)%20nonprofit%20OR%20hospital%20OR%20university%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20mat"
     },
     "q11": {
-      "status": "ok",
-      "fetched": 39,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(NIS%20OR%20shekel%20OR%20shekels)%20(donation%20OR%20gift%20OR%20grant%20OR%20pledge)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20chann"
     },
     "q12": {
-      "status": "ok",
-      "fetched": 39,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20haredi%20OR%20Hasidic%20OR%20Orthodox%20(philanthropist%20OR%20donor%20OR%20fund)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%2"
     },
     "q13": {
-      "status": "ok",
-      "fetched": 30,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20embassy%20OR%20bank%20OR%20corporation%20donates%20(supplies%20OR%20equipment%20OR%20services)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv"
     },
     "q14": {
-      "status": "ok",
-      "fetched": 39,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20federation%20OR%20JCC%20OR%20Hillel%20OR%20yeshiva%20(gift%20OR%20grant%20OR%20donation)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20cha"
     },
     "q15": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20Jewish%20(conference%20OR%20summit%20OR%20\"general%20assembly\"%20OR%20gala%20OR%20retreat)%20opens%20OR%20begins%20OR%20concludes%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%"
     },
     "q16": {
-      "status": "ok",
-      "fetched": 12,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=Israel%20(conference%20OR%20summit%20OR%20delegation%20OR%20mission%20OR%20ceremony)%20begins%20OR%20opens%20OR%20concludes%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"f"
     },
     "q17": {
-      "status": "ok",
-      "fetched": 18,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20(Jewish%20OR%20Israeli)%20organization%20(announces%20OR%20launches%20OR%20unveils)%20program%20OR%20initiative%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"ful"
     },
     "q18": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20(JCC%20OR%20\"Jewish%20Community%20Center\"%20OR%20federation%20OR%20synagogue)%20(hosts%20OR%20hosting%20OR%20presents%20OR%20welcomes)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"m"
     },
     "q19": {
-      "status": "ok",
-      "fetched": 3,
-      "in_window": 30
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20\"Jewish%20film%20festival\"%20OR%20\"Jewish%20book%20festival\"%20OR%20\"Jewish%20music%20festival\"%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"t"
     },
     "q20": {
-      "status": "ok",
-      "fetched": 6,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20(Jewish%20OR%20Israeli)%20author%20OR%20speaker%20OR%20survivor%20(speaks%20OR%20speaking%20OR%20appears)%20event%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"f"
     },
     "q21": {
-      "status": "ok",
-      "fetched": 11,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20former%20hostage%20OR%20lone%20soldier%20(speaks%20OR%20event%20OR%20community)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-"
     },
     "q22": {
-      "status": "ok",
-      "fetched": 6,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20\"Jewish%20community\"%20(event%20OR%20program%20OR%20series%20OR%20launch)%20this%20week%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20chan"
     },
     "q23": {
-      "status": "ok",
-      "fetched": 5,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20rabbi%20OR%20rabbinic%20(conference%20OR%20convention%20OR%20gathering%20OR%20mission)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20chann"
     },
     "he1": {
-      "status": "ok",
-      "fetched": 53,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(%D7%AA%D7%A8%D7%95%D7%9E%D7%94%20OR%20%D7%AA%D7%A8%D7%9D%20OR%20%D7%AA%D7%A8%D7%9E%D7%94%20OR%20%D7%AA%D7%A8%D7%9E%D7%95%20OR%20%D7%AA%D7%95%D7%A8%D7%9D%20OR%20%D7%AA%D7%95%D7%A8%D7%9E%D7%AA)%20(%D7%9E%D7%99%D7%9C%D7%99%D7%95%D"
     },
     "he2": {
-      "status": "ok",
-      "fetched": 48,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(%D7%AA%D7%A8%D7%95%D7%9E%D7%94%20OR%20%D7%9E%D7%A2%D7%A0%D7%A7%20OR%20%D7%9E%D7%A2%D7%A0%D7%A7%D7%99%D7%9D)%20(%D7%90%D7%95%D7%A0%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%98%D7%94%20OR%20\"%D7%91%D7%99%D7%AA%20%D7%97%D7%95%D7%9C%D7%99%D"
     },
     "he3": {
-      "status": "ok",
-      "fetched": 7,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(%D7%A7%D7%A8%D7%9F%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA%20OR%20%D7%A4%D7%99%D7%9C%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%20OR%20%D7%A4%D7%99%D7%9C%D7%A0%D7%AA%D7%A8%D7%95%D7%A4%D7%99%D7%AA)%20(%D7%AA%D7%A8%D7%95%D7%9E%D7%94%20OR"
     },
     "he4": {
-      "status": "ok",
-      "fetched": 21,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=(site:globes.co.il%20OR%20site:calcalist.co.il%20OR%20site:themarker.com%20OR%20site:bizportal.co.il)%20(%D7%AA%D7%A8%D7%95%D7%9E%D7%94%20OR%20%D7%AA%D7%A8%D7%9D%20OR%20%D7%AA%D7%A8%D7%9E%D7%94%20OR%20%D7%AA%D7%A8%D7%9E%D7%95%20OR%20%D7%A"
     },
     "he5": {
-      "status": "ok",
-      "fetched": 1,
-      "in_window": 1
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(%D7%AA%D7%A8%D7%95%D7%9E%D7%94%20OR%20%D7%AA%D7%A8%D7%9D%20OR%20%D7%AA%D7%A8%D7%9E%D7%94%20OR%20%D7%AA%D7%A8%D7%9E%D7%95%20OR%20\"%D7%94%D7%A7%D7%99%D7%9D%20%D7%A7%D7%A8%D7%9F\"%20OR%20\"%D7%94%D7%A7%D7%99%D7%9E%D7%94%20%D7%A7%D7%"
     },
     "he6": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"%D7%94%D7%A7%D7%99%D7%9D%20%D7%A7%D7%A8%D7%9F\"%20OR%20\"%D7%94%D7%A7%D7%99%D7%9E%D7%94%20%D7%A7%D7%A8%D7%9F\"%20OR%20\"%D7%94%D7%A7%D7%99%D7%9E%D7%95%20%D7%A7%D7%A8%D7%9F\"%20OR%20\"%D7%A7%D7%A8%D7%9F%20%D7%97%D7%93%D7%A9%D7%94\"%20"
     },
     "q24": {
-      "status": "ok",
-      "fetched": 32,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20\"Jewish%20studies\"%20OR%20\"Jewish%20law\"%20OR%20\"Judaic\"%20OR%20\"Holocaust%20studies\"%20(gift%20OR%20endowment%20OR%20endows%20OR%20chair)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%2"
     },
     "q25": {
-      "status": "ok",
-      "fetched": 50,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=(Forward%20OR%20JTA%20OR%20\"Jewish%20newspaper\"%20OR%20\"Jewish%20media\")%20(endow%20OR%20endowment%20OR%20gift%20OR%20donation)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%2"
     },
     "q26": {
-      "status": "ok",
-      "fetched": 33,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(archive%20OR%20archives%20OR%20collection)%20donated%20(Jewish%20OR%20YIVO%20OR%20\"Center%20for%20Jewish%20History\"%20OR%20Holocaust)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"m"
     },
     "q27": {
-      "status": "ok",
-      "fetched": 46,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(Jewish%20community%20OR%20Jewish%20life%20OR%20antisemitism)%20fund%20(city%20OR%20government%20OR%20ministry)%20million%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20previe"
     },
     "q28": {
-      "status": "ok",
-      "fetched": 33,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"family%20foundation\"%20OR%20philanthropists)%20Israeli%20nonprofits%20(grants%20OR%20awards%20OR%20NIS)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20ma"
     },
     "q29": {
-      "status": "ok",
-      "fetched": 16,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(Chabad%20OR%20shluchim%20OR%20Aish%20OR%20\"Civic%20Spirit\"%20OR%20\"Jewish%20day%20school\")%20(grant%20OR%20grants%20OR%20gift%20OR%20funding)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20strea"
     },
     "g01": {
-      "status": "ok",
-      "fetched": 44,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20Jewish%20(gift%20OR%20donation%20OR%20grant%20OR%20endowment%20OR%20bequest)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20channel\"%20-sit"
     },
     "g02": {
-      "status": "ok",
-      "fetched": 44,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20Jewish%20(donates%20OR%20donated%20OR%20pledges%20OR%20pledged%20OR%20gives%20OR%20gave)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20cha"
     },
     "g03": {
-      "status": "ok",
-      "fetched": 64,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(Israel%20OR%20Israeli)%20(donation%20OR%20gift%20OR%20grant%20OR%20pledge%20OR%20donated)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\"%20-\"tv%20c"
     },
     "g04": {
-      "status": "ok",
-      "fetched": 70,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20Israeli%20(nonprofit%20OR%20hospital%20OR%20university)%20(donation%20OR%20gift%20OR%20grant%20OR%20funding)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%2"
     },
     "g05": {
-      "status": "ok",
-      "fetched": 33,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(Hillel%20OR%20Chabad%20OR%20Birthright%20OR%20\"Jewish%20Federation\")%20(gift%20OR%20grant%20OR%20donation%20OR%20million)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20previ"
     },
     "g06": {
-      "status": "ok",
-      "fetched": 33,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(NIS%20OR%20shekel%20OR%20shekels)%20(donation%20OR%20gift%20OR%20grant%20OR%20pledge%20OR%20donated)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%20-\"full%20match\""
     },
     "g07": {
-      "status": "ok",
-      "fetched": 29,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(synagogue%20OR%20yeshiva%20OR%20\"Jewish%20day%20school\"%20OR%20\"Jewish%20school\")%20(gift%20OR%20grant%20OR%20donation%20OR%20bequest)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\""
     },
     "g08": {
-      "status": "ok",
-      "fetched": 56,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(antisemitism%20OR%20\"Jewish%20life\"%20OR%20\"Jewish%20education\")%20(grant%20OR%20gift%20OR%20million%20OR%20funding)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"match%20preview\"%2"
     },
     "nyt": {
-      "status": "ok",
-      "fetched": 6,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:nytimes.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20grant%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "wsj": {
-      "status": "ok",
-      "fetched": 5,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:wsj.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20grant%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "wapo": {
-      "status": "ok",
-      "fetched": 36,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:washingtonpost.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20grant%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "bloomberg": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:bloomberg.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "reuters": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 31
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:reuters.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "ap": {
-      "status": "ok",
-      "fetched": 1,
-      "in_window": 42
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:apnews.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "axios": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 22
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:axios.com%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20grant%20OR%20endowment%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "forbes": {
-      "status": "ok",
-      "fetched": 4,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:forbes.com%20(philanthropy%20OR%20philanthropist%20OR%20donation%20OR%20gift%20OR%20endowment%20OR%20bequest)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "npr": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 24
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:npr.org%20(philanthropy%20OR%20donation%20OR%20gift%20OR%20endowment%20OR%20bequest%20OR%20foundation)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "free_press": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 41
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:thefp.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "inside_philanthropy": {
-      "status": "ok",
-      "fetched": 3,
-      "in_window": 3
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:insidephilanthropy.com%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "org00": {
-      "status": "ok",
-      "fetched": 4,
-      "in_window": 9
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:1d%20(\"Claims%20Conference\"%20OR%20\"Hebrew%20University%20of%20Jerusalem\"%20OR%20\"Jewish%20Community%20Federation%20of%20S%20F\"%20OR%20\"Jewish%20Agency%20for%20Israel\"%20OR%20\"Yeshiva%20University\"%20OR%20\"Jewish%20Federations%20of%2"
     },
     "org01": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 2
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Federation%20of%20Metropolitan%20Chicago\"%20OR%20\"Jewish%20Board%20of%20Family%20%26%20Childrens\"%20OR%20\"Jewish%20National%20Fund\"%20OR%20\"Jewish%20Community%20Foundation%20of%20San%20Diego\"%20OR%20\"United%20States%2"
     },
     "org02": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 1
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Anti-Defamation%20League\"%20OR%20\"Jewish%20Community%20Foundation%20of%20Greater%20Metrowest\"%20OR%20\"American%20Jewish%20Committee\"%20OR%20\"Parker%20Jewish%20Institute%20for%20Health%20Care\"%20OR%20\"Hebrew%20Home%20for%20the%"
     },
     "org03": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Family%20Service%20of%20San%20Diego\"%20OR%20\"Jewish%20Child%20Care%20Association%20of%20New\"%20OR%20\"Miami%20Jewish%20Health%20Systems\"%20OR%20\"Jewish%20Community%20Council%20of%20Greater%20Coney\"%20OR%20\"Jewish%20Hom"
     },
     "org04": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Home%20for%20the%20Elderly\"%20OR%20\"Birthright%20Israel%20Foundation\"%20OR%20\"Hillel%20the%20Foundation%20for%20Jewish%20Campus\"%20OR%20\"National%20Society%20for%20Hebrew%20Day%20Schools\"%20OR%20\"Jewish%20Family%20Ser"
     },
     "org05": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Federation%20Council%20of%20Greater%20Los\"%20OR%20\"Gulf%20Coast%20Jewish%20Family%20and%20Community\"%20OR%20\"Jewish%20Federation%20of%20Palm%20Beach%20County\"%20OR%20\"Jewish%20Social%20Service%20Agency\"%20OR%20\"Hadass"
     },
     "org06": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Community%20Centers%20of%20Chicago\"%20OR%20\"Jewish%20Home%20Lifecare%20Sarah%20Neuman%20Center\"%20OR%20\"Jewish%20Federation%20of%20Southern%20New%20Jersey\"%20OR%20\"Minneapolis%20Jewish%20Federation\"%20OR%20\"American%2"
     },
     "org07": {
-      "status": "ok",
-      "fetched": 1,
-      "in_window": 1
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Federation%20of%20Northern%20New%20Jersey\"%20OR%20\"Jewish%20Community%20Foundation%20of%20Orange%20County\"%20OR%20\"Bnai%20Brith%20Youth%20Organization\"%20OR%20\"Westchester%20Jewish%20Community%20Services\"%20OR%20\"Jewi"
     },
     "org08": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Federation%20of%20Greater%20Metrowest%20NJ\"%20OR%20\"Jewish%20Agency%20for%20Israel-North%20American%20Council\"%20OR%20\"Jewish%20Community%20Services%20of%20South%20Florida\"%20OR%20\"Jewish%20Community%20Center%20of%20S"
     },
     "org09": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Hebrew%20Academy%20for%20Special%20Children\"%20OR%20\"Jewish%20Community%20Center%20on%20the%20Palisades\"%20OR%20\"Jewish%20Federation%20of%20Cincinnati\"%20OR%20\"Jewish%20Museum\"%20OR%20\"Milwaukee%20Jewish%20Federation\"%20OR%20\""
     },
     "org10": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Tzur%20Foundation\"%20OR%20\"Beth%20Sholom%20Home%20of%20Virginia\"%20OR%20\"San%20Diego%20Hebrew%20Homes\"%20OR%20\"Emery-Weiner%20Center%20for%20Jewish%20Education\"%20OR%20\"Hebrew%20Day%20School%20of%20Broward%20County\"%20OR%20\"Os"
     },
     "org11": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 2
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Federation%20of%20Greater%20Houston\"%20OR%20\"Eisenberg%20Village%20of%20the%20Los%20Angeles\"%20OR%20\"Bnos%20Bais%20Yaakov%20of%20Far%20Rockaway\"%20OR%20\"Melvin%20J%20Berman%20Hebrew%20Academy\"%20OR%20\"Jewish%20Communi"
     },
     "wires_jewish": {
-      "status": "ok",
-      "fetched": 51,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(site:prnewswire.com%20OR%20site:businesswire.com%20OR%20site:globenewswire.com%20OR%20site:einpresswire.com)%20(Jewish%20OR%20Israel%20OR%20Israeli%20OR%20Holocaust%20OR%20synagogue%20OR%20Hillel%20OR%20yeshiva%20OR%20federatio"
     },
     "wires_major": {
-      "status": "ok",
-      "fetched": 9,
-      "in_window": 24
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(site:prnewswire.com%20OR%20site:businesswire.com%20OR%20site:globenewswire.com)%20(\"largest%20gift\"%20OR%20\"major%20gift\"%20OR%20\"record%20gift\"%20OR%20\"transformational%20gift\"%20OR%20\"landmark%20gift\"%20OR%20endowment%20OR%20"
     },
     "wisconsin_jewish_chronicle": {
       "status": "ok",
@@ -541,14 +458,12 @@
       "in_window": 10
     },
     "communal_foundations": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20Community%20Foundation\"%20OR%20\"Jewish%20Foundation\"%20OR%20\"Jewish%20Federation\"%20OR%20JCC%20OR%20Hillel%20OR%20\"day%20school\"%20OR%20yeshiva%20OR%20synagogue)%20(\"largest%20gift\"%20OR%20\"largest%20bequest\"%20OR%20\""
     },
     "israel_institutions": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"American%20Friends%20of\"%20OR%20Technion%20OR%20\"Hebrew%20University\"%20OR%20\"Tel%20Aviv%20University\"%20OR%20\"Bar-Ilan\"%20OR%20\"Ben-Gurion%20University\"%20OR%20Weizmann%20OR%20Sheba%20OR%20Hadassah%20OR%20\"Shaare%20Zedek\"%20O"
     },
     "jim_joseph": {
       "status": "ok",
@@ -566,44 +481,36 @@
       "in_window": 10
     },
     "jns_wire": {
-      "status": "ok",
-      "fetched": 1,
-      "in_window": 7
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20site:jns.org%2Fwire%20(gift%20OR%20donation%20OR%20grant%20OR%20endowment%20OR%20bequest%20OR%20pledge%20OR%20donates%20OR%20donated)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%20-\"watch%20live\"%20-\"free%20stream\"%20-\"ma"
     },
     "donor_watch_1": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 3
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Robert%20Kraft\"%20OR%20\"Sylvan%20Adams\"%20OR%20\"David%20Magerman\"%20OR%20\"Harlap\"%20OR%20\"Paula%20Gottesman\"%20OR%20\"John%20Paulson\"%20OR%20\"Samueli\"%20OR%20\"Jusidman\"%20OR%20\"Charles%20Bronfman\"%20OR%20\"Jan%20Koum\")%20(gift%2"
     },
     "donor_watch_2": {
-      "status": "ok",
-      "fetched": 16,
-      "in_window": 20
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Cooperman\"%20OR%20\"Bill%20Ackman\"%20OR%20\"Pava\"%20OR%20\"Merage\"%20OR%20\"Bloomberg%20Philanthropies\"%20OR%20\"Tulchinsky\"%20OR%20\"Tanenbaum\"%20OR%20\"Adelson\"%20OR%20\"Saban\"%20OR%20\"Grinspoon\")%20(gift%20OR%20donation%20OR%20dona"
     },
     "donor_watch_3": {
-      "status": "ok",
-      "fetched": 4,
-      "in_window": 9
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Wilf\"%20OR%20\"Schusterman\"%20OR%20\"Marcus%20Foundation\"%20OR%20\"Mandel%20Foundation\"%20OR%20\"Jim%20Joseph%20Foundation\"%20OR%20\"Azrieli\"%20OR%20\"Tepper%20Foundation\"%20OR%20\"Haron%20Dahan\"%20OR%20\"Ruderman\"%20OR%20\"Helen%20Dil"
     },
     "donor_watch_4": {
-      "status": "ok",
-      "fetched": 30,
-      "in_window": 52
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Koret\"%20OR%20\"Weinberg%20Foundation\"%20OR%20\"Blavatnik\"%20OR%20\"Safra\"%20OR%20\"Wexner\"%20OR%20\"Lauder\"%20OR%20\"Steinhardt\"%20OR%20\"Rowan\"%20OR%20\"Milken\"%20OR%20\"Kushner\")%20(gift%20OR%20donation%20OR%20donates%20OR%20donated"
     },
     "university_jewish_programs": {
-      "status": "ok",
-      "fetched": 14,
-      "in_window": 18
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20studies\"%20OR%20\"Israel%20studies\"%20OR%20\"Judaic%20studies\"%20OR%20\"Jewish%20law\"%20OR%20\"Holocaust%20studies\"%20OR%20\"Jewish%20life\"%20OR%20\"Hebrew\"%20OR%20Hillel)%20(gift%20OR%20endowment%20OR%20endowed%20OR%20dona"
     },
     "israel_business_press": {
-      "status": "ok",
-      "fetched": 3,
-      "in_window": 6
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(site:globes.co.il%20OR%20site:en.globes.co.il%20OR%20site:calcalistech.com%20OR%20site:themarker.com)%20(donation%20OR%20donates%20OR%20donated%20OR%20gift%20OR%20philanthropy%20OR%20philanthropist%20OR%20grants%20OR%20endowmen"
     },
     "jewish_campaign_totals": {
-      "status": "ok",
-      "fetched": 8,
-      "in_window": 9
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(federation%20OR%20UJA%20OR%20JCC%20OR%20Hillel%20OR%20yeshiva%20OR%20synagogue%20OR%20Jewish%20OR%20Israel)%20(\"annual%20campaign\"%20OR%20gala%20OR%20dinner%20OR%20telethon%20OR%20\"giving%20day\"%20OR%20\"record%20campaign\")%20(r"
     },
     "hillel_news": {
       "status": "ok",
@@ -611,23 +518,22 @@
       "in_window": 10
     },
     "forward_communications": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 11
+      "status": "error",
+      "detail": "HTTPError: 403 Client Error: Forbidden for url: https://forward.com/communications/"
     },
     "vinnews": {
       "status": "ok",
-      "fetched": 4,
+      "fetched": 5,
       "in_window": 100
     },
     "palm_beach_daily_news": {
-      "status": "ok",
-      "fetched": 2,
-      "in_window": 15
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=site:palmbeachdailynews.com%20(gift%20OR%20donation%20OR%20donates%20OR%20donated%20OR%20pledge%20OR%20endowment%20OR%20bequest%20OR%20philanthropist%20OR%20gala)%20when:1d&hl=en-US&gl=US&ceid=US:en"
     },
     "cleveland_jewish_news_rss": {
-      "status": "error",
-      "detail": "HTTPError: HTTP 429 from https://www.clevelandjewishnews.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc"
+      "status": "ok",
+      "fetched": 8,
+      "in_window": 50
     },
     "j_bay_area_rss": {
       "status": "ok",
@@ -652,240 +558,223 @@
       "in_window": 10
     },
     "donor_watch_5": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Max%20Blankfeld\"%20OR%20\"Elly%20Goldberg\"%20OR%20\"Evelyn%20Rady\"%20OR%20\"Tsigutkin\"%20OR%20\"Ken%20Endelson\"%20OR%20\"Mindy%20Gray\"%20OR%20\"Lucy%20Rosenberg\"%20OR%20\"Philip%20Milstein\"%20OR%20\"Stephen%20Grand\"%20OR%20\"Gad%20Avig"
     },
     "donor_watch_6": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 429 from https://news.google.com/rss/search?q=when:3d%20(\"Terry%20Roth\"%20OR%20\"Jesse%20Feldman\"%20OR%20\"Harvey%20Manes\"%20OR%20\"Yoel%20Landau\"%20OR%20\"Polly%20Levine\"%20OR%20\"Larry%20Shulman\"%20OR%20\"Howard%20Schilit\"%20OR%20\"Monique%20Abady\"%20OR%20\"Richard%20Friedman\"%20OR%20\"Mich"
     },
     "donor_watch_7": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"James%20Grosfeld\"%20OR%20\"Felix%20Glaubach\"%20OR%20\"Todd%20Patkin\"%20OR%20\"Berel%20Weiss\"%20OR%20\"Semyon%20Friedman\"%20OR%20\"Ronnie%20Shugar\"%20OR%20\"Myron%20Mehlman\"%20OR%20\"David%20Rubenstein\"%20OR%20\"Larry%20Greenspon\"%20OR"
     },
     "donor_watch_8": {
-      "status": "ok",
-      "fetched": 14,
-      "in_window": 23
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Scooter%20Braun\"%20OR%20\"Hersch%20Klaff\"%20OR%20\"Joel%20Morganroth\"%20OR%20\"Stanley%20Bushman\"%20OR%20\"Frank%20Lowy\"%20OR%20\"Ori%20Allon\"%20OR%20\"Albert%20Bourla\"%20OR%20\"Moshe%20Silagi\"%20OR%20\"Michael%20Sonnenfeldt\"%20OR%20\""
     },
     "donor_watch_9": {
-      "status": "ok",
-      "fetched": 33,
-      "in_window": 42
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Sheryl%20Sandberg\"%20OR%20\"John%20Streicker\"%20OR%20\"Steven%20Spielberg\"%20OR%20\"Eitan%20Wertheimer\"%20OR%20\"Seymour%20Schulich\"%20OR%20\"Joan%20Klein%20Jacobs\"%20OR%20\"Harriette%20Perlman\"%20OR%20\"Steven%20Lavin\"%20OR%20\"Spenc"
     },
     "donor_watch_10": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Stuart%20Zimmer\"%20OR%20\"Fleischman%20Foundation\"%20OR%20\"Alexander%20Grass%20Foundation\"%20OR%20\"Covenant%20Foundation\"%20OR%20\"Walder%20Foundation\"%20OR%20\"Landenberger\"%20OR%20\"Good%20People%20Fund\"%20OR%20\"Healthcare%20Fou"
     },
     "donor_watch_11": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Genesis%20Philanthropy%20Group\"%20OR%20\"Davis%20Family%20Charitable%20Foundation\"%20OR%20\"Goldman%20Family%20Foundation\"%20OR%20\"Maimonides%20Fund\"%20OR%20\"Glazer%20Foundation\"%20OR%20\"Taube%20Philanthropies\"%20OR%20\"AVI%20CHA"
     },
     "donor_watch_12": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Spitz%20Foundation\"%20OR%20\"Attman%20Foundation\"%20OR%20\"Palagye\"%20OR%20\"Leviev%20Foundation\"%20OR%20\"Hecktman\"%20OR%20\"Roadburg\"%20OR%20\"Cayton%20Goldrich\"%20OR%20\"Sy%20Syms\"%20OR%20\"Ronson%20Family%20Foundation\"%20OR%20\"Lat"
     },
     "donor_watch_13": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Douglas%20Goldman%20Fund\"%20OR%20\"Eisner%20Foundation\"%20OR%20\"Haas%20Fund\"%20OR%20\"Landecker%20Foundation\"%20OR%20\"Mann%20Charities\"%20OR%20\"Schuman%20Charitable\"%20OR%20\"Segal%20Foundation\"%20OR%20\"Rales%20Foundation\"%20OR%2"
     },
     "donor_watch_14": {
-      "status": "ok",
-      "fetched": 25,
-      "in_window": 26
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Esther%20Simon%20Foundation\"%20OR%20\"Amir%20Foundation\"%20OR%20\"Jack%20Martin%20Fund\"%20OR%20\"Revson%20Foundation\"%20OR%20\"Tilles%20Foundation\"%20OR%20\"Mark%20Taper%20Foundation\"%20OR%20\"Levine%20Philanthropic\"%20OR%20\"Bunzl\"%"
     },
     "donor_watch_15": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Ackerman%20Foundation\"%20OR%20\"Goodman%20Foundation\"%20OR%20\"Morningstar%20Foundation\"%20OR%20\"Tikkun%20Olam%20Women%27s%20Foundation\"%20OR%20\"Berman%20Foundation\"%20OR%20\"Maltz%20Family%20Foundation\"%20OR%20\"Rohr%20Foundation"
     },
     "donor_watch_16": {
-      "status": "ok",
-      "fetched": 1,
-      "in_window": 1
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Pears%20Foundation\"%20OR%20\"Yad%20Hanadiv\"%20OR%20\"International%20Fellowship%20of%20Christians%20and%20Jews\"%20OR%20\"Hadassah%20Foundation\"%20OR%20\"Jewish%20Healthcare%20Foundation\"%20OR%20\"Russian%20Jewish%20Community%20Foun"
     },
     "eu_nl": {
-      "status": "ok",
-      "fetched": 45,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Joodse%20gemeenschap\"%20OR%20\"Joods%20leven\"%20OR%20\"Joods%20Museum\"%20OR%20\"Joodse\"%20OR%20synagoge)%20(fonds%20OR%20miljoen%20OR%20schenking%20OR%20donatie%20OR%20subsidie)%20-site:ejewishphilanthropy.com%20-\"live%20stream\"%"
     },
     "eu_de": {
-      "status": "ok",
-      "fetched": 46,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"j%C3%BCdische%20Gemeinde\"%20OR%20\"j%C3%BCdisches%20Leben\"%20OR%20\"j%C3%BCdischen%20Lebens\"%20OR%20\"J%C3%BCdisches%20Museum\"%20OR%20Synagoge)%20(Millionen%20OR%20Spende%20OR%20spendet%20OR%20Stiftung%20OR%20F%C3%B6rderung)%20-s"
     },
     "eu_fr": {
-      "status": "ok",
-      "fetched": 58,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=(\"communaut%C3%A9%20juive\"%20OR%20\"vie%20juive\"%20OR%20\"mus%C3%A9e%20juif\"%20OR%20synagogue%20OR%20\"M%C3%A9morial%20de%20la%20Shoah\")%20(millions%20OR%20don%20OR%20dons%20OR%20fondation%20OR%20m%C3%A9c%C3%A8ne)%20-site:ejewishphilanthropy"
     },
     "europe_jewish_funding": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 0
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"Jewish%20life\"%20OR%20\"Jewish%20community\"%20OR%20\"Jewish%20heritage\"%20OR%20\"Jewish%20museum\")%20(fund%20OR%20\"million\")%20(Amsterdam%20OR%20Netherlands%20OR%20Germany%20OR%20Berlin%20OR%20France%20OR%20Paris%20OR%20Vienna%20"
     },
     "he7": {
-      "status": "ok",
-      "fetched": 6,
-      "in_window": 100
+      "status": "error",
+      "detail": "HTTPError: HTTP 503 from https://news.google.com/rss/search?q=when:3d%20(\"%D7%A7%D7%A8%D7%9F%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA\"%20OR%20\"%D7%94%D7%A7%D7%A8%D7%9F%20%D7%94%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA\"%20OR%20\"%D7%A7%D7%A8%D7%9F%20%D7%94%D7%9E%D7%A9%D7%A4%D7%97%D7%94\"%20OR%20\"%D7%94%D7%A1%"
     }
   },
   "consecutive_empty": {
     "jerusalem_post": 0,
     "jns": 0,
     "jta": 0,
-    "forward": 2,
+    "forward": 0,
     "algemeiner": 0,
-    "ynet": 45,
-    "times_of_israel": 0,
+    "ynet": 46,
+    "times_of_israel": 1,
     "haaretz": 0,
-    "jewish_chronicle_uk": 2,
+    "jewish_chronicle_uk": 3,
     "jewish_insider": 0,
     "matzav": 0,
-    "yeshiva_world_news": 47,
+    "yeshiva_world_news": 48,
     "jewish_press": 0,
     "yated": 145,
     "collive": 0,
     "chronicle_of_philanthrop": 0,
-    "nonprofit_quarterly": 14,
-    "devex": 0,
+    "nonprofit_quarterly": 15,
+    "devex": 1,
     "washington_jewish_week": 0,
-    "jewish_journal_la": 32,
-    "cleveland_jewish_news": 0,
+    "jewish_journal_la": 33,
+    "cleveland_jewish_news": 1,
     "baltimore_jewish_times": 0,
     "canadian_jewish_news": 0,
     "jewish_exponent": 0,
-    "atlanta_jewish_times": 176,
-    "j_bay_area": 0,
-    "new_york_jewish_week": 73,
-    "boulder_jewish_news": 25,
+    "atlanta_jewish_times": 177,
+    "j_bay_area": 1,
+    "new_york_jewish_week": 74,
+    "boulder_jewish_news": 26,
     "jewish_link": 0,
-    "australian_jewish_news": 25,
-    "j_wire_australia": 340,
+    "australian_jewish_news": 26,
+    "j_wire_australia": 341,
     "european_jewish_congress": 35,
-    "jewish_news_uk": 4,
-    "sa_jewish_report": 27,
+    "jewish_news_uk": 5,
+    "sa_jewish_report": 28,
     "enlace_judio_mx": 0,
     "agencia_ajn_ar": 1521,
-    "q00": 0,
-    "q01": 0,
-    "q02": 0,
-    "q03": 0,
-    "q04": 0,
-    "q05": 0,
-    "q06": 0,
-    "q07": 0,
-    "q08": 0,
-    "q09": 0,
-    "q10": 0,
-    "q11": 0,
-    "q12": 0,
-    "q13": 0,
-    "q14": 0,
-    "q15": 0,
-    "q16": 0,
-    "q17": 0,
-    "q18": 0,
-    "q19": 0,
-    "q20": 0,
-    "q21": 0,
-    "q22": 0,
-    "q23": 0,
-    "candid": 21,
-    "g01": 0,
-    "g02": 0,
-    "g03": 0,
-    "g04": 0,
-    "g05": 0,
-    "g06": 0,
-    "g07": 0,
-    "g08": 0,
-    "jim_joseph": 885,
-    "maimonides_fund": 5234,
-    "wexner": 9353,
-    "nyt": 0,
-    "wsj": 0,
-    "wapo": 0,
-    "bloomberg": 0,
-    "reuters": 0,
-    "ap": 0,
-    "axios": 0,
-    "forbes": 0,
-    "npr": 11,
-    "free_press": 0,
-    "inside_philanthropy": 0,
-    "org00": 0,
-    "org01": 0,
-    "org02": 18,
-    "org03": 9269,
-    "org04": 1514,
-    "org05": 9269,
-    "org06": 2233,
-    "org07": 0,
-    "org08": 9269,
-    "org09": 319,
-    "org10": 9269,
-    "org11": 0,
-    "wires_jewish": 0,
-    "wires_major": 0,
-    "wisconsin_jewish_chronicle": 17,
+    "q00": 1,
+    "q01": 1,
+    "q02": 1,
+    "q03": 1,
+    "q04": 1,
+    "q05": 1,
+    "q06": 1,
+    "q07": 1,
+    "q08": 1,
+    "q09": 1,
+    "q10": 1,
+    "q11": 1,
+    "q12": 1,
+    "q13": 1,
+    "q14": 1,
+    "q15": 1,
+    "q16": 1,
+    "q17": 1,
+    "q18": 1,
+    "q19": 1,
+    "q20": 1,
+    "q21": 1,
+    "q22": 1,
+    "q23": 1,
+    "candid": 22,
+    "g01": 1,
+    "g02": 1,
+    "g03": 1,
+    "g04": 1,
+    "g05": 1,
+    "g06": 1,
+    "g07": 1,
+    "g08": 1,
+    "jim_joseph": 886,
+    "maimonides_fund": 5235,
+    "wexner": 9354,
+    "nyt": 1,
+    "wsj": 1,
+    "wapo": 1,
+    "bloomberg": 1,
+    "reuters": 1,
+    "ap": 1,
+    "axios": 1,
+    "forbes": 1,
+    "npr": 12,
+    "free_press": 1,
+    "inside_philanthropy": 1,
+    "org00": 1,
+    "org01": 1,
+    "org02": 19,
+    "org03": 9270,
+    "org04": 1515,
+    "org05": 9270,
+    "org06": 2234,
+    "org07": 1,
+    "org08": 9270,
+    "org09": 320,
+    "org10": 9270,
+    "org11": 1,
+    "wires_jewish": 1,
+    "wires_major": 1,
+    "wisconsin_jewish_chronicle": 18,
     "arizona_jewish_post": 0,
-    "communal_foundations": 409,
-    "israel_institutions": 409,
-    "q24": 0,
-    "q25": 0,
-    "q26": 0,
-    "q27": 0,
-    "q28": 0,
-    "q29": 0,
-    "he1": 0,
-    "he2": 0,
-    "he3": 0,
-    "jns_wire": 0,
-    "donor_watch_1": 0,
-    "donor_watch_2": 0,
-    "donor_watch_3": 0,
-    "donor_watch_4": 0,
-    "university_jewish_programs": 0,
-    "israel_business_press": 0,
-    "jewish_campaign_totals": 0,
+    "communal_foundations": 410,
+    "israel_institutions": 410,
+    "q24": 1,
+    "q25": 1,
+    "q26": 1,
+    "q27": 1,
+    "q28": 1,
+    "q29": 1,
+    "he1": 1,
+    "he2": 1,
+    "he3": 1,
+    "jns_wire": 1,
+    "donor_watch_1": 1,
+    "donor_watch_2": 1,
+    "donor_watch_3": 1,
+    "donor_watch_4": 1,
+    "university_jewish_programs": 1,
+    "israel_business_press": 1,
+    "jewish_campaign_totals": 1,
     "hillel_news": 0,
-    "forward_communications": 209,
-    "he4": 0,
-    "he5": 0,
-    "he6": 86,
+    "forward_communications": 210,
+    "he4": 1,
+    "he5": 1,
+    "he6": 87,
     "vinnews": 0,
-    "palm_beach_daily_news": 0,
-    "cleveland_jewish_news_rss": 1,
+    "palm_beach_daily_news": 1,
+    "cleveland_jewish_news_rss": 0,
     "j_bay_area_rss": 0,
-    "australian_jewish_news_rss": 112,
-    "jewish_news_uk_rss": 112,
-    "times_of_israel_rss": 112,
+    "australian_jewish_news_rss": 113,
+    "jewish_news_uk_rss": 113,
+    "times_of_israel_rss": 113,
     "agencia_ajn_ar_rss": 0,
-    "donor_watch_5": 104,
-    "donor_watch_6": 111,
-    "donor_watch_7": 111,
-    "donor_watch_8": 0,
-    "donor_watch_9": 0,
-    "donor_watch_10": 109,
-    "donor_watch_11": 111,
-    "donor_watch_12": 111,
-    "donor_watch_13": 111,
-    "donor_watch_14": 0,
-    "donor_watch_15": 111,
-    "donor_watch_16": 0,
-    "eu_nl": 0,
-    "eu_de": 0,
-    "eu_fr": 0,
-    "europe_jewish_funding": 101,
-    "he7": 0
+    "donor_watch_5": 105,
+    "donor_watch_6": 112,
+    "donor_watch_7": 112,
+    "donor_watch_8": 1,
+    "donor_watch_9": 1,
+    "donor_watch_10": 110,
+    "donor_watch_11": 112,
+    "donor_watch_12": 112,
+    "donor_watch_13": 112,
+    "donor_watch_14": 1,
+    "donor_watch_15": 112,
+    "donor_watch_16": 1,
+    "eu_nl": 1,
+    "eu_de": 1,
+    "eu_fr": 1,
+    "europe_jewish_funding": 102,
+    "he7": 1
   },
   "consecutive_parse_fail": {
     "jerusalem_post": 0,
@@ -900,21 +789,21 @@
     "matzav": 0,
     "yeshiva_world_news": 0,
     "jewish_press": 0,
-    "yated": 0,
+    "yated": 1,
     "collive": 0,
     "chronicle_of_philanthrop": 0,
     "philanthropy_news_digest": 71,
     "nonprofit_quarterly": 0,
-    "washington_jewish_week": 0,
+    "washington_jewish_week": 1,
     "jewish_journal_la": 0,
-    "baltimore_jewish_times": 0,
+    "baltimore_jewish_times": 1,
     "canadian_jewish_news": 0,
-    "jewish_exponent": 0,
+    "jewish_exponent": 1,
     "j_bay_area": 0,
     "new_york_jewish_week": 0,
     "jewish_link": 0,
     "j_wire_australia": 0,
-    "european_jewish_congress": 0,
+    "european_jewish_congress": 1,
     "sa_jewish_report": 0,
     "enlace_judio_mx": 0,
     "q00": 0,
