@@ -1,14 +1,14 @@
 {
-  "started_at": "2026-12-19T22:32:16+00:00",
-  "finished_at": "2026-12-19T22:32:35+00:00",
-  "duration_seconds": 19.4,
+  "started_at": "2026-12-19T22:32:59+00:00",
+  "finished_at": "2026-12-19T22:33:17+00:00",
+  "duration_seconds": 18.0,
   "dispatch_interval_seconds": 900,
   "items": {
-    "fetched": 1432,
-    "fresh": 1430,
-    "relevant": 595,
-    "unseen": 364,
-    "unique": 320,
+    "fetched": 1435,
+    "fresh": 1433,
+    "relevant": 587,
+    "unseen": 359,
+    "unique": 315,
     "posted": 0
   },
   "posted": 0,
@@ -197,12 +197,12 @@
     },
     "q03": {
       "status": "ok",
-      "fetched": 34,
+      "fetched": 33,
       "in_window": 100
     },
     "q04": {
       "status": "ok",
-      "fetched": 30,
+      "fetched": 29,
       "in_window": 100
     },
     "q05": {
@@ -352,7 +352,7 @@
     },
     "q28": {
       "status": "ok",
-      "fetched": 20,
+      "fetched": 26,
       "in_window": 100
     },
     "q29": {
@@ -392,7 +392,7 @@
     },
     "g07": {
       "status": "ok",
-      "fetched": 25,
+      "fetched": 24,
       "in_window": 100
     },
     "g08": {
@@ -402,7 +402,7 @@
     },
     "nyt": {
       "status": "ok",
-      "fetched": 10,
+      "fetched": 11,
       "in_window": 100
     },
     "wsj": {
@@ -422,13 +422,13 @@
     },
     "reuters": {
       "status": "ok",
-      "fetched": 1,
+      "fetched": 0,
       "in_window": 19
     },
     "ap": {
       "status": "ok",
       "fetched": 2,
-      "in_window": 13
+      "in_window": 14
     },
     "axios": {
       "status": "ok",
@@ -605,8 +605,9 @@
       "in_window": 10
     },
     "forward_communications": {
-      "status": "error",
-      "detail": "HTTPError: 403 Client Error: Forbidden for url: https://forward.com/communications/"
+      "status": "ok",
+      "fetched": 0,
+      "in_window": 11
     },
     "vinnews": {
       "status": "ok",
@@ -808,7 +809,7 @@
     "wsj": 0,
     "wapo": 0,
     "bloomberg": 0,
-    "reuters": 0,
+    "reuters": 1,
     "ap": 0,
     "axios": 105,
     "forbes": 1,
