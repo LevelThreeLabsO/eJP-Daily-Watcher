@@ -1,14 +1,14 @@
 {
-  "started_at": "2026-12-19T06:32:34+00:00",
-  "finished_at": "2026-12-19T06:32:58+00:00",
-  "duration_seconds": 23.8,
+  "started_at": "2026-12-19T06:47:37+00:00",
+  "finished_at": "2026-12-19T06:49:12+00:00",
+  "duration_seconds": 94.8,
   "dispatch_interval_seconds": 900,
   "items": {
     "fetched": 1599,
     "fresh": 1599,
-    "relevant": 672,
-    "unseen": 433,
-    "unique": 379,
+    "relevant": 677,
+    "unseen": 438,
+    "unique": 383,
     "posted": 0
   },
   "posted": 0,
@@ -17,7 +17,7 @@
   "sources": {
     "jerusalem_post": {
       "status": "ok",
-      "fetched": 4,
+      "fetched": 6,
       "in_window": 26
     },
     "jns": {
@@ -76,9 +76,8 @@
       "in_window": 10
     },
     "yated": {
-      "status": "ok",
-      "fetched": 0,
-      "in_window": 10
+      "status": "error",
+      "detail": "ReadTimeout: HTTPSConnectionPool(host='yated.com', port=443): Read timed out. (read timeout=25)"
     },
     "collive": {
       "status": "ok",
@@ -92,8 +91,8 @@
     },
     "candid": {
       "status": "ok",
-      "fetched": 0,
-      "in_window": 69
+      "fetched": 1,
+      "in_window": 63
     },
     "nonprofit_quarterly": {
       "status": "ok",
@@ -117,8 +116,8 @@
     },
     "cleveland_jewish_news": {
       "status": "ok",
-      "fetched": 2,
-      "in_window": 88
+      "fetched": 1,
+      "in_window": 91
     },
     "baltimore_jewish_times": {
       "status": "ok",
@@ -202,37 +201,37 @@
     },
     "q03": {
       "status": "ok",
-      "fetched": 26,
+      "fetched": 25,
       "in_window": 100
     },
     "q04": {
       "status": "ok",
-      "fetched": 33,
+      "fetched": 34,
       "in_window": 100
     },
     "q05": {
       "status": "ok",
-      "fetched": 16,
+      "fetched": 15,
       "in_window": 100
     },
     "q06": {
       "status": "ok",
-      "fetched": 19,
+      "fetched": 18,
       "in_window": 100
     },
     "q07": {
       "status": "ok",
-      "fetched": 16,
+      "fetched": 18,
       "in_window": 100
     },
     "q08": {
       "status": "ok",
-      "fetched": 52,
+      "fetched": 54,
       "in_window": 100
     },
     "q09": {
       "status": "ok",
-      "fetched": 55,
+      "fetched": 49,
       "in_window": 100
     },
     "q10": {
@@ -242,12 +241,12 @@
     },
     "q11": {
       "status": "ok",
-      "fetched": 31,
+      "fetched": 32,
       "in_window": 100
     },
     "q12": {
       "status": "ok",
-      "fetched": 34,
+      "fetched": 35,
       "in_window": 100
     },
     "q13": {
@@ -257,33 +256,33 @@
     },
     "q14": {
       "status": "ok",
-      "fetched": 39,
+      "fetched": 37,
       "in_window": 100
     },
     "q15": {
       "status": "ok",
-      "fetched": 8,
+      "fetched": 6,
       "in_window": 100
     },
     "q16": {
       "status": "ok",
-      "fetched": 6,
+      "fetched": 7,
       "in_window": 100
     },
     "q17": {
       "status": "ok",
-      "fetched": 3,
+      "fetched": 4,
       "in_window": 100
     },
     "q18": {
       "status": "ok",
-      "fetched": 3,
+      "fetched": 4,
       "in_window": 100
     },
     "q19": {
       "status": "ok",
       "fetched": 1,
-      "in_window": 25
+      "in_window": 24
     },
     "q20": {
       "status": "ok",
@@ -292,17 +291,17 @@
     },
     "q21": {
       "status": "ok",
-      "fetched": 4,
+      "fetched": 5,
       "in_window": 100
     },
     "q22": {
       "status": "ok",
-      "fetched": 5,
+      "fetched": 6,
       "in_window": 100
     },
     "q23": {
       "status": "ok",
-      "fetched": 4,
+      "fetched": 5,
       "in_window": 100
     },
     "he1": {
@@ -312,7 +311,7 @@
     },
     "he2": {
       "status": "ok",
-      "fetched": 46,
+      "fetched": 45,
       "in_window": 100
     },
     "he3": {
@@ -337,7 +336,7 @@
     },
     "q24": {
       "status": "ok",
-      "fetched": 25,
+      "fetched": 24,
       "in_window": 100
     },
     "q25": {
@@ -347,52 +346,52 @@
     },
     "q26": {
       "status": "ok",
-      "fetched": 34,
+      "fetched": 32,
       "in_window": 100
     },
     "q27": {
       "status": "ok",
-      "fetched": 41,
+      "fetched": 42,
       "in_window": 100
     },
     "q28": {
       "status": "ok",
-      "fetched": 29,
+      "fetched": 30,
       "in_window": 100
     },
     "q29": {
       "status": "ok",
-      "fetched": 16,
+      "fetched": 19,
       "in_window": 100
     },
     "g01": {
       "status": "ok",
-      "fetched": 47,
+      "fetched": 46,
       "in_window": 100
     },
     "g02": {
       "status": "ok",
-      "fetched": 43,
+      "fetched": 42,
       "in_window": 100
     },
     "g03": {
       "status": "ok",
-      "fetched": 60,
+      "fetched": 59,
       "in_window": 100
     },
     "g04": {
       "status": "ok",
-      "fetched": 64,
+      "fetched": 65,
       "in_window": 100
     },
     "g05": {
       "status": "ok",
-      "fetched": 33,
+      "fetched": 34,
       "in_window": 100
     },
     "g06": {
       "status": "ok",
-      "fetched": 31,
+      "fetched": 30,
       "in_window": 100
     },
     "g07": {
@@ -402,7 +401,7 @@
     },
     "g08": {
       "status": "ok",
-      "fetched": 59,
+      "fetched": 58,
       "in_window": 100
     },
     "nyt": {
@@ -412,7 +411,7 @@
     },
     "wsj": {
       "status": "ok",
-      "fetched": 1,
+      "fetched": 0,
       "in_window": 100
     },
     "wapo": {
@@ -428,12 +427,12 @@
     "reuters": {
       "status": "ok",
       "fetched": 0,
-      "in_window": 27
+      "in_window": 26
     },
     "ap": {
       "status": "ok",
       "fetched": 1,
-      "in_window": 40
+      "in_window": 42
     },
     "axios": {
       "status": "ok",
@@ -448,16 +447,16 @@
     "npr": {
       "status": "ok",
       "fetched": 0,
-      "in_window": 26
+      "in_window": 28
     },
     "free_press": {
       "status": "ok",
-      "fetched": 0,
-      "in_window": 45
+      "fetched": 1,
+      "in_window": 46
     },
     "inside_philanthropy": {
       "status": "ok",
-      "fetched": 1,
+      "fetched": 0,
       "in_window": 5
     },
     "org00": {
@@ -522,7 +521,7 @@
     },
     "wires_jewish": {
       "status": "ok",
-      "fetched": 50,
+      "fetched": 49,
       "in_window": 100
     },
     "wires_major": {
@@ -573,7 +572,7 @@
     "donor_watch_1": {
       "status": "ok",
       "fetched": 2,
-      "in_window": 3
+      "in_window": 4
     },
     "donor_watch_2": {
       "status": "ok",
@@ -626,8 +625,9 @@
       "in_window": 12
     },
     "cleveland_jewish_news_rss": {
-      "status": "error",
-      "detail": "HTTPError: HTTP 429 from https://www.clevelandjewishnews.com/search/?f=rss&t=article&l=50&s=start_time&sd=desc"
+      "status": "ok",
+      "fetched": 0,
+      "in_window": 50
     },
     "j_bay_area_rss": {
       "status": "ok",
@@ -718,7 +718,7 @@
     },
     "eu_de": {
       "status": "ok",
-      "fetched": 51,
+      "fetched": 52,
       "in_window": 100
     },
     "eu_fr": {
@@ -733,46 +733,46 @@
     },
     "he7": {
       "status": "ok",
-      "fetched": 6,
+      "fetched": 7,
       "in_window": 100
     }
   },
   "consecutive_empty": {
     "jerusalem_post": 0,
-    "jns": 23,
-    "jta": 22,
-    "forward": 21,
-    "algemeiner": 16,
-    "ynet": 89,
-    "times_of_israel": 3,
-    "haaretz": 12,
-    "jewish_chronicle_uk": 46,
+    "jns": 24,
+    "jta": 23,
+    "forward": 22,
+    "algemeiner": 17,
+    "ynet": 90,
+    "times_of_israel": 4,
+    "haaretz": 13,
+    "jewish_chronicle_uk": 47,
     "jewish_insider": 0,
     "matzav": 0,
-    "yeshiva_world_news": 91,
-    "jewish_press": 38,
-    "yated": 184,
-    "collive": 26,
-    "chronicle_of_philanthrop": 42,
-    "nonprofit_quarterly": 58,
-    "devex": 15,
-    "washington_jewish_week": 22,
-    "jewish_journal_la": 24,
+    "yeshiva_world_news": 92,
+    "jewish_press": 39,
+    "yated": 185,
+    "collive": 27,
+    "chronicle_of_philanthrop": 43,
+    "nonprofit_quarterly": 59,
+    "devex": 16,
+    "washington_jewish_week": 23,
+    "jewish_journal_la": 25,
     "cleveland_jewish_news": 0,
-    "baltimore_jewish_times": 20,
-    "canadian_jewish_news": 36,
-    "jewish_exponent": 30,
-    "atlanta_jewish_times": 220,
-    "j_bay_area": 11,
-    "new_york_jewish_week": 22,
-    "boulder_jewish_news": 69,
+    "baltimore_jewish_times": 21,
+    "canadian_jewish_news": 37,
+    "jewish_exponent": 31,
+    "atlanta_jewish_times": 221,
+    "j_bay_area": 12,
+    "new_york_jewish_week": 23,
+    "boulder_jewish_news": 70,
     "jewish_link": 0,
-    "australian_jewish_news": 69,
-    "j_wire_australia": 384,
-    "european_jewish_congress": 74,
-    "jewish_news_uk": 48,
-    "sa_jewish_report": 71,
-    "enlace_judio_mx": 22,
+    "australian_jewish_news": 70,
+    "j_wire_australia": 385,
+    "european_jewish_congress": 75,
+    "jewish_news_uk": 49,
+    "sa_jewish_report": 72,
+    "enlace_judio_mx": 23,
     "agencia_ajn_ar": 1521,
     "q00": 0,
     "q01": 0,
@@ -798,7 +798,7 @@
     "q21": 0,
     "q22": 0,
     "q23": 0,
-    "candid": 65,
+    "candid": 0,
     "g01": 0,
     "g02": 0,
     "g03": 0,
@@ -807,38 +807,38 @@
     "g06": 0,
     "g07": 0,
     "g08": 0,
-    "jim_joseph": 929,
-    "maimonides_fund": 5278,
-    "wexner": 9397,
+    "jim_joseph": 930,
+    "maimonides_fund": 5279,
+    "wexner": 9398,
     "nyt": 0,
-    "wsj": 0,
+    "wsj": 1,
     "wapo": 0,
     "bloomberg": 0,
-    "reuters": 1,
+    "reuters": 2,
     "ap": 0,
-    "axios": 40,
-    "forbes": 9,
-    "npr": 6,
-    "free_press": 2,
-    "inside_philanthropy": 0,
+    "axios": 41,
+    "forbes": 10,
+    "npr": 7,
+    "free_press": 0,
+    "inside_philanthropy": 1,
     "org00": 0,
     "org01": 0,
-    "org02": 62,
-    "org03": 9313,
-    "org04": 1558,
-    "org05": 9313,
-    "org06": 2277,
+    "org02": 63,
+    "org03": 9314,
+    "org04": 1559,
+    "org05": 9314,
+    "org06": 2278,
     "org07": 0,
-    "org08": 9313,
-    "org09": 363,
-    "org10": 9313,
+    "org08": 9314,
+    "org09": 364,
+    "org10": 9314,
     "org11": 0,
     "wires_jewish": 0,
     "wires_major": 0,
-    "wisconsin_jewish_chronicle": 23,
-    "arizona_jewish_post": 26,
-    "communal_foundations": 453,
-    "israel_institutions": 453,
+    "wisconsin_jewish_chronicle": 24,
+    "arizona_jewish_post": 27,
+    "communal_foundations": 454,
+    "israel_institutions": 454,
     "q24": 0,
     "q25": 0,
     "q26": 0,
@@ -857,34 +857,34 @@
     "israel_business_press": 0,
     "jewish_campaign_totals": 0,
     "hillel_news": 0,
-    "forward_communications": 253,
+    "forward_communications": 254,
     "he4": 0,
     "he5": 0,
     "he6": 0,
-    "vinnews": 25,
-    "palm_beach_daily_news": 25,
-    "cleveland_jewish_news_rss": 22,
-    "j_bay_area_rss": 10,
-    "australian_jewish_news_rss": 156,
-    "jewish_news_uk_rss": 156,
-    "times_of_israel_rss": 156,
-    "agencia_ajn_ar_rss": 12,
+    "vinnews": 26,
+    "palm_beach_daily_news": 26,
+    "cleveland_jewish_news_rss": 23,
+    "j_bay_area_rss": 11,
+    "australian_jewish_news_rss": 157,
+    "jewish_news_uk_rss": 157,
+    "times_of_israel_rss": 157,
+    "agencia_ajn_ar_rss": 13,
     "donor_watch_5": 0,
-    "donor_watch_6": 155,
-    "donor_watch_7": 155,
+    "donor_watch_6": 156,
+    "donor_watch_7": 156,
     "donor_watch_8": 0,
     "donor_watch_9": 0,
-    "donor_watch_10": 153,
-    "donor_watch_11": 155,
-    "donor_watch_12": 155,
-    "donor_watch_13": 155,
+    "donor_watch_10": 154,
+    "donor_watch_11": 156,
+    "donor_watch_12": 156,
+    "donor_watch_13": 156,
     "donor_watch_14": 0,
-    "donor_watch_15": 155,
+    "donor_watch_15": 156,
     "donor_watch_16": 0,
     "eu_nl": 0,
     "eu_de": 0,
     "eu_fr": 0,
-    "europe_jewish_funding": 145,
+    "europe_jewish_funding": 146,
     "he7": 0
   },
   "consecutive_parse_fail": {
