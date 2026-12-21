@@ -42,6 +42,8 @@ def main():
             "Purpose": tidy(g.get("purpose"))[:300], "City": tidy(g.get("city")), "State": g.get("state") or "",
             "Fiscal year": f"FY ending {calendar.month_abbr[int(tp[4:])]} {tp[:4]}", "Year end": f"{tp[:4]}-{tp[4:]}",
             "Form": g["form"], "Foundation EIN": g["ein"], "IRS filing ID": g["object_id"],
+            # The foundation's page on ProPublica Nonprofit Explorer lists this return and its PDF.
+            "Filing URL": f"https://projects.propublica.org/nonprofits/organizations/{g['ein'].lstrip('0')}",
         })
     rows.sort(key=lambda r: -r["Amount"])
     for i, r in enumerate(rows):
