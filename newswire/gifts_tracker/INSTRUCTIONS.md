@@ -176,7 +176,13 @@ Every Gifts row's Check log must let anyone click through and confirm the post: 
 
 ## 4. Sheet columns
 
-**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant / Government grant / Campaign total) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log
+**Gifts:** Gift ID (`G-YYYYMMDD-NN`, by announcement date; permanent) · Donor (as in the primary source; `Anonymous` if so) · Donor vehicle · Recipient · Program · Amount (as stated, `Undisclosed`, or the source's own wording) · Currency (USD/ILS/GBP/CAD/EUR) · USD equivalent (non-USD only, at the announcement date's rate; note the rate in the Check log) · Gift type (Outright / Pledge (multi-year) / Bequest (estimate) / Challenge or match / Grant / Government grant / Campaign total) · Pledge length · Date announced · Cause area (education, Israel, federation, campus, camp, security, health, arts, research, social services, other) · Location · Why it qualifies (`To Jewish cause: …` or `Approved donor: …`) · Test B evidence (the quoted sentence and link, or the list row) · Primary source · Other sources · eJP coverage (from the eJP index) · Status (`Queued`/`Posted` once sent) · Flags · Slack ts (holds the Post ID) · First logged · Last checked · Check log · First report (column Y)
+
+**Sources, the way reporters use them (staff, 21 Dec).** Reporters read these columns on the gifts dashboard, so fill them for every row you log:
+- **Primary source** is the gift's own primary document when one exists: the recipient's or donor's release or page, a government grant document, a court filing or an IRS return. Otherwise the best article.
+- **Other sources** lists every other report you read, separated by ` ; `, primary documents first, then news in the order they were published. Append to it whenever a later run finds another report.
+- **First report** (column Y): who reported the gift first and when, as `Outlet · YYYY-MM-DD · URL`. Run one WebSearch for the donor and recipient to find the earliest report; if you can't tell, use the earliest one you have and add `(earliest found)`. Credit the outlet that broke it, not a later pick-up.
+- **Why it qualifies** and the post's line 2 are facts only: what the money is for and what is confirmed. No judgment words (`notable`, `major`, `largest ever`, `significant`) unless a source says them, and then attribute it (`the JCC's largest gift, per the JCC`). Don't say whether or how eJP should cover a gift.
 
 **Candidates:** Candidate ID · Headline · Outlet · URL · Found at · Processed at · Outcome (`Logged` / `Duplicate` / `eJP story` / `Not a gift` / `Out of scope` / `Side log` / `Before window`) · Gift ID · Note (one line: why).
 
@@ -196,7 +202,7 @@ _For a new Jan Koum JCC in Sunnyvale, opening in late 2028._
 
 - Line 1: a bullet, then a bold link. The link text is `<amount> from <donor> to <recipient>`, written by you and never the raw headline. After the colon comes the name of the outlet or organization you linked, then ` · ` and **the date the linked article was published** (`Dec 2`), not the date of the gift. Link the article the gift came from (never an eJP page).
 - Undisclosed amount: `Gift from <donor> to <recipient>`, or use the source's wording ("Seven-figure gift from …"). Non-USD: `₪40M (~$11M) from …`. A pledge: `$25M pledge from …`.
-- Line 2: one plain italic sentence saying what the money is for. No adjectives like "transformational" unless quoting the source.
+- Line 2: one plain italic sentence saying what the money is for. Facts only: no adjectives like "transformational" or "largest ever" unless a source says it, and then say whose words they are.
 - `Reported` gifts: end line 2 with one short clause naming what is unconfirmed and where the fact came from, e.g. `_For scholarships at the JCC. Amount per a search excerpt; not confirmed by the JCC._` or `_For a solar array at the synagogue. Donor not named._` Unnamed donor link text: `$20K gift to Nasenyi Synagogue`. Government money: `$4K county grant from <agency> to <recipient>`.
 - Nothing else: no emoji, no flag lines, no "Why it counts" and no coverage lines. Those belong in the Sheet only.
 - **Link the real source, never Google News.** Use the candidate's `publisher_url` (the newswire decodes Google News redirects), or the recipient's/publisher's own page. Never put a `news.google.com` link in a post or in the Primary source column; if you only have one, WebSearch the headline to find the publisher's URL.
@@ -211,7 +217,7 @@ Only `Conflicting` and `Pending` rows are held. `Reported` rows are posted but s
 
 ## 7. Reports (queued to the channel like any post; Post ID `P-weekly-<YYYYMMDD>` or `P-monthly-<YYYYMM>`)
 
-- **Friday weekly:** verified gifts and total USD for the week (Mon–Fri ET); the top 5 gifts; gifts with no eJP coverage; anything still Conflicting; that week's side logs (government money, campaign totals, in-kind) and list proposals.
+- **Friday weekly:** verified gifts and total USD for the week (Mon–Fri ET); every gift of $1M or more, in date order (a list, not a ranking); anything still Conflicting; that week's side logs (government money, campaign totals, in-kind) and list proposals.
   Then the **self-audit against eJP**. Read every Daily Phil from the week (cache) and list each line in its **Major Gifts** section. For each one, find the matching Gifts or Candidates row and mark it:
   - *caught first*: posted before eJP ran it;
   - *caught late*: posted after eJP ran it;
