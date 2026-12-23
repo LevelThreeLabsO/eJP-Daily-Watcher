@@ -546,6 +546,14 @@
   "status": "ok",
   "url": "https://www.philanthropy.cam.ac.uk/impact-of-giving/gift-announcements"
  },
+ "0c7b7612d44bfd82": {
+  "attempts": 1,
+  "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 20001 milliseconds. See https://curl.se/libcurl/c/libcurl-error",
+  "fetched_at": "2026-12-23T16:50:43+00:00",
+  "final_url": "https://greensboro.com/news/local/article_3864d900-c52d-5552-91bf-939e085fe0bd.html",
+  "status": "error",
+  "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSkJ2Z3B0Ukp1M0JiZXctcFotakpvak9iNVhJbW1lSEY0cWdFNUs2Rk91WjFiTXEzWkNkaF9hY0ItWHNwcVdMYTlXalEyejBQMHItZHh5OG9KNjRzQmJXcDFXYWpwN1hYa0xNNHI3ZWpFSldQeG05T25RcGkzME9ONmtiLTNJRVlCLURZ?oc=5"
+ },
  "0c85d9171139013a": {
   "attempts": 1,
   "chars": 15343,
@@ -1678,15 +1686,6 @@
   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNYWQxdFpTRHYwR05zWWdtdFRGcmRybWJHeG5IMzZhQi1UX2lpRGNJTzVyMlJNTkNobWtpMy12RVNMMVNZbDU4X2h6ZUJHbVhUZVIwX25mQXl5dExFX01FaDYyb2Z5VWZKUjBZWnQxSVdaQnFrQWpYaS1xOXlkOU5tTmtMYS1DQkhtU2o3V1JBam1sYWl6Z1hCQnJQcGRzdXh2WDhzVU0wbHpUeEstR3M5S016Q1VCcmxpb3lSRFJlZHVLQ1o4eldraUlMVndxN1h6SG1NQzFlRDFzTlFrYlZIZG1seWJoRXljQUxtWVFUdGNZbzJ0MlHSAf4BQVVfeXFMT05zOEEyenhKYWQ1LUYtUzNFQnd4RXF5cmhRUDRTTlExakRzbzNqaDN3Y081bEd3REZ0Z0ZxclRnV2taQldxalVGM0JPMV9sUDdmalN4VXVqNXFaVWx4TC1FdFJWSkpFcnREeExTNWd4VEZwNUNNcnl2bmJzSzllUldKdTNoZ25pVncwTzE0MjZRbE5WXy1JUGpSVmpES2dteHRWUGU3bHQwX0JQRWZPMW9mejNrXzFqOHhqaWZUNXdNYkV1Ync0Rmx1MEsxUGgyT01LUGMzSDZQSExQTHBIdVVKcnh6QWN6NjVJUEdnaGo3RUFvaGZCN080Q1Q3dEE?oc=5",
   "via": "reader"
  },
- "2c0a37e51b329d3c": {
-  "attempts": 1,
-  "chars": 11440,
-  "fetched_at": "2026-12-09T16:47:48+00:00",
-  "final_url": "https://www.philanthropy.com/news/what-givingtuesdays-results-mean-for-your-year-end-fundraising/",
-  "http": 200,
-  "status": "ok",
-  "url": "https://www.philanthropy.com/news/what-givingtuesdays-results-mean-for-your-year-end-fundraising/"
- },
  "2c289c8fbf863af6": {
   "attempts": 1,
   "chars": 5604,
@@ -1930,8 +1929,8 @@
   "url": "https://innovationisrael.org.il/press_release/tkuma-investment-recipients/"
  },
  "3334784dd181bf53": {
-  "attempts": 1,
-  "fetched_at": "2026-12-23T15:35:53+00:00",
+  "attempts": 2,
+  "fetched_at": "2026-12-23T16:50:37+00:00",
   "final_url": "https://innovationisrael.org.il/?p=55699",
   "http": 403,
   "status": "error",
@@ -9335,6 +9334,15 @@
   "status": "ok",
   "url": "https://ejewishphilanthropy.com/your-daily-phil-inside-the-roadburg-foundations-37m-donation-to-israels-newest-university/"
  },
+ "daef74178167b585": {
+  "attempts": 1,
+  "chars": 3837,
+  "fetched_at": "2026-12-23T16:50:43+00:00",
+  "final_url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-23/ty-article/.premium/knesset-finalizes-permanent-committee-slates-giving-arab-lawmakers-key-roles/000001a2-a36e-dba8-a5f6-affe39560000",
+  "http": 200,
+  "status": "ok",
+  "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-23/ty-article/.premium/knesset-finalizes-permanent-committee-slates-giving-arab-lawmakers-key-roles/000001a2-a36e-dba8-a5f6-affe39560000"
+ },
  "daf6d05bbdc974e5": {
   "attempts": 1,
   "chars": 23221,
@@ -10321,11 +10329,12 @@
   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQenN0X3lib0NPOEU0NktYRDhOS3NVVkVHa1NwSFpSaTNpamRUaFQ2bnBnRDBjdlBjLVdKeGY3a1JIN0ktMk4zbU1aamZUNlZlX0c2dXMtXy1EeHFJbXdUYUFfV2t4U1E0bkFWeTVCd3dmX3VySktra2dxLTVyQlhRbjctWlZsYkhBY0Zqa2RBX1U4SWlVWTBkOS0xd1BzbHl1YWI0X2RnbG9MbzdmR2dmNkdDRjFVZk81aTZSLThtcjBhWDF3NS1KRg?oc=5"
  },
  "f22ecc2f93024122": {
-  "attempts": 1,
-  "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 20000 milliseconds. See https://curl.se/libcurl/c/libcurl-error",
-  "fetched_at": "2026-12-23T15:48:12+00:00",
+  "attempts": 2,
+  "chars": 2619,
+  "fetched_at": "2026-12-23T16:50:41+00:00",
   "final_url": "https://www.calcalistech.com/ctechnews/article/bjp8qh9hwl",
-  "status": "error",
+  "http": 200,
+  "status": "ok",
   "url": "https://www.calcalistech.com/ctechnews/article/bjp8qh9hwl"
  },
  "f284609802fa0cff": {
