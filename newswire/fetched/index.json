@@ -547,11 +547,12 @@
   "url": "https://www.philanthropy.cam.ac.uk/impact-of-giving/gift-announcements"
  },
  "0c7b7612d44bfd82": {
-  "attempts": 1,
-  "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 20001 milliseconds. See https://curl.se/libcurl/c/libcurl-error",
-  "fetched_at": "2026-12-23T16:50:43+00:00",
+  "attempts": 2,
+  "chars": 5255,
+  "fetched_at": "2026-12-23T18:03:12+00:00",
   "final_url": "https://greensboro.com/news/local/article_3864d900-c52d-5552-91bf-939e085fe0bd.html",
-  "status": "error",
+  "http": 200,
+  "status": "ok",
   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSkJ2Z3B0Ukp1M0JiZXctcFotakpvak9iNVhJbW1lSEY0cWdFNUs2Rk91WjFiTXEzWkNkaF9hY0ItWHNwcVdMYTlXalEyejBQMHItZHh5OG9KNjRzQmJXcDFXYWpwN1hYa0xNNHI3ZWpFSldQeG05T25RcGkzME9ONmtiLTNJRVlCLURZ?oc=5"
  },
  "0c85d9171139013a": {
@@ -759,6 +760,15 @@
   "http": 200,
   "status": "ok",
   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOM2p1djU0QlJaa05kNHBoc1AyRUtQX20tOGR0X1U5bWNDbmVLY0VtZjZCakNIY2l5RFJTVS03alZGM0RfdnY3aHQxQXViaWZkcDFsODZaZE0zV21YS1RUWW1za1NZcm82LUtZUkRINE9lQ290d2twRWZtLUFoZklUVWZXMGRwUGZlcU1qZkowYndieHZSN1d5N0JMaEcwZ1pIelE?oc=5"
+ },
+ "1145f1284e3b4406": {
+  "attempts": 1,
+  "chars": 6180,
+  "fetched_at": "2026-12-23T18:03:12+00:00",
+  "final_url": "https://www.policyarchive.org/handle/10207/9879",
+  "http": 200,
+  "status": "ok",
+  "url": "https://www.policyarchive.org/handle/10207/9879"
  },
  "11861cbccad7a84c": {
   "attempts": 1,
@@ -1938,8 +1948,8 @@
   "url": "https://innovationisrael.org.il/press_release/tkuma-investment-recipients/"
  },
  "3334784dd181bf53": {
-  "attempts": 2,
-  "fetched_at": "2026-12-23T16:50:37+00:00",
+  "attempts": 3,
+  "fetched_at": "2026-12-23T18:03:05+00:00",
   "final_url": "https://innovationisrael.org.il/?p=55699",
   "http": 403,
   "status": "error",
@@ -3799,6 +3809,15 @@
   "status": "ok",
   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSG1lSlgtREJVMHE0cTV2QzU0MXlxUlFnWTd2ZTNnUEZvTU9zb1VXVVZRU3RRUkdRVWZUajNkOTNGTXpfeDRPWWkyZm96alZHcGVzQ21vZXNlSkZKSVA2bjJ2cm5fVUpUQ3VRUVg2VGJCUU8xZGd3aEhsUVVObERBZUdhLWNpSG84NjhtMTlKZHZ5X1BX?oc=5"
  },
+ "5f145da639844532": {
+  "attempts": 1,
+  "chars": 3476,
+  "fetched_at": "2026-12-23T18:03:13+00:00",
+  "final_url": "https://okcfox.com/news/local/our-blood-institute-launches-campaign-giving-20-per-booked-donation-to-make-a-wish",
+  "http": 200,
+  "status": "ok",
+  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRXoyR2tuX3Bod05vNTMxQWlpX0VkMVZQNWVPTzlWakN6YzJSeEJfZDJlRDB5UFFBeXEtS0ZnWkdyYjFvWHpGNG9zRnF6Q3htb2szQkZfTkh2Zk9ISVFnbG5HUmJMWW5MZm9Tb2ZHbl9DVkJ4VjN4eUdaZTNJRFRfU0Z0YXBTazJNeEVUazFKZmYwY2FVRzNVN2JrTUtuZHpidkJuZkxacm91bXhndjZSbzBn?oc=5"
+ },
  "5f2c1b17d38efe8c": {
   "attempts": 1,
   "chars": 5132,
@@ -5433,6 +5452,15 @@
   "http": 200,
   "status": "ok",
   "url": "https://www.jns.org/wire/sheba-medical-center/nuttall-womens-health-awards-sheba-medical-center-researchers-6-million-to-launch-oasis"
+ },
+ "7fa7764f66b957b9": {
+  "attempts": 1,
+  "chars": 9493,
+  "fetched_at": "2026-12-23T18:03:09+00:00",
+  "final_url": "https://www.inquirer.com:443/philly/obituaries/mary-bert-siegel-gutman-96-longtime-leader-of-childcare-group-fels-20171130.html",
+  "http": 200,
+  "status": "ok",
+  "url": "https://inquirer.com/philly/obituaries/mary-bert-siegel-gutman-96-longtime-leader-of-childcare-group-fels-20171130.html"
  },
  "7fd4fedf0b48f7e3": {
   "attempts": 1,
@@ -7890,15 +7918,6 @@
   "status": "error",
   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOT3JZeTFPVUpwc0VSZVpOVUFJdFV4VE1aVlJDZ3JUY3NoeUV2bXBZdzFrMVJmMUVaUzMzc3NFUVg1eW9vQnVYNHdtaGs5WkFKZVVFc3k3TWNOVmFTc2hVTDA2aHlMYXdaejgza2Jmd29CSXVWSHpSYkNtUk1EV2RaZjhDbjUzMEZabmFSeXZxbFHSAZYBQVVfeXFMTngwTG1kRkQ1Szk3OXhGZ09BSEwxY0pDNDhvVjhUU3N2TmZoLVB0eWdtU3owZnVBWl8wR3ZGTkFQMTZRQXJmVTZqOWZxYVBiem5vWnZuZzBEMXM1dGlWalEtei0teTZnV0JqNTItbWQtMjFNaDQ1a0tPVzhRRlg5TGI5a2ZsN2o3QkkwOHpwRl90aExGYkhR?oc=5"
  },
- "bb80e8c91906553a": {
-  "attempts": 1,
-  "chars": 18982,
-  "fetched_at": "2026-12-09T18:02:54+00:00",
-  "final_url": "https://nextbestpicture.com/the-2026-australian-academy-of-cinema-television-arts-aacta-awards-nominations/",
-  "http": 200,
-  "status": "ok",
-  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbGxxaVo3RlZRRmJQclppbTdLUHhuUl9JaTU0c2l4dDh4b1hLcFJ3UUxGYlpSMFdFc01sVWZPTWRpWVN1N3hMdDhvUlc1ZnZXRTlHZzRfZ0duUmhTSzRJUVE0a28yNUtDaXFpSXk4ZzgtczhDWVhDV2NLQmtoSlFuOFNQTFAtdVVNZjFlc2w1RlJnbnZwWlY3Ujkyc0c0OEhBVzBpTi03YkVNVTg?oc=5"
- },
  "bbab0f1a70b856b2": {
   "attempts": 3,
   "fetched_at": "2026-12-17T00:19:09+00:00",
@@ -7924,15 +7943,6 @@
   "final_url": "https://gambiadaily.gov.gm/wageo-donates-football-kits-to-sosseh-town-football-academy/",
   "status": "error",
   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVnlQVThMMlNpU2ZNd1FaaC1WMjNWc0RzZ2E3akcxQTZEYWxrbmZMSjUzYXR1MThEaUs1RjdNcktDRko5ZEtTMHl6VDdsVUUxTTdIZHRMS0x0bWs1Tk5WbnlhMi1PZlpEejBLYm5ESXd2eWxvM0VsMF9QZGtXTV9XeWFVUFMxWW5mRlIya2xjLXE?oc=5"
- },
- "bc674c91c76b0820": {
-  "attempts": 1,
-  "chars": 5891,
-  "fetched_at": "2026-12-09T18:02:53+00:00",
-  "final_url": "https://www.jewishyoungstown.org/news/2026/12/09/federation/suzyn-schwebel-epstein-gives-presentation-at-tyler-history-center/",
-  "http": 200,
-  "status": "ok",
-  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNenZ1LVoxMFJ2eGk1RWd6RDVnc0VLZ3kxRWFYby0xOXQ3Y1ZDTXBpWlFKSVJOaXRXQndnNlA1Z3JrMkNabXdCc2RydE8wQmkyLUlFUkpaQ2w1Q2sxT0x5amlseXptMEozLXh0NFFkWjZXdjZiT1l1Qm80b1lOOXA2NzZmOHZyZ2w5Q2o2OWg5b3RGbElmVGxoTFhXVXlXQUN5TVdIbjgyWXRBMHQtXzJlVERDZjE0TUQxVGgyQkxrRndGR0hq?oc=5"
  },
  "bcabea21974bcd9b": {
   "attempts": 1,
@@ -9844,14 +9854,6 @@
   "status": "ok",
   "url": "https://www.kean.edu/news"
  },
- "e3d69ce17a329b19": {
-  "attempts": 3,
-  "fetched_at": "2026-12-09T18:02:44+00:00",
-  "final_url": "https://www.jewishnews.co.uk/israeli-cyber-start-ups-raise-5-1-billion-as-ai-fuels-next-wave-of-innovation/",
-  "http": 403,
-  "status": "error",
-  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYjduYUtrUDhleXk1YkVja1prZ3pTQzg1TkVVSUxEMkM3VHVUZUJYVW5jNFRwZXVoWGhxRThRZ0JFbTNENm1PNU1wa0FtZUs1SmZmNXh4SmtQYzdlNHFyRm9UcjdGakhLSEJRS2lXRTljbHlYbGhOTEdxVUI4SnlKU3dZSzBkNjh1TERyR0NKUzFXVkV2NmJreXFuMmlpQmNHNjZDS3VXTGlleEXSAbABQVVfeXFMTVd0VXRFdG1FeXhKQnpLVzJ2ZmUtT0ZvTTgxTWZ1YWJ5NTI0a3J4QUY1Y25ZdjlFXzJGMWtLS1NkS3l5U0liM2U1VVNOa0dURVNFVTRwdVNhZXJnbkh0Q1oySUNHeTVxZTRmS09XNkdfbWcyREhHOW5NQkVkUFk4YnNyTlEtUmxIeVc5UF9QU2xLRG1HTHM5SVhab3RvTXV2WlVHQVVvNHpQSlBYS2VlanI?oc=5"
- },
  "e4658b9a76c4dbf5": {
   "attempts": 1,
   "chars": 726,
@@ -10749,15 +10751,6 @@
   "http": 200,
   "status": "ok",
   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZkhmSzNoaUVjaDA2Y1Q3YW9qYUNuMUt4QmlsdGJ4cTJDQm1LY1VnUUtDV3BtSDA4QV9Qb3lSUkoxRmljbGNoWGdkT182VDVJSzVhNXJqVlRRQS05a3hWbjBna0hLb0tOdTEyTFc0RW9uUEh2YjIzMG84QUpQZkpuUzBJc2NQcHFBNm1nWDN1WGpTRmlYZnZrU25Xdm8tZmtjbERDZ3k0YWR6VW8?oc=5"
- },
- "fc2c5b2a8545fddf": {
-  "attempts": 1,
-  "chars": 5573,
-  "fetched_at": "2026-12-09T18:02:47+00:00",
-  "final_url": "https://jewishphilly.org/next-125-years-endowment-campaign/",
-  "http": 200,
-  "status": "ok",
-  "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlbHpkQ1p2NFRXelc0V0RQd0pCYUlSVks5QTJxUE9yMnhGYlZVUk9Fei1Jb1FpZnlSbGxQSWVvU1N2M2tQa0VCTUhHX3BGbUN2NUdLdllOSnRYQjlsLXRlZVBFRjJkWmU5X0xN?oc=5"
  },
  "fc571fb26388a254": {
   "attempts": 1,
