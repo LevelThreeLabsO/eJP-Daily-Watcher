@@ -1039,6 +1039,33 @@ sources:
     url: https://www.agenciaajn.com/feed/
     stale_days: 7
 
+  # ══ Regional business press (added 2026-12-29) ════════════════════════════
+  # The Orange County Business Journal broke "Samueli Foundation invests $30M in
+  # maternal support program" on 9 Dec; eJP ran its own story on 29 Dec. No source here
+  # read OCBJ, and the open searches did not surface it. Local business journals cover
+  # big local gifts first, often in "invests" language (see scoring.yaml).
+  - key: ocbj
+    outlet: Orange County Business Journal
+    method: gnews
+    url: ocbj.com
+    query: '(philanthropy OR philanthropist OR donation OR donates OR donated OR gift OR grant OR pledge OR endowment OR bequest OR foundation)'
+    publisher: [Orange County Business Journal, OCBJ, ocbj.com]
+    window_minutes: 2880
+  # American City Business Journals: about 40 regional papers under one domain.
+  - key: bizjournals
+    outlet: The Business Journals
+    method: gnews
+    url: bizjournals.com
+    query: '(philanthropy OR philanthropist OR donation OR donates OR donated OR gift OR pledge OR endowment OR bequest)'
+    publisher: [The Business Journals, Business Journal, bizjournals.com]
+    window_minutes: 2880
+  - key: regional_business_press
+    outlet: Google News
+    method: gnews_entity
+    window_minutes: 2880
+    threshold: 4
+    query: "(site:labusinessjournal.com OR site:sdbj.com OR site:crainsnewyork.com OR site:chicagobusiness.com OR site:crainsdetroit.com OR site:crainscleveland.com OR site:njbiz.com OR site:bizjournals.com OR site:ocbj.com) (philanthropy OR philanthropist OR donation OR donates OR donated OR gift OR pledge OR endowment OR bequest OR \"foundation invests\")"
+
   # Watch every staff-approved donor by name (added 17 Dec). donor_watch_1-4 hold the first 40.
   - key: donor_watch_5
     outlet: Google News

@@ -92,7 +92,12 @@ gift_axes:
             # campaign" — the phrase forms above all miss it, because the amount sits
             # between the verb and the noun.
             campaign, campaigns,
-            "stepped up", "came forward", subsidize, subsidise, sponsor, sponsored]
+            "stepped up", "came forward", subsidize, subsidise, sponsor, sponsored,
+            # Grantmaker language for a gift (29 Dec): "Samueli Foundation invests $30M in
+            # maternal support program" (OCBJ, 9 Dec) scored 3 and had no giving anchor.
+            # Phrases only: bare `invests` is a business verb far more often.
+            "foundation invests", "foundation invested", "foundation is investing",
+            "foundation will invest", "philanthropies invests", "philanthropy invests"]
   # The subject, not the act — and therefore not an anchor.
   #
   # These sat in `giving` and, because `giving` is the required anchor, any essay about
